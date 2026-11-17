@@ -12,14 +12,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - DC Summary reads vesting schedule tables and nested Word tables (`planDocsSplitTables`).
 - `PLANFACTS` now includes Contribution Types and Account Information rows from the Plan Review Document.
 - `Test Samples/Plan Review Documents/Practice PRD.docx`, a fictional Plan Review Document, and its generator `make-practice-prd.py`.
+- DC Summary now also fills from the Onboarding Package (.xlsx/.xlsm). Labels in `PLANDOCS_ONBOARDING_TABS` can carry a DC topic and field (`planDocsDcLabel`); Contacts, Plan Provisions (Transamerica election with the prior plan election as a note when different), Transition Communications and Outsourcing Services (adopter election with the master election as a note) feed it. Rows are grouped by topic in `PLANDOCS_DC_ORDER`, which adds an Employer topic.
+- Onboarding Package: new Source Mapping tab reader (rows under the Source Name header go to `SRCMAP` and one DC row per source) and Loan Information tab reader (`PLANFACTS` plus a Loans DC row per question).
+- Onboarding Package: about 45 more Plan Provisions rows (plan type and year, predecessor service, compensation exclusions and period, deferral limit, bonus, catch-up, Roth, auto increase and timing, match, safe harbor, QACA, allocation requirements, top-heavy vesting, NRA/ERA, rollovers, in-plan Roth rollovers), plus auto escalation, auto increase, Roth and outsourcing enrollments on Transition Communications and admin wait periods, catch-up, bonus, vesting, escalation, auto increase and automated rehire on Outsourcing Services.
+- DC Summary turns Excel date serials back into m/d/yyyy for date fields and decimals into percents for % and vesting fields (`planDocsDcValue`).
+- `Test Samples/Plan Review Documents/Practice Onboarding Package.xlsx`, a fictional Onboarding Package, and its generator `make-practice-onboarding.py`.
 - `CHANGELOG.md` and `WHATS-NEW.md`, shown in the app under What's new.
 - `Send to Work/` (git-ignored): copies of the app, practice copy, phone walkthrough, practice files and Excel macros under plain names. Refreshed by `tools/build-send-folder.cjs`, which `build-demo.cjs` now runs.
+- Milliman: 7.5 Deconversion Value Key built in (`MILLIMAN_VALUE_KEY`). Each of the 93 coded fields on the AI, CM, IN, LH, PF, PH, PS and SV records gets a "`<Header> Description`" column right after it with the code's meaning. Codes are matched uppercase with leading zeros dropped; a blank field uses the key's blank meaning where one exists; an unknown code leaves the description blank. Description columns show as added by the app under How it's read.
+- Milliman: optional balance report check. Dropping the `QACCT` balance report (.csv) with the `EXPORT` file compares its Total Ending Balance by fund and by source with the PF record's Net Cash and shows the result in the summary validation panel (`parseMillimanBalanceReport`, `parseMillimanFileSet`). The report is not exported.
+- `Test Samples/Vendor Files/milliman`: a fictional Milliman export covering all 15 record types and a matching fictional balance report. Vendor checks `milliman` and `milliman-export-only`.
+- Failed totals check bar (`.ws-check-alert`): when `validateSupplementalSummary` fails, a bar appears between the case strip and the report preview naming the mismatches (each fund and source with its difference for up to three, counts beyond that). "See the numbers" opens the Summary pane, opens the totals fold and scrolls to `#summaryValidationPanel`. Applies to every vendor with a totals check. The bar mirrors the panel through a `MutationObserver`, reading its text from `data-off` on the failed status, so it clears whenever the panel does. Screen only; exports are unchanged.
 
 ### Changed
+- Milliman now reads as a file set (`CONFIG.MILLIMAN.customFolderParser`): every dropped export file is read, where before only the first was, and files dropped later are added to the ones already loaded. Pasted text is unchanged.
 - Retired training files (the Data Parser App walkthroughs and the Main File operator guide) moved to `Archive/Old Training`.
 
 ### Documentation
-- Walkthrough video re-cut to 5:09 with vendor additions, How it's read, export folder and separate-files options, and Merger compare. Phone encode at CRF 30.
+- Walkthrough video re-cut to 5:09 with vendor additions, How it's read, export folder and separate-files options, and Merger compare. Phone encode at CRF 30. Email encode at 1280x720, CRF 31, `-tune stillimage` (6.8 MB), used in `Send to Work/`.
 
 ## [1.0.0] - 2026-11-16
 

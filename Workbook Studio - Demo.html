@@ -2187,6 +2187,11 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
 .studio-focus .ws-totals .v{margin:0;overflow:visible;font:600 var(--ws-font-ui)/1.3 var(--font-ui);font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--ink);white-space:nowrap}
 .studio-focus .ws-totals .summary-card.is-alert{padding:4px 10px!important;border-radius:4px;background:var(--danger,#b10e1c)}
 .studio-focus .ws-totals .summary-card.is-alert :is(.eyebrow,.v){color:#fff}
+.ws-check-alert{display:flex;align-items:baseline;gap:16px;flex:none;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--danger-soft);color:var(--danger);font:400 var(--ws-font-label) var(--font-ui)}
+.ws-check-alert[hidden]{display:none}
+.ws-check-alert strong{font-weight:600;white-space:nowrap}
+.ws-check-alert span{color:var(--ink)}
+.ws-check-alert button{margin-left:auto;min-height:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;white-space:nowrap;cursor:pointer}
 .studio-focus #dpcTabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 .studio-focus #dpcTabs .tab{flex:none;padding-inline:12px}
 .studio-focus .excel-workarea:not(.pane-closed){grid-template-columns:minmax(0,1fr) clamp(300px,33vw,380px)}
@@ -9661,7 +9666,7 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
   SOURCE_RUNTIME_CONFIG.MILLIMAN = {
     cardMeta: SOURCE_CARD_META.MILLIMAN,
     fileAccept: ".txt,.text,.dat,*/*",
-    filePickerHelpText: "Milliman mode is active. Drop the 7.5 deconversion extract file(s) - they are usually named EXPORT.<date>.<plan id> with no real extension. Each line is split by the two-character record code in positions 1-2.",
+    filePickerHelpText: "Milliman mode is active. Drop the 7.5 deconversion extract file(s) - they are usually named EXPORT.<date>.<plan id> with no real extension. Each line is split by the two-character record code in positions 1-2. If you have the balance report (the QACCT .csv), drop it too and the totals are checked against it.",
     normalizers: {}
   };
   SOURCE_CARD_META.ALIGHT = {
@@ -20089,6 +20094,249 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
   CONFIG.FIDELITY.customFolderParser = parseFidelityFolderSource;
   CONFIG.EMPOWER.customFolderParser = parseEmpowerFolderSource;
   CONFIG.ADP.customFolderParser = parseAdpFolderSource;
+  /* Milliman's 7.5 Deconversion Value Key: what each coded value means, by record and
+     column. A blank key is the meaning Milliman gives an empty field. Each coded column
+     gets a Description column right after it, read from the same characters. */
+  var MILLIMAN_VALUE_KEY = {
+    AI: {
+      "Gender": { "M": "Male", "F": "Female" },
+      "Beneficiary Priority": { "1": "Primary", "2": "Secondary", "3": "Tertiary" },
+      "Status": { "1": "Active", "2": "Inactive" },
+      "Paid Out Indicator": { "Y": "Paid", "N": "Not Paid" },
+      "Relation Category": { "1": "Qdro", "2": "Death Beneficiary", "3": "Min Req Dist Beneficiary", "4": "Dual Beneficiary", "5": "Spouse", "6": "Other", "7": "Legal Authorization", "8": "Child Abuse Court Order", "9": "Other Legal Process", "A": "Spousal Exemption", "B": "Domestic Partner", "C": "Estate", "D": "Eligible Designated Bene" },
+      "Beneficiary Type": { "1": "Individual", "2": "Organization", "3": "Trust" },
+      "Relation to Participant": { "0": "Spouse", "1": "Aunt", "2": "Business Partner", "3": "Daughter", "4": "Father", "5": "Friend", "6": "Father-In-Law", "7": "Grandchild", "8": "Grandfather", "9": "Grandmother", "A": "Mother", "B": "Mother-In-Law", "C": "Niece-Nephew", "D": "Step-Daughter", "E": "Step-Father", "F": "Step-Mother", "G": "Step-Son", "H": "Sister-Brother", "I": "Son", "J": "Uncle", "K": "Charity", "L": "Church", "M": "Creditor", "N": "Employer", "O": "Estate", "P": "School", "Q": "Trust", "R": "Other", "S": "Originator", "T": "Domestic Partner" },
+      "Relation to HCE": { "0": "No-Hce-Relation", "1": "Spouse", "2": "Descendant", "3": "Ascendant", "4": "Asc-Dsc", "5": "Domestic Partner", "6": "Estate" },
+      "Allocation Method": { "0": "Equal", "1": "Specified Percent", "2": "Other" },
+      "Address Type": { "D": "Domestic Address", "F": "Foreign Address" },
+      "Display on Statement": { "Y": "Display On Statement", "N": "Do Not Display" }
+    },
+    CM: {
+      "Condense Record": { "": "No", "N": "No", "Y": "Yes" },
+      "Frequency": { "1": "Annual", "2": "Semi-Annual", "3": "Quarterly", "4": "Monthly", "5": "Semi-Monthly", "6": "Biweekly", "7": "Weekly", "8": "Daily" },
+      "Status": { "0": "Active", "1": "Inactive" },
+      "Compensation Type": { "0": "Regular", "1": "Udf 1", "2": "Udf 2", "3": "Udf 3", "4": "Udf 4", "5": "Udf 5", "6": "Udf 6", "7": "Udf 7", "8": "Udf 8", "9": "Udf 9" }
+    },
+    IN: {
+      "Frequency": { "1": "Annual", "2": "Semi Annual", "3": "Quarterly", "4": "Monthly", "5": "Semi Monthly", "6": "Bi Weekly", "7": "Weekly", "8": "Daily", "9": "End Of Month", "A": "Annual(End)", "B": "Semi Annual(End)", "C": "Quarterly(End)" },
+      "Method": { "1": "Amount", "2": "Percent", "3": "Number Of Payments", "5": "Lump Sum/Amt Payments", "6": "Lump Sum/Pct Payments", "7": "Lump Sum/Num Payments", "8": "Single Life Expectancy", "9": "Joint Life Expectancy", "M": "Minimum Required Dist" },
+      "Less-10Yrs": { "0": "No", "1": "Yes" },
+      "Recalculation Option": { "1": "Recalculate", "2": "Do Not Recalculate" },
+      "Global Payment in Progress": { "0": "N/A", "1": "Payment In Progress" }
+    },
+    LH: {
+      "Payment Frequency": { "3": "Quarterly", "4": "Monthly", "5": "Semi-Monthly", "6": "Biwkly", "7": "Weekly", "8": "Daily", "9": "Biwkly Plus", "A": "Weekly Plus", "B": "48 Week" },
+      "Use Indicator": { "": "Conventional", "0": "Conventional", "1": "Residential" },
+      "Repayment Option": { "": "Repay Org Funds", "0": "Repay Org Funds", "1": "Repay By 1St Set Pf Pcts", "2": "Repay By Pl Alloc", "3": "Repay By Lf Pct", "4": "Repay By 2Nd Set Pf Pcts", "5": "Repay By 3Rd Set Pf Pcts", "6": "Repay By As of Lf Pct" },
+      "Amortization Type": { "0": "Accrual", "2": "Declining Balance", "3": "Effective" },
+      "Default Reason Code": { "1": "Administrative", "2": "Bankruptcy", "3": "Death", "4": "Missed Payments", "5": "Nonpayment", "6": "Separation", "7": "Leave Of Absence", "8": "Other", "A": "Udf 1", "B": "Udf 2", "C": "Udf 3" },
+      "Inactive Flag": { "": "Active", "0": "Active", "1": "Normal Payoff", "2": "Discharged", "3": "Defaulted", "4": "Refinanced", "5": "Transferred", "6": "Reversed", "7": "Pending Foreclosure", "8": "Deemed Distributed", "A": "Active Deemed Distributed", "B": "Repaid Deemed Distributed", "C": "Offset Deemed Distributed" },
+      "Loan Originator": { "": "Participant Loan", "0": "Participant Loan", "1": "Plan Loan" },
+      "Amortize Calc Flag": { "": "Old Calculator", "0": "Old Calculator", "1": "New Calculator" },
+      "Constant Day Indicator": { "": "No", "0": "No", "1": "Yes" },
+      "Prior Frequency": { "3": "Quarterly", "4": "Monthly", "5": "Semi-Monthly", "6": "Biwkly", "7": "Weekly", "8": "Daily", "9": "Biwkly Plus", "A": "Weekly Plus", "B": "48 Week" },
+      "Last Payment Calculation": { "": "Last Payment May Vary", "0": "Last Payment May Vary", "1": "All Payments Are Equal" },
+      "Arrears Method": { "": "Lh311 Pmt Date;Std Post", "0": "Lh311 Pmt Date;Std Post", "1": "T385 Pmt Date;Std Post", "2": "T385 Pmt Date;Pay Int 1St", "3": "Lh311 Pmt Date;Nonst Post", "4": "Lh311 Pmt Date;Nonst Post", "5": "Accrued Int 1St;Then Prin", "6": "Accrued Int 1St;Then Prin" },
+      "Advance Payment Date Method": { "": "Post In Increments Lh317", "0": "Post In Increments Lh317", "1": "Post To Principal Arrears" },
+      "Discharge Default Method": { "0": "Principal Only", "1": "Accrue Int Next Pmt Date", "2": "Accrue Int Trade/Trx Date", "3": "Accrue Int Trade/Trx Date", "4": "Interest Due Held Pl762", "5": "Acc Int Trd/Trx Dte Lh762", "6": "Acc Int Trd/Trx Dte + Adl" },
+      "Upfront Interest Indicator": { "": "Upfront Interest Calced", "0": "Upfront Interest Calced", "1": "No Upfront Interest Calc." },
+      "Interest Type": { "": "Fixed", "0": "Fixed", "1": "Variable" },
+      "Spread Type": { "": "Balance", "0": "Balance", "1": "Payment", "2": "Fixed" },
+      "Default Terms": { "": "Default-Loan", "0": "Default-Loan", "1": "Deemed Distributed", "2": "Default Pending Foreclose" }
+    },
+    PF: {
+      "Distribution Default Indicator": { "0": "N/A", "1": "Dist Univ-Cash; Sell Shrs", "2": "Dist Univ-Cash Only", "3": "Dist Whole Shrs;Univ/Frac", "4": "Dist Whole Shrs Only", "5": "Dist Cash;Sell Shrs;Univ" },
+      "Ins Rider Ind": { "0": "N/A", "1": "Rider Attached To Policy" },
+      "Contributions": { "0": "Cntrbs Allowed", "1": "Cntrbs Not Allowed" },
+      "Transfers": { "0": "Xfers To/Frm Fund Allowed", "1": "Xfers From Allowed;Not To", "2": "Xfers To Allowed;Not From", "3": "Xfers Not Allowed To/From", "4": "Xfers To;Special From Ok", "5": "Special Xfers From Allowed", "6": "Special Xfers To;From", "7": "Special Xfers To Allowed", "8": "Special Xfers To/From Allowed" }
+    },
+    PH: {
+      "Status": { "0": "Active And Eligible", "1": "Active; Awaits Suspension", "2": "Rehire; Prior Termination", "3": "Ineligible", "4": "Eligible; Not Participate", "5": "Contributions - Qvec Only", "6": "Break In Service", "7": "Susp Contribs Only", "8": "Sup Pretax Contribs Only", "9": "Er Contribs Only", "10": "Susp From Ee Cntrbs Only", "11": "Susp From Er Cntrbs Only", "12": "Susp From Ee & Er Cntrbs", "13": "Susp From Forf Alloc Only", "14": "Susp Forf Allc & Ee Cntrb", "15": "Susp Forf Allc & Er Cntrb", "16": "Susp Forf & Ee & Er Cntrb", "20": "Ret & Rec Inst Payments", "25": "Pending Inst - No Split", "30": "Term & Awaiting Payment", "31": "Term & Paid Out", "32": "Term With Paymnt Deferred", "33": "Term With Paymnt Forf", "34": "Pending Termination", "35": "Pending Term - No Split" },
+      "Fed Marital Status": { "0": "Unknown", "1": "Single", "2": "Married", "3": "Married-Filing-Separately", "4": "Head-Of-Household" },
+      "Beneficiary Code": { "0": "Not Applicable", "1": "Beneficiary, Not Paid Out", "2": "Deceased Participant", "4": "Paid-Out Beneficiary" },
+      "Account Type": { "": "Part", "0": "Part", "1": "Benef", "2": "Spouse Dec", "3": "Child", "4": "Qdro Spouse", "5": "Qdro Other", "6": "Other Relation", "7": "Child Abuse", "8": "Other Legal", "9": "Domestic Partner", "A": "Estate" },
+      "Withdrawal Pending Ind": { "0": "N/A", "1": "Pending" },
+      "Gender": { "1": "Male", "2": "Female" },
+      "Register Code": { "0": "N/A", "1": "Ten Com - Stock Funds", "2": "Ten Com - Mutual Funds", "3": "Ten Com - Stck,Mutl Funds", "4": "Jt Ten - Stock Funds", "5": "Jt Ten - Mutual Funds", "6": "Jt Ten - Stck,Mutl Funds", "7": "Com Prop - Stock Funds", "8": "Com Prop - Mutual Funds", "9": "Com Prop - Stck,Mutl Funds" },
+      "HCE Ind": { "0": "Non-Highly Comp Employee", "1": "Five Percent Owner", "5": "Hce Since Age 55", "6": "Highly Comp Employee" },
+      "St Marital Status": { "0": "Unknown", "1": "Single", "2": "Married", "3": "Married-Filing-Separately", "4": "Head Of Household" },
+      "Prior HCE Indicator": { "0": "Non-Highly Comp Employee", "1": "Five Percent Owner", "5": "Hce Since Age 55", "6": "Highly Comp Employee" },
+      "Cur Hce Excl": { "0": "Do Not Excl From Top 20%", "1": "No Service In Prior Plan", "2": "Less Than 6 Mths In Pr Pl", "3": "Works Less Than 6 Mth Yr", "4": "Has Not Reached Age 21", "5": "Nonresd Alien No Us Incom", "6": "Collective Bargainig Agmt" },
+      "Prior Hce Excl": { "0": "Do Not Excl From Top 20%", "1": "No Service In Prior Plan", "2": "Less Than 6 Mths In Pr Pl", "3": "Works Less Than 6 Mth Yr", "4": "Has Not Reached Age 21", "5": "Nonresd Alien No Us Incom", "6": "Collective Bargainig Agmt" },
+      "Excess Return Disb Xfer Ovr": { "0": "Override Not In Effect", "1": "Ovr-To-Disb-For-Xcess-Ret", "2": "Ovr-To-Xfer-For-Xcess-Ret" },
+      "Income Averaging Determination": { "": "Income-Avg-Allow-Yes", "0": "Income-Avg-Allow-Yes", "1": "Income-Avg-Allow-No" },
+      "Print EFT Advice": { "": "EFT Advice", "0": "EFT Advice", "1": "No EFT Advice" },
+      "RMD Suppression Indicator": { "0": "Processing-Allowed", "1": "Processing-Suppressed", "2": "Elected 5 year payout", "3": "Elected 10 year payout" },
+      "RMD Calculation Method": { "": "Default To Pl156", "0": "Default To Pl156", "1": "Minus 1 Calculation", "2": "Recalculate Part", "5": "Compare Part and Surv Spouse" },
+      "RMD Beginning Date Options": { "": "Min Dist Begin Dt April 1", "0": "Min Dist Begin Dt April 1", "1": "Min Dist Begin Dt Dec 31" },
+      "Withholding Override Flag": { "": "Ovride-Mand-Whold-Flg-No", "0": "Ovride-Mand-Whold-Flg-No", "1": "Ovride-Mand-Whold-Flg-Pct", "2": "Ovride-Mand-Whold-Flg-Amt", "3": "Ovride-Elec-Whold-Flg-Pct", "4": "Ovride-Elec-Whold-Flg-Amt" },
+      "Withdrawal Restricted": { "": "Withdrawls Not Restricted", "N": "No", "Y": "Yes" },
+      "Withdrawal Restrict Reason": { "0": "Wdrl Allowed", "1": "QDRO", "2": "Spin-Off", "3": "Partial Plan Termination", "4": "Stock Tender", "5": "Un-Cashed Check (Invalid Address)", "6": "Death Payment Issue", "A": "UDF1", "B": "UDF2", "C": "UDF3", "D": "UDF4", "E": "UDF5" },
+      "Spousal Consent": { "0": "N/A", "1": "All Disbursements", "2": "Loans and Hardship Wdrls", "3": "Loans, Inservice and Hardship Wdrls", "4": "Terminations Only", "5": "Hardships Only", "6": "Inservice Only", "7": "Loans Only", "8": "Terminations and Loans", "9": "Terminations and Inservice Wdrls", "A": "Terminations and Hardship Wdrls", "B": "Terminations, Loans and Inservice Wdrls", "C": "Terminations, Inservice and Hardship Wdrls", "D": "Terminations, Loans and Hardship Wdrls", "E": "Loans and Inservice Wdrls", "F": "Inservice and Hardship Wdrls" },
+      "Stat Reason": { "0": "N/A", "1": "With Cause", "2": "Laid Off", "3": "Special", "4": "Retirement", "5": "Permanent Disability", "6": "Death", "7": "100% Withdrawal", "8": "Not Transferred Out", "9": "Converted", "A": "User Defined", "B": "User Defined", "C": "User Defined", "D": "Converted", "E": "Qdro", "F": "Beneficiary", "I": "Irrevocable Declination", "L": "Leave Of Absence", "N": "New Entrant", "R": "Rehire", "T": "Transferred To Other Plan", "V": "Voluntary Termination", "X": "Excluded Class" },
+      "Employee Type": { "": "N/A", "0": "N/A", "1": "Full Time", "2": "Part Time", "3": "Seasonal", "4": "Leased", "5": "Union", "6": "Non-Resident Alien", "7": "Student", "8": "Less Than Required Hours", "9": "Inactive", "A": "Expatriate", "B": "User Defined 1", "C": "User Defined 2", "D": "User Defined 3", "E": "Commission Only" },
+      "Employee Stat": { "A": "Active", "L": "Leave", "T": "Terminated" },
+      "Employee Stat Reason": { "1": "New Hire", "2": "Rehire", "30": "Parental", "31": "Disability", "32": "Military", "33": "Loa Udf 1", "34": "Loa Udf 2", "35": "Loa Udf 3", "36": "Loa Udf 4", "37": "Loa Udf 5", "38": "Loa Udf 6", "39": "Loa Udf 7", "51": "Retire", "52": "Voluntary", "53": "Laid Off", "54": "Permanent Disability", "55": "Temporary Disability", "56": "Death", "57": "With Cause", "91": "User Defined 1", "92": "User Defined 2", "93": "User Defined 3", "94": "User Defined 4", "95": "User Defined 5" },
+      "Loan Default Indicator": { "0": "Per Pl760", "1": "Do Not Default", "2": "Default At First", "3": "Default At Last" },
+      "Health Savings Policy Type": { "0": "Single", "1": "Family" },
+      "Omnipay Rec": { "": "Part Not On Omnipay", "Y": "Part On Omnipay", "N": "Part Not On Omnipay" },
+      "Address Type": { "D": "Domestic Address", "F": "Foreign Address" },
+      "Payroll Frequency": { "1": "Annual", "2": "Semi Annual", "3": "Quarterly", "4": "Monthly", "5": "Twice A Month", "6": "Biweekly", "7": "Weekly", "8": "Daily", "9": "Biweekly Plus", "A": "Weekly Plus", "B": "48 Week" },
+      "5500 Ssa Code": { "": "Part Not On Ssa Rpt", "A": "Part Added To Ssa Rpt", "D": "Part Deleted From Ssa Rpt" },
+      "Tax Identification Number Type": { "": "SSN", "0": "SSN", "1": "EIN", "2": "ITIN", "3": "QIEIN", "9": "Invalid SSN" },
+      "W9 Form Status": { "": "Not Complete", "0": "Not Complete", "1": "Complete" },
+      "U.S. Citizenship Status": { "": "US Citizen", "0": "US Citizen", "1": "Non-Resident Alien", "2": "Resident Alien" },
+      "Non-Resident Alien Status": { "": "Active", "0": "Active", "1": "Inactive" },
+      "Matured Year Distr Ind": { "0": "N/A", "1": "Elected" },
+      "Key Empl Ind": { "0": "Non-Key Employee", "1": "5% Owner", "2": "1% Owner", "3": "One Of Ten Highest Paid", "4": "Officer only", "5": "Prior Key Emp - Exclude", "6": "Prior Key Emp - Include", "7": "5% Owner and Officer", "8": "1% Owner and Officer" },
+      "Default Deferral Flag": { "0": "Not Applicable", "1": "Included", "2": "Opted Out", "3": "Excluded" },
+      "Default Investment Flag": { "0": "Not Applicable", "1": "Included", "2": "Opted Out", "3": "Excluded", "4": "Included Tier2" },
+      "Auto Increase Flag": { "0": "Not Applicable", "1": "Included", "2": "Opted Out", "3": "Excluded" }
+    },
+    PS: {
+      "Vest Ovr Ind": { "0": "No Override Src Vesting", "1": "Override Src Vesting" }
+    },
+    SV: {
+      "Employment Status": { "A": "Active", "L": "Leave", "T": "Terminated" },
+      "Employment Status Reason": { "1": "New Hire", "2": "Rehire", "30": "Parental", "31": "Disablility", "32": "Military", "33": "LOA UDF 1", "34": "LOA UDF 2", "35": "LOA UDF 3", "36": "LOA UDF 4", "37": "LOA UDF 5", "38": "LOA UDF 6", "39": "LOA UDF 7", "51": "Retire", "52": "Voluntary", "53": "Laid Off", "54": "Permanent Disability", "55": "Temporary Disability", "56": "Death", "57": "With Cause", "91": "User Defined 1", "92": "User Defined 2", "93": "User Defined 3", "94": "User Defined 4", "95": "User Defined 5" },
+      "Employee Type": { "0": "N/A", "1": "Full Time", "2": "Part Time", "3": "Seasonal", "4": "Leased", "5": "Union", "6": "Non-resident Alien", "7": "Student", "8": "Less than Required Hours", "9": "Inactive", "A": "Expatriate", "B": "User Defined 1", "C": "User Defined 2", "D": "User Defined 3", "E": "Commission Only" },
+      "Participant Status": { "0": "Active and Eligible", "1": "Active; Awaits Suspension", "2": "Rehire; Prior Termination", "3": "Ineligible", "4": "Eligible; Not Participate", "5": "Contributions - QVEC Only", "6": "Break in Service", "7": "Sup Contribs Only", "8": "Sup PreTax Contribs Only", "9": "ER Contribs Only", "10": "Susp From EE Cntrbs Only", "11": "Susp From ER Cntrbs Only", "12": "Susp From EE & ER Cntrbs", "13": "Susp From Forf Alloc Only", "14": "Susp Forf Allc & EE Cntrb", "15": "Susp Forf Allc & ER Cntrb", "16": "Susp Forf & EE & ER Cntrb", "20": "Ret & Rec Inst Payments", "25": "Pending Inst - No Split", "30": "Term & Awaiting Payment", "31": "Term & Paid Out", "32": "Term With Paymnt Deferred", "33": "Term With Pending Forf", "34": "Pending Termination", "35": "Pending Term - No Split" },
+      "Part Status Reason": { "0": "N/A", "1": "With Cause", "2": "Laid Off", "3": "Special", "4": "Retirement", "5": "Permanent Disability", "6": "Death", "7": "100% Withdrawal", "8": "Not Transferred Out", "9": "Converted", "A": "User Defined", "B": "User Defined", "C": "User Defined", "D": "Converted", "E": "QDRO", "F": "Beneficiary", "I": "Irrevocable Declination", "L": "Leave of Absence", "N": "New Entrant", "R": "Rehire", "T": "Transferred to Other Plan", "V": "Voluntary Termination", "X": "Excluded Class" },
+      "Record Code": { "0": "Active", "1": "Inactive", "2": "Correcting Values", "3": "Inactive - Transfer" },
+      "Prior Svc Eligibility Indicator": { "0": "Use monthly service", "1": "Use annual service" },
+      "Prior Svc Vesting Indicator": { "0": "Use monthly service", "1": "Use annual service" },
+      "Vested Flag": { "0": "No", "1": "Yes" }
+    }
+  };
+  Object.keys(MILLIMAN_VALUE_KEY).forEach(function (code) {
+    var withDescriptions = [];
+    CONFIG.MILLIMAN.layouts[code].forEach(function (field) {
+      withDescriptions.push(field);
+      if (MILLIMAN_VALUE_KEY[code][field.header]) {
+        withDescriptions.push({ header: field.header + " Description", start: field.start, length: field.length, type: "text", trailingSignChar: field.trailingSignChar, valueKey: MILLIMAN_VALUE_KEY[code][field.header] });
+      }
+    });
+    CONFIG.MILLIMAN.layouts[code] = withDescriptions;
+  });
+
+  /* Milliman's QACCT balance report: one row per person, source and fund. It is
+     optional. Its Total Ending Balance is checked against the export's PF balances. */
+  function parseMillimanBalanceReport(text) {
+    var rows = splitDelimitedText(text);
+    var fundTotals = {};
+    var sourceTotals = {};
+    var columns = null;
+    rows.forEach(function (cells) {
+      var headers;
+      var amount;
+      var sourceCode;
+      var fundCode;
+      if (!columns) {
+        headers = cells.map(function (cell) { return trimValue(cell).toLowerCase(); });
+        if (headers.indexOf("source") !== -1 && headers.indexOf("fund") !== -1 && headers.indexOf("total ending balance") !== -1) {
+          columns = { source: headers.indexOf("source"), fund: headers.indexOf("fund"), amount: headers.indexOf("total ending balance") };
+        }
+        return;
+      }
+      amount = parseAmountValue(cells[columns.amount]);
+      sourceCode = trimValue(cells[columns.source]);
+      fundCode = trimValue(cells[columns.fund]);
+      if (sourceCode) { sourceTotals[sourceCode] = (sourceTotals[sourceCode] || 0) + amount; }
+      if (fundCode) { fundTotals[fundCode] = (fundTotals[fundCode] || 0) + amount; }
+    });
+    return columns ? { fundTotals: fundTotals, sourceTotals: sourceTotals } : null;
+  }
+
+  async function parseMillimanFileSet(source, files, runId) {
+    var grouped = {};
+    var foundReports = [];
+    var discardMap = {};
+    var discardReasons = [];
+    var errors = [];
+    var totalLines = 0;
+    var acceptedLines = 0;
+    var discardedLines = 0;
+    var exportFiles = 0;
+    var supplementalSummary = null;
+    var summaryState = createSummaryAccumulator(source, source.layouts);
+    for (var fileIndex = 0; fileIndex < files.length; fileIndex += 1) {
+      var file = files[fileIndex];
+      var text;
+      setLoadingState({ active: true, complete: false, percent: 5 + ((fileIndex / files.length) * 90), title: "Parsing Files", note: "Reading " + file.name + " (" + (fileIndex + 1) + " of " + files.length + ")." });
+      try {
+        text = await readFileAsText(file);
+      } catch (err) {
+        errors.push("Unable to read " + file.name);
+        continue;
+      }
+      if (runId !== parseRunId) { return null; }
+      if (/\.csv$/i.test(file.name)) {
+        supplementalSummary = parseMillimanBalanceReport(text);
+        if (!supplementalSummary) {
+          errors.push(file.name + " was not used. The Milliman balance report needs Source, Fund and Total Ending Balance columns.");
+        }
+        continue;
+      }
+      exportFiles += 1;
+      var lines = text.split(/\r\n|\n|\r/);
+      for (var lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+        if (lineIndex && lineIndex % 2000 === 0) {
+          setLoadingState({ active: true, complete: false, percent: 5 + (((fileIndex + (lineIndex / lines.length)) / files.length) * 90), title: "Parsing Files", note: "Processed " + lineIndex + " of " + lines.length + " line(s) in " + file.name + "." });
+          await new Promise(function (resolve) { window.setTimeout(resolve, 0); });
+          if (runId !== parseRunId) { return null; }
+        }
+        var line = normalizeLineForSource(lines[lineIndex], source);
+        if (!trimValue(line)) { continue; }
+        totalLines += 1;
+        var record = resolveRecordForSource(line, source);
+        if (source.reports.indexOf(record) === -1) {
+          discardedLines += 1;
+          var unexpectedKey = "unexpected:" + (record || "(blank)");
+          if (!discardMap[unexpectedKey]) {
+            discardMap[unexpectedKey] = { type: "unexpected_record", record: record || "(blank)", count: 0 };
+            discardReasons.push(discardMap[unexpectedKey]);
+          }
+          discardMap[unexpectedKey].count += 1;
+          continue;
+        }
+        if (!grouped[record]) { grouped[record] = []; foundReports.push(record); }
+        var fields = source.layouts[record];
+        noteFolderShortRecord(record, fields, line, totalLines);
+        var row = [];
+        for (var k = 0; k < fields.length; k += 1) {
+          var field = fields[k];
+          ParseAnomalies.setContext(record, totalLines, field.header);
+          row.push(formatCleanValue(trimValue(line.substring(field.start - 1, field.start - 1 + field.length)), field.type, field));
+        }
+        ParseAnomalies.clearContext();
+        grouped[record].push(row);
+        acceptedLines += 1;
+        accumulateSummaryRow(summaryState, record, row);
+      }
+    }
+    if (supplementalSummary && !exportFiles) {
+      errors.push("That is the Milliman balance report on its own. Add the EXPORT file so there is something to check it against.");
+      supplementalSummary = null;
+    }
+    return {
+      totalLines: totalLines,
+      acceptedLines: acceptedLines,
+      discardedLines: discardedLines,
+      foundReports: foundReports,
+      discardReasons: discardReasons,
+      grouped: grouped,
+      sourceLabel: source.label,
+      currentFileName: currentFolderName,
+      caseNumber: validateAndFormatCaseNumber(true).formatted,
+      planName: planNameInput ? trimValue(planNameInput.value) : "",
+      summaryTotals: finalizeSummaryAccumulator(summaryState),
+      layoutsByReport: source.layouts,
+      errors: errors,
+      supplementalSummary: supplementalSummary,
+      loadingNote: "Accepted " + acceptedLines + " line(s) and discarded " + discardedLines + "." + (supplementalSummary ? " Balance report loaded for the totals check." : "")
+    };
+  }
+  CONFIG.MILLIMAN.customFolderParser = parseMillimanFileSet;
   CONFIG.PAYCHEX = buildPaychexSourceConfig();
   CONFIG.ONEAMERICA = buildOneAmericaSourceConfig();
   CONFIG.VANGUARD = buildVanguardSourceConfig();
@@ -20451,6 +20699,9 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
     var divisor;
     var decimalPlaces;
     clean = applyFieldFormatOptions(clean, field);
+    if (field && field.valueKey) {
+      return field.valueKey[clean.toUpperCase().replace(/^0+(?=.)/, "")] || "";
+    }
     if (!clean) {
       return "";
     }
@@ -25869,67 +26120,124 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
     {
       match: /contacts/i, label: "Contacts", report: "PLANFACTS",
       firstColumn: 0, lastColumn: 1, labelColumn: 0,
+      dc: { answer: [1] },
       labels: [
-        /^plan name\b/i,
-        /^participating employer name\b/i,
-        /^participating employer effective date\b/i,
-        /^account\s*#/i,
-        /^affiliate\s*#/i
+        planDocsDcLabel(/^plan name\b/i, "Plan", "Plan name"),
+        planDocsDcLabel(/^participating employer name\b/i, "Plan", "Participating employer"),
+        planDocsDcLabel(/^participating employer effective date\b/i, "Plan", "Participating employer effective date"),
+        planDocsDcLabel(/^account\s*#/i, "Plan", "Account #"),
+        planDocsDcLabel(/^affiliate\s*#/i, "Plan", "Affiliate #")
       ]
     },
     {
       match: /plan provisions/i, label: "Plan Provisions", report: "PROVISIONS",
       firstColumn: 1, lastColumn: 7, labelColumn: 2,
       header: /adopter'?s? elections/i,
+      // G is the Transamerica election, F the prior plan's, H the notes.
+      dc: { answer: [6, 5], notes: [7], compare: { column: 5, label: "Prior plan" }, section: 1 },
       labels: [
-        /^effective date of plan/i,
-        /^eligibility exclusions/i,
-        /^age\s*\/\s*service/i,
-        /^entry date/i,
-        /^eligibility computation period/i,
-        /^compensation definition/i,
-        /^automatic enrollment/i,
-        /^type of automatic enrollment/i,
-        /^effective date of auto enrollment/i,
-        /^default\s*%/i,
+        planDocsDcLabel(/^type of plan/i, "Plan", "Type of plan"),
+        planDocsDcLabel(/^effective date of plan/i, "Plan", "Plan effective date"),
+        planDocsDcLabel(/^plan year/i, "Plan", "Plan year"),
+        planDocsDcLabel(/^participating employer ein/i, "Plan", "Participating employer EIN"),
+        planDocsDcLabel(/^cont\.?\s*additional participating employers/i, "Plan", "Additional participating employers (cont.)"),
+        planDocsDcLabel(/^additional participating employers/i, "Plan", "Additional participating employers"),
+        planDocsDcLabel(/^eligibility exclusions/i, "Eligibility", "Excluded classes"),
+        planDocsDcLabel(/^age\s*\/\s*service/i, "Eligibility", "Age and service"),
+        planDocsDcLabel(/^entry date/i, "Eligibility", "Entry date"),
+        planDocsDcLabel(/^eligibility computation period/i, "Eligibility", "Computation period"),
+        planDocsDcLabel(/^eligibility service crediting method/i, "Service", "Eligibility crediting method"),
+        planDocsDcLabel(/^service with other employers.*\bcont\.?$/i, "Service", "Predecessor service (cont.)"),
+        planDocsDcLabel(/^service with other employers/i, "Service", "Predecessor service"),
+        planDocsDcLabel(/^compensation definition/i, "Compensation", "Definition"),
+        planDocsDcLabel(/^compensation exclusions/i, "Compensation", "Exclusions"),
+        planDocsDcLabel(/^compensation period/i, "Compensation", "Period counted"),
+        planDocsDcLabel(/^top paid group/i, "Compensation", "Top paid group election"),
+        planDocsDcLabel(/^deferral limit/i, "Deferrals", "Deferral limit"),
+        planDocsDcLabel(/^bonus election/i, "Deferrals", "Bonus election"),
+        planDocsDcLabel(/^separate deferral election/i, "Deferrals", "Separate HCE election"),
+        planDocsDcLabel(/^age 50 catch[\s-]*up/i, "Deferrals", "Age 50 catch-up"),
+        planDocsDcLabel(/^roth contributions/i, "Deferrals", "Roth"),
+        planDocsDcLabel(/^modification and reinstatement/i, "Deferrals", "When elections can change"),
+        planDocsDcLabel(/^voluntary after[\s-]*tax/i, "Deferrals", "Voluntary after-tax"),
+        planDocsDcLabel(/^automatic enrollment/i, "Auto Enroll", "Automatic enrollment"),
+        planDocsDcLabel(/^type of automatic enrollment/i, "Auto Enroll", "Type"),
+        planDocsDcLabel(/^effective date of auto enrollment/i, "Auto Enroll", "Effective date"),
+        planDocsDcLabel(/^coverage group/i, "Auto Enroll", "Who is covered"),
+        planDocsDcLabel(/^default\s*%/i, "Auto Enroll", "Default %"),
+        planDocsDcLabel(/^90[\s-]*day refund/i, "Auto Enroll", "90 day refund"),
+        planDocsDcLabel(/^automatic increase/i, "Auto Enroll", "Automatic increase"),
+        planDocsDcLabel(/^timing of increase/i, "Auto Enroll", "Timing of increase"),
+        planDocsDcLabel(/^wait period for initial escalation/i, "Auto Enroll", "Wait before first increase"),
         /^hardship withdrawal from elective deferrals/i,
-        /^vesting of matching and non[\s-]*matching/i,
-        /^vesting computation period/i,
-        /^vesting service crediting method/i,
-        /^participant loans/i,
-        /^required minimum distributions/i
+        planDocsDcLabel(/^matching contribution formula/i, "Employer", "Match formula"),
+        planDocsDcLabel(/^matching contribution funding frequency/i, "Employer", "Match frequency"),
+        planDocsDcLabel(/^true[\s-]*up/i, "Employer", "Match true-up"),
+        planDocsDcLabel(/^match on catch[\s-]*up/i, "Employer", "Match on catch-up"),
+        planDocsDcLabel(/^non[\s-]*matching contributions\s*$/i, "Employer", "Non-matching contributions"),
+        planDocsDcLabel(/^safe harbor match formula/i, "Employer", "Safe harbor match"),
+        planDocsDcLabel(/^qaca match formula/i, "Employer", "QACA match"),
+        planDocsDcLabel(/^safe harbor nonelective/i, "Employer", "Safe harbor nonelective"),
+        planDocsDcLabel(/^who does safe harbor apply/i, "Employer", "Who safe harbor applies to"),
+        planDocsDcLabel(/^allocation requirements/i, "Employer", "Allocation requirements"),
+        planDocsDcLabel(/^vesting of matching and non[\s-]*matching/i, "Vesting", "Schedule"),
+        planDocsDcLabel(/^vesting computation period/i, "Vesting", "Computation period"),
+        planDocsDcLabel(/^vesting service crediting method/i, "Vesting", "Crediting method"),
+        planDocsDcLabel(/^top[\s-]*heavy vesting/i, "Vesting", "Top-heavy schedule"),
+        planDocsDcLabel(/^qaca vesting/i, "Vesting", "QACA vesting"),
+        planDocsDcLabel(/^acp test safe harbor vesting/i, "Vesting", "ACP safe harbor vesting"),
+        planDocsDcLabel(/^nra\b/i, "Vesting", "Normal retirement age"),
+        planDocsDcLabel(/^era\b/i, "Vesting", "Early retirement age"),
+        planDocsDcLabel(/^participant loans/i, "Loans", "Loans allowed"),
+        /^required minimum distributions/i,
+        planDocsDcLabel(/^rollovers permitted from/i, "Sources", "Rollovers accepted from"),
+        planDocsDcLabel(/^in[\s-]*plan roth rollovers.*\bnon[\s-]*distributable/i, "Sources", "In-plan Roth rollovers (non-distributable)"),
+        planDocsDcLabel(/^in[\s-]*plan roth rollovers/i, "Sources", "In-plan Roth rollovers (distributable)")
       ]
+    },
+    {
+      match: /loan information/i, label: "Loan Information", report: "PLANFACTS",
+      firstColumn: 0, lastColumn: 3, fromRow: 1, dcTopic: "Loans"
+    },
+    {
+      match: /source mapping/i, label: "Source Mapping", report: "SRCMAP", sourceMap: true
     },
     {
       match: /transition communications/i, label: "Transition Communications", report: "CHECKLIST",
       firstColumn: 0, lastColumn: 2, labelColumn: 0,
+      // Column C holds instructions to whoever fills the form in, not answers.
+      dc: { answer: [1] },
       labels: [
         /^is this a takeover plan or start ?up/i,
         /^employer name/i,
         /^name of prior recordkeeper/i,
         /^what is the asset transfer strategy/i,
-        /^is anyone being auto[- ]?enrolled or re[- ]?enrolled/i,
+        planDocsDcLabel(/^is anyone being auto[- ]?enrolled or re[- ]?enrolled/i, "Auto Enroll", "Auto-enrolling anyone at transition"),
         /^are there any reregistrations/i,
         /^is there a put/i,
         /^name of fund involved in the put/i,
         /^is the fund moving to transamerica/i,
         /^does the takeover plan contain illiquid assets/i,
-        /^will deferral elections be mapped/i,
+        planDocsDcLabel(/^will deferral elections be mapped/i, "Deferrals", "Deferral elections mapped"),
         /^will allocations map/i,
         /^will assets map/i,
-        /^effective date/i,
+        planDocsDcLabel(/^effective date/i, "Plan", "Effective date with Transamerica"),
         /^blackout start date/i,
         /^liquidation date/i,
         /^asset transfer date/i,
         /^go live/i,
-        /^first payroll with transamerica/i,
+        planDocsDcLabel(/^first payroll with transamerica/i, "Plan", "First payroll with Transamerica"),
         /^limited access start date/i,
         /^limited access end date/i,
-        /^what type of deferrals are allowed/i,
+        planDocsDcLabel(/^what type of deferrals are allowed/i, "Deferrals", "Deferral types allowed"),
         /^what is the default fund/i,
-        /^does the plan allow for loans/i,
-        /^does the plan have auto ?enroll/i,
-        /^are we outsourcing eligibility/i
+        planDocsDcLabel(/^does the plan allow for loans/i, "Loans", "Plan allows loans"),
+        planDocsDcLabel(/^does the plan have auto ?enroll/i, "Auto Enroll", "Plan has auto enroll"),
+        planDocsDcLabel(/^does the plan have auto ?escalation/i, "Auto Enroll", "Plan has auto escalation"),
+        planDocsDcLabel(/^does the plan allow auto ?increase/i, "Auto Enroll", "Plan allows auto increase"),
+        planDocsDcLabel(/^are we outsourcing eligibility/i, "Eligibility", "Outsourcing eligibility"),
+        planDocsDcLabel(/^are we outsourcing enrollments/i, "Eligibility", "Outsourcing enrollments"),
+        planDocsDcLabel(/^does the plan allow for roth/i, "Deferrals", "Plan allows Roth")
       ]
     },
     {
@@ -25944,10 +26252,20 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
       match: /outsourcing services/i, label: "Outsourcing Services", report: "CHECKLIST",
       firstColumn: 0, lastColumn: 3, labelColumn: 0,
       header: /master election/i,
+      // C is this adopter's election, B the master default, D the comments.
+      dc: { answer: [2, 1], notes: [3], compare: { column: 1, label: "Master election" } },
       labels: [
-        /^eligibility$/i,
-        /^deferral tracking/i,
-        /^loans$/i,
+        planDocsDcLabel(/^eligibility$/i, "Eligibility", "Eligibility outsourced"),
+        planDocsDcLabel(/^adm\w*\s+wait period.*new/i, "Eligibility", "Admin wait period - new hires"),
+        planDocsDcLabel(/^adm\w*\s+wait period.*rehire/i, "Eligibility", "Admin wait period - rehires"),
+        planDocsDcLabel(/^automated rehire/i, "Eligibility", "Automated rehire"),
+        planDocsDcLabel(/^deferral tracking/i, "Deferrals", "Deferral tracking"),
+        planDocsDcLabel(/^catch[\s-]*up election/i, "Deferrals", "Catch-up election (outsourcing)"),
+        planDocsDcLabel(/^bonus election/i, "Deferrals", "Bonus election (outsourcing)"),
+        planDocsDcLabel(/^escalation$/i, "Auto Enroll", "Escalation outsourced"),
+        planDocsDcLabel(/^auto(?:matic)?\s*increase/i, "Auto Enroll", "Auto increase outsourced"),
+        planDocsDcLabel(/^vesting$/i, "Vesting", "Vesting outsourced"),
+        planDocsDcLabel(/^loans$/i, "Loans", "Loans outsourced"),
         /^required minimum distributions/i,
         /^qdros/i,
         /^participant controlled marital status/i
@@ -25956,6 +26274,94 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
   ];
 
   var PLANDOCS_VALUE_SLOTS = { PLANFACTS: 4, CHECKLIST: 4, PROVISIONS: 7 };
+
+  // A label whose row also becomes a DC Summary row under this topic and field name.
+  function planDocsDcLabel(re, topic, field) {
+    return { re: re, dc: [topic, field] };
+  }
+
+  // The worksheet reader hands back raw cell values, so a date arrives as Excel's
+  // day count and 100% as 1. The DC table turns those back into what the sheet
+  // showed, judging by the field name, and lists a multi-line cell's lines with ";".
+  function planDocsDcValue(value, field) {
+    var text = String(value === undefined || value === null ? "" : value).split(/\r?\n/)
+      .map(planDocsClean).filter(function (line) { return !!line; }).join("; ");
+    var number = Number(text);
+    if (!text || !isFinite(number)) { return text; }
+    if (/date|first payroll/i.test(field) && number > 20000 && number < 80000) {
+      var day = new Date(Date.UTC(1899, 11, 30) + Math.round(number) * 86400000);
+      return (day.getUTCMonth() + 1) + "/" + day.getUTCDate() + "/" + day.getUTCFullYear();
+    }
+    if (/%|vesting/i.test(field) && number >= 0 && number <= 1) {
+      return Math.round(number * 10000) / 100 + "%";
+    }
+    return text;
+  }
+
+  function planDocsOnboardingDc(spec, tabName, row, rowNumber, dc, state) {
+    var config = spec.dc;
+    var answer = "";
+    for (var a = 0; a < config.answer.length && !answer; a += 1) { answer = planDocsDcValue(row[config.answer[a]], dc[1]); }
+    var notes = [];
+    (config.notes || []).forEach(function (column) {
+      var note = planDocsDcValue(row[column], dc[1]);
+      if (note) { notes.push(note); }
+    });
+    if (config.compare) {
+      var other = planDocsDcValue(row[config.compare.column], dc[1]);
+      if (other && answer && other.toLowerCase() !== answer.toLowerCase()) { notes.push(config.compare.label + ": " + other); }
+    }
+    if (!answer && !notes.length) { return; }
+    var section = config.section !== undefined ? planDocsClean(row[config.section]) : "";
+    state.rows.DCSUMMARY.push([dc[0], dc[1], answer, tabName + (section ? " " + section : "") + ", row " + rowNumber, notes.join(" | ")]);
+    state.accepted += 1;
+  }
+
+  // For a tab read top to bottom: the first filled cell is the question, the next
+  // its answer, anything further a comment.
+  function planDocsOnboardingLooseDc(spec, tabName, row, rowNumber, state) {
+    var cells = (row || []).slice(spec.firstColumn, spec.lastColumn + 1)
+      .filter(function (value) { return !!planDocsClean(value); });
+    if (cells.length < 2) { return; }
+    var field = planDocsClean(cells[0]).replace(/:$/, "");
+    if (/^(?:company name|contract|affiliate|participating employer level election|comments)/i.test(field)) { return; }
+    var notes = cells.slice(2).map(function (value) { return planDocsDcValue(value, field); });
+    state.rows.DCSUMMARY.push([spec.dcTopic, field, planDocsDcValue(cells[1], field), tabName + ", row " + rowNumber, notes.join(" | ")]);
+    state.accepted += 1;
+  }
+
+  // Source Mapping is a grid under a "Source Name" header: prior source, its
+  // withdrawal rules and vesting, then the Transamerica name, rules, vesting,
+  // frequency and Active/Frozen. Each source is one row on the Source Mapping
+  // tab and one on the DC Summary.
+  function planDocsReadOnboardingSourceMap(tabName, rows, state) {
+    var start = -1;
+    var r;
+    for (r = 0; r < rows.length && start < 0; r += 1) {
+      if (/^source name/i.test(planDocsClean((rows[r] || [])[0]))) { start = r + 1; }
+    }
+    if (start < 0) {
+      state.notes.push(tabName + ": no Source Name header row was found.");
+      return;
+    }
+    var blanks = 0;
+    for (r = start; r < rows.length && blanks < 3; r += 1) {
+      var cells = [];
+      for (var c = 0; c < 8; c += 1) { cells.push(planDocsDcValue((rows[r] || [])[c], c === 2 || c === 5 ? "vesting" : "")); }
+      if (!planDocsRowHasContent(cells, 0)) { blanks += 1; continue; }
+      blanks = 0;
+      state.rows.SRCMAP.push(["Onboarding Package"].concat(cells));
+      var answer = [cells[7], cells[5] ? "vesting " + cells[5] : "", cells[6], cells[4] ? "withdrawals: " + cells[4] : ""]
+        .filter(function (part) { return !!part; }).join("; ");
+      var notes = [cells[0] ? "Maps from " + cells[0] : "New at Transamerica"];
+      if (cells[2] && cells[2] !== cells[5]) { notes.push("Prior vesting: " + cells[2]); }
+      if (cells[1] && cells[1] !== cells[4]) { notes.push("Prior withdrawals: " + cells[1]); }
+      state.rows.DCSUMMARY.push(["Sources", cells[3] || cells[0], answer, tabName + ", row " + (r + 1), notes.join(" | ")]);
+      state.accepted += 2;
+    }
+  }
+
+  var PLANDOCS_DC_ORDER = ["Plan", "Eligibility", "Service", "Compensation", "Deferrals", "Auto Enroll", "Employer", "Vesting", "Loans", "Sources"];
 
   function planDocsClean(value) {
     return trimValue(String(value === undefined || value === null ? "" : value).replace(/\s+/g, " "));
@@ -26016,16 +26422,18 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
         var text = planDocsClean(cells[spec.labelColumn]);
         if (!text) { continue; }
         for (var i = 0; i < spec.labels.length; i += 1) {
-          if (!claimed[i] && spec.labels[i].test(text)) {
+          var label = spec.labels[i];
+          if (!claimed[i] && (label.re || label).test(text)) {
             claimed[i] = true;
             emit(r);
+            if (label.dc) { planDocsOnboardingDc(spec, tabName, cells, r, label.dc, state); }
             break;
           }
         }
       }
       for (var m = 0; m < spec.labels.length; m += 1) {
         if (!claimed[m]) {
-          state.notes.push(spec.label + ": no row matched " + String(spec.labels[m]) + ".");
+          state.notes.push(spec.label + ": no row matched " + String(spec.labels[m].re || spec.labels[m]) + ".");
         }
       }
       return;
@@ -26034,7 +26442,12 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
     // run dry for several rows in a row, so a single spacer row does not stop it.
     var blanks = 0;
     for (var r = spec.fromRow; r <= rows.length && blanks < 6; r += 1) {
-      if (emit(r)) { blanks = 0; } else { blanks += 1; }
+      if (emit(r)) {
+        blanks = 0;
+        if (spec.dcTopic) { planDocsOnboardingLooseDc(spec, tabName, rows[r - 1], r, state); }
+      } else {
+        blanks += 1;
+      }
     }
   }
 
@@ -26043,6 +26456,7 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
     var sharedStrings = parseSharedStrings(decodeZipText(entries["xl/sharedStrings.xml"]));
     var sheets = parseWorkbookSheets(decodeZipText(entries["xl/workbook.xml"]), decodeZipText(entries["xl/_rels/workbook.xml.rels"]));
     var found = {};
+    var dcStart = state.rows.DCSUMMARY.length;
     for (var s = 0; s < sheets.length; s += 1) {
       var sheet = sheets[s];
       if (!sheet.path || !entries[sheet.path] || sheet.state !== "visible") { continue; }
@@ -26051,12 +26465,22 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
       found[spec.label] = true;
       var rows = parseWorksheetRows(decodeZipText(entries[sheet.path]), sharedStrings);
       state.total += rows.length;
-      planDocsReadOnboardingTab(spec, sheet.name, rows, state);
+      if (spec.sourceMap) {
+        planDocsReadOnboardingSourceMap(sheet.name, rows, state);
+      } else {
+        planDocsReadOnboardingTab(spec, sheet.name, rows, state);
+      }
     }
     for (var i = 0; i < PLANDOCS_ONBOARDING_TABS.length; i += 1) {
       var label = PLANDOCS_ONBOARDING_TABS[i].label;
       if (!found[label]) { state.notes.push("No " + label + " tab was found in the workbook."); }
     }
+    // The answers come from several tabs; group them by topic, keeping sheet order within each.
+    var dcRows = state.rows.DCSUMMARY.splice(dcStart).map(function (row, index) { return { row: row, index: index }; });
+    dcRows.sort(function (a, b) {
+      return (PLANDOCS_DC_ORDER.indexOf(a.row[0]) - PLANDOCS_DC_ORDER.indexOf(b.row[0])) || (a.index - b.index);
+    });
+    dcRows.forEach(function (item) { state.rows.DCSUMMARY.push(item.row); });
   }
 
   /* ---------- PLAN REVIEW DOCUMENT (.docx) ----------
@@ -27819,7 +28243,7 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
       if (!positional) {
         return [field.header, type, value];
       }
-      if (!field.start) {
+      if (!field.start || field.valueKey) {
         return [field.header, "—", "—", "—", "added by the app", value];
       }
       return [field.header, String(field.start), String(field.length), String(field.start + field.length - 1), type, value];
@@ -29394,7 +29818,7 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
       return;
     }
     var source = getSelectedSource();
-    if (!source || !source.summaryIncluded) {
+    if (!source || (!source.summaryIncluded && !result.supplementalSummary)) {
       summaryValidationPanel.innerHTML = "";
       return;
     }
@@ -29498,7 +29922,16 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
           "Fund totals (" + Object.keys(allFundKeys).length + ") from the supplemental summary match the computed record totals. Source totals were extracted from summary money-type labels and were not compared automatically.") +
         "</div>";
     } else {
-      html += "<div class=\"summary-validation-status is-fail\">" +
+      var offLine;
+      if (fundDiffs.length + sourceDiffs.length <= 3) {
+        offLine = fundDiffs.map(function (d) { return "Fund " + d.code + " is off by " + formatTotalAmount(Math.abs(d.diff)) + "."; })
+          .concat(sourceDiffs.map(function (d) { return "Source " + d.code + " is off by " + formatTotalAmount(Math.abs(d.diff)) + "."; })).join(" ");
+      } else {
+        offLine = [[fundDiffs.length, "fund"], [sourceDiffs.length, "source"]]
+          .filter(function (p) { return p[0] > 0; })
+          .map(function (p) { return p[0] + " " + p[1] + (p[0] === 1 ? "" : "s"); }).join(" and ") + " are off.";
+      }
+      html += "<div class=\"summary-validation-status is-fail\" data-off=\"" + escapeHtml(offLine) + "\">" +
         "<strong>Summary Validation Failed</strong>" +
         (compareSourceTotals ?
           "Differences found between the supplemental summary and computed record totals." :
@@ -33163,7 +33596,7 @@ body.studio-ribbon .ws-settings :is(button,input):focus-visible{outline:2px soli
     { key: "AMERITAS", patterns: [/^(?!\d{6}_Valuation_\d{8}\.txt$).*(?:^|[ _-])Valuation[^\/]*\.txt$/i, /^Roth[^\/]*\.txt$/i, /(?:^|[ _-])Disburse\w*[^\/]*\.txt$/i, /Check[ _-]*Register[^\/]*\.txt$/i, /^Loan[ _-]*Distribution[^\/]*\.txt$/i, /^Loan[ _-]*Report[^\/]*\.(?:xlsx|xlsm|xls|csv)$/i, /^Investments?[^\/]*\.(?:xlsx|xlsm|xls|csv|txt)$/i, /^Sources?[^\/]*\.(?:xlsx|xlsm|xls|csv|txt)$/i, /Allocation[ _-]*Base[^\/]*\.txt$/i] },
     { key: "PLANDOCS", patterns: [/Onboarding[ _-]*Package.*\.(?:xlsx|xlsm)$/i, /\.docx$/i, /Merger[ _-]*Compar\w*.*\.pdf$/i, /merger[^\/]*\.pdf$/i] },
     { key: "BASEREMIT", patterns: [/base[ _-]*data.*\.(?:txt|text|dat|csv|xlsx|xlsm)$/i, /remit\w*.*\.(?:txt|text|dat|csv|xlsx|xlsm)$/i, /payroll.*\.(?:txt|text|dat|csv|xlsx|xlsm)$/i, /^\d{8}\d*[ _-]?[A-Z]{2}[\d_-]{5,}\.(?:xlsx|xls|csv|txt|text|dat)$/i] },
-    { key: "MILLIMAN", patterns: [/^EXPORT\.\d{8}\.\d+(?:\.(?:txt|text|dat))?$/i, /milliman[^\/]*\.(?:txt|text|dat)$/i] },
+    { key: "MILLIMAN", patterns: [/^EXPORT\.\d{8}\.\d+(?:\.(?:txt|text|dat))?$/i, /milliman[^\/]*\.(?:txt|text|dat)$/i, /QACCT[^\/]*\.csv$/i] },
     { key: "AMERICANFUNDS", patterns: [/^ZTR051/i] },
     { key: "FIDELITY", patterns: [/^\d{4,6}report\.txt$/i, /^Deconversions?\s+from\s+Fidelity.*\.pdf$/i] }
   ];
@@ -34792,6 +35225,16 @@ SOFTWARE.
   new MutationObserver(syncTotals).observe(totalsHome,{attributes:true,attributeFilter:['hidden']});
   syncTotals();
 
+  const checkPanel=$('#summaryValidationPanel'),checkAlert=make('div','ws-check-alert');
+  checkAlert.setAttribute('role','alert');casebox.after(checkAlert);
+  function syncCheck(){
+    const fail=checkPanel.querySelector('.is-fail');checkAlert.hidden=!fail;checkAlert.replaceChildren();if(!fail)return;
+    const link=make('button','','See the numbers');link.type='button';
+    link.addEventListener('click',()=>{openPane('summary');checkPanel.closest('details').open=true;checkPanel.scrollIntoView({block:'nearest'});});
+    checkAlert.append(make('strong','',"Vendor totals don't match"),make('span','',fail.dataset.off),link);
+  }
+  new MutationObserver(syncCheck).observe(checkPanel,{childList:true});syncCheck();
+
   exportButton.prepend(icon('download'));exportButton.classList.add('ws-export');
   const row=make('div','ws-ribbon-top'),commands=make('div','ws-ribbon-actions'),actions=make('div','ws-ribbon-actions');
   commands.setAttribute('role','toolbar');commands.setAttribute('aria-label','Case commands');
@@ -35327,8 +35770,15 @@ These are in the app now and haven't been given a version number yet.
 
 ### New
 - **DC Summary from the Plan Review Document.** Load a Plan Review Document and get one clean table of how the plan is set up: eligibility, vesting, contributions, loans and more. Useful when the plan isn't built in the system yet.
+- **DC Summary from the Onboarding Package too.** Load an Onboarding Package and the same table fills in from its tabs, including Source Mapping and Loan Information. Where the new plan differs from the old one, the old answer is shown next to it.
 - **What's new.** This page. The app now keeps a running history of every update.
 - **Updated training video** showing all of version 1.0.
+- **Milliman codes spelled out.** Milliman files are full of short codes. Each coded column now has a column next to it that says what the code means, so you don't have to look it up.
+- **Milliman balance check.** If you have Milliman's balance report, drop it in with the export. The app tells you whether the totals match by fund and by source. It's optional.
+
+### Better
+- **Totals that don't match are now hard to miss.** When a vendor's totals don't match what the app added up, a red bar appears above the report and says what is off. One click takes you to the numbers. Before, this was tucked away in the Summary tab.
+- **Milliman reads more than one file.** Drop several Milliman files at once, or add one later, and they are all read together.
 
 ## Version 1.0 — November 16, 2026
 **Workbook Studio becomes the official team app.**
@@ -35460,14 +35910,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - DC Summary reads vesting schedule tables and nested Word tables (`planDocsSplitTables`).
 - `PLANFACTS` now includes Contribution Types and Account Information rows from the Plan Review Document.
 - `Test Samples/Plan Review Documents/Practice PRD.docx`, a fictional Plan Review Document, and its generator `make-practice-prd.py`.
+- DC Summary now also fills from the Onboarding Package (.xlsx/.xlsm). Labels in `PLANDOCS_ONBOARDING_TABS` can carry a DC topic and field (`planDocsDcLabel`); Contacts, Plan Provisions (Transamerica election with the prior plan election as a note when different), Transition Communications and Outsourcing Services (adopter election with the master election as a note) feed it. Rows are grouped by topic in `PLANDOCS_DC_ORDER`, which adds an Employer topic.
+- Onboarding Package: new Source Mapping tab reader (rows under the Source Name header go to `SRCMAP` and one DC row per source) and Loan Information tab reader (`PLANFACTS` plus a Loans DC row per question).
+- Onboarding Package: about 45 more Plan Provisions rows (plan type and year, predecessor service, compensation exclusions and period, deferral limit, bonus, catch-up, Roth, auto increase and timing, match, safe harbor, QACA, allocation requirements, top-heavy vesting, NRA/ERA, rollovers, in-plan Roth rollovers), plus auto escalation, auto increase, Roth and outsourcing enrollments on Transition Communications and admin wait periods, catch-up, bonus, vesting, escalation, auto increase and automated rehire on Outsourcing Services.
+- DC Summary turns Excel date serials back into m/d/yyyy for date fields and decimals into percents for % and vesting fields (`planDocsDcValue`).
+- `Test Samples/Plan Review Documents/Practice Onboarding Package.xlsx`, a fictional Onboarding Package, and its generator `make-practice-onboarding.py`.
 - `CHANGELOG.md` and `WHATS-NEW.md`, shown in the app under What's new.
 - `Send to Work/` (git-ignored): copies of the app, practice copy, phone walkthrough, practice files and Excel macros under plain names. Refreshed by `tools/build-send-folder.cjs`, which `build-demo.cjs` now runs.
+- Milliman: 7.5 Deconversion Value Key built in (`MILLIMAN_VALUE_KEY`). Each of the 93 coded fields on the AI, CM, IN, LH, PF, PH, PS and SV records gets a "`<Header> Description`" column right after it with the code's meaning. Codes are matched uppercase with leading zeros dropped; a blank field uses the key's blank meaning where one exists; an unknown code leaves the description blank. Description columns show as added by the app under How it's read.
+- Milliman: optional balance report check. Dropping the `QACCT` balance report (.csv) with the `EXPORT` file compares its Total Ending Balance by fund and by source with the PF record's Net Cash and shows the result in the summary validation panel (`parseMillimanBalanceReport`, `parseMillimanFileSet`). The report is not exported.
+- `Test Samples/Vendor Files/milliman`: a fictional Milliman export covering all 15 record types and a matching fictional balance report. Vendor checks `milliman` and `milliman-export-only`.
+- Failed totals check bar (`.ws-check-alert`): when `validateSupplementalSummary` fails, a bar appears between the case strip and the report preview naming the mismatches (each fund and source with its difference for up to three, counts beyond that). "See the numbers" opens the Summary pane, opens the totals fold and scrolls to `#summaryValidationPanel`. Applies to every vendor with a totals check. The bar mirrors the panel through a `MutationObserver`, reading its text from `data-off` on the failed status, so it clears whenever the panel does. Screen only; exports are unchanged.
 
 ### Changed
+- Milliman now reads as a file set (`CONFIG.MILLIMAN.customFolderParser`): every dropped export file is read, where before only the first was, and files dropped later are added to the ones already loaded. Pasted text is unchanged.
 - Retired training files (the Data Parser App walkthroughs and the Main File operator guide) moved to `Archive/Old Training`.
 
 ### Documentation
-- Walkthrough video re-cut to 5:09 with vendor additions, How it's read, export folder and separate-files options, and Merger compare. Phone encode at CRF 30.
+- Walkthrough video re-cut to 5:09 with vendor additions, How it's read, export folder and separate-files options, and Merger compare. Phone encode at CRF 30. Email encode at 1280x720, CRF 31, `-tune stillimage` (6.8 MB), used in `Send to Work/`.
 
 ## [1.0.0] - 2026-11-16
 

@@ -29,6 +29,8 @@ const CASES = [
   { name: "voya", files: ["voya/EXTRACT_LH_123456.TXT", "voya/EXTRACT_LF_123456.TXT"] },
   { name: "principal", files: ["principal/1-12345 Principal Test.xlsx"] },
   { name: "ameritas", files: ["ameritas/Participant_Valuation.txt", "ameritas/Participant_Allocation_Base_Report.txt", "ameritas/Disbursement_Report.txt", "ameritas/Loan_Report.csv"] },
+  { name: "milliman", files: ["milliman/EXPORT.20240131.123456", "milliman/123ABC-RPT.QACCT_013124.csv"] },
+  { name: "milliman-export-only", files: ["milliman/EXPORT.20240131.123456"] },
   { name: "broken-empty-file", files: [{ name: "empty.txt", buffer: Buffer.alloc(0) }] },
   { name: "broken-not-a-vendor-file", files: [{ name: "notes.txt", buffer: Buffer.from("Meeting notes\nCall Kim about the plan\nNothing to parse here\n") }] },
   { name: "broken-cut-off-fidelity", files: [{ name: "FIDELITY_cut_off.txt", buffer: cutOff("fidelity/FIDELITY_summary_tabs_mock.txt") }] }

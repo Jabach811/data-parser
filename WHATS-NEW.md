@@ -8,8 +8,15 @@ These are in the app now and haven't been given a version number yet.
 
 ### New
 - **DC Summary from the Plan Review Document.** Load a Plan Review Document and get one clean table of how the plan is set up: eligibility, vesting, contributions, loans and more. Useful when the plan isn't built in the system yet.
+- **DC Summary from the Onboarding Package too.** Load an Onboarding Package and the same table fills in from its tabs, including Source Mapping and Loan Information. Where the new plan differs from the old one, the old answer is shown next to it.
 - **What's new.** This page. The app now keeps a running history of every update.
 - **Updated training video** showing all of version 1.0.
+- **Milliman codes spelled out.** Milliman files are full of short codes. Each coded column now has a column next to it that says what the code means, so you don't have to look it up.
+- **Milliman balance check.** If you have Milliman's balance report, drop it in with the export. The app tells you whether the totals match by fund and by source. It's optional.
+
+### Better
+- **Totals that don't match are now hard to miss.** When a vendor's totals don't match what the app added up, a red bar appears above the report and says what is off. One click takes you to the numbers. Before, this was tucked away in the Summary tab.
+- **Milliman reads more than one file.** Drop several Milliman files at once, or add one later, and they are all read together.
 
 ## Version 1.0 — November 16, 2026
 **Workbook Studio becomes the official team app.**

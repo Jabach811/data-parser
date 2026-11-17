@@ -4,8 +4,8 @@ const root=path.dirname(__dirname),out=path.join(root,'Send to Work');
 const files=[
   ['Workbook Studio.html','Workbook Studio.html'],
   ['Workbook Studio - Demo.html','Workbook Studio - Practice Copy.html'],
-  // The phone cut fits under work email's attachment limit; the full one is 50 MB.
-  ['Training/Workbook Studio Walkthrough - Phone.mp4','Workbook Studio Walkthrough.mp4'],
+  // 720p cut kept under 10 MB for work email; the full one is 50 MB.
+  ['Training/Workbook Studio Walkthrough - Email.mp4','Workbook Studio Walkthrough.mp4'],
   ['Test Samples/Plan Review Documents/Practice PRD.docx','Practice Files/Practice Plan Review Document.docx'],
   ['Test Samples/Merger Compares/Practice merger compare - Harbor View Academy.pdf','Practice Files/Practice Merger Compare.pdf'],
   ['Excel Macros/Build CONV File.txt','Excel Macros/Build CONV File.txt'],
