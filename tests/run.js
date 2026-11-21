@@ -39,6 +39,9 @@ const CASES = [
   { name: "voya", files: ["voya/EXTRACT_LH_123456.TXT", "voya/EXTRACT_LF_123456.TXT"] },
   { name: "principal", files: ["principal/1-12345 Principal Test.xlsx"] },
   { name: "ascensus", files: ["ascensus/123456 CONVERSION FILE.xlsx"] },
+  { name: "alerus", files: ["PT", "BALALLOC.123456.20261115.PART1", "BALALLOC.123456.20261115.PART2", "CONTRIB", "DISB", "DISBSC", "LOAN", "LOANPMT", "HILN"].map(function (code) { return "alerus/SERVTRM" + code + (code.indexOf(".") > -1 ? "" : ".123456.20261115") + ".csv"; }).concat(["alerus/Participant Valuation Summary.txt"]) },
+  // One end balance on the summary changed, so the check against BALALLOC must name that person.
+  { name: "alerus-summary-mismatch", files: [{ name: "SERVTRMBALALLOC.123456.20261115.PART1.csv", buffer: fs.readFileSync(path.join(VENDOR, "alerus", "SERVTRMBALALLOC.123456.20261115.PART1.csv")) }, { name: "SERVTRMBALALLOC.123456.20261115.PART2.csv", buffer: fs.readFileSync(path.join(VENDOR, "alerus", "SERVTRMBALALLOC.123456.20261115.PART2.csv")) }, { name: "Participant Valuation Summary.txt", buffer: Buffer.from(fs.readFileSync(path.join(VENDOR, "alerus", "Participant Valuation Summary.txt"), "utf8").replace("     12,000.00\r\n", "     12,000.10\r\n")) }] },
   { name: "ameritas", files: ["ameritas/Participant_Valuation.txt", "ameritas/Participant_Allocation_Base_Report.txt", "ameritas/Disbursement_Report.txt", "ameritas/Loan_Report.csv"] },
   { name: "voyaadp", files: ["voyaadp/123456_654321_20250714_064551_dcfile.txt", "voyaadp/ADPCONRPT.PART.123456.20250714.065713.csv"] },
   { name: "voyaadp-dcfile-only", files: ["voyaadp/123456_654321_20250714_064551_dcfile.txt"] },

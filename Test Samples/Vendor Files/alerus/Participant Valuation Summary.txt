@@ -1,0 +1,133 @@
+PAGE     1      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/11/15        236E 09:00
+
+PLAN 123456       Sample Manufacturing Co 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-00-0101              EE# 1001    STATUS: ACTIVE   00     LOCATION:
+  =>Sample, Alex J
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/11/15
+  SAMPLE GROWTH      G1A 100.0%   8,800.00       3,000.00         800.00            .00      600.00-           .00     12,000.00
+  SAMPLE GROWTH      G1D 100.0%   2,100.00         500.00         400.00            .00          .00           .00      3,000.00
+  SAMPLE BOND        B2A 100.0%   2,200.00         300.00            .00            .00          .00           .00      2,500.00
+  LOAN FUND          LNA          4,900.00            .00            .00            .00      578.91-           .00      4,321.09
+  ** TOTAL                       18,000.00       3,800.00       1,200.00            .00    1,178.91-           .00     21,821.09
+  ***** INVESTMENTS
+  G1 FUND            G1*         10,900.00       3,500.00       1,200.00            .00      600.00-           .00     15,000.00
+  B2 FUND            B2*          2,200.00         300.00            .00            .00          .00           .00      2,500.00
+  LN FUND            LN*          4,900.00            .00            .00            .00      578.91-           .00      4,321.09
+  ***** SOURCES
+  Employee 401       **A         15,900.00       3,300.00         800.00            .00    1,178.91-           .00     18,821.09
+  Employer Profit S  **D          2,100.00         500.00         400.00            .00          .00           .00      3,000.00
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     2      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/11/15        236E 09:00
+
+PLAN 123456       Sample Manufacturing Co 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-00-0102              EE# 1002    STATUS: ACTIVE   00     LOCATION:
+  =>Testcase, Bria
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/11/15
+  SAMPLE GROWTH      G1A 100.0%   3,400.00       1,700.00       1,150.00      1,250.00-          .00           .00      5,000.00
+  SAMPLE GROWTH      G17 100.0%     500.00         900.00         100.00            .00          .00           .00      1,500.00
+  SAMPLE BOND        B2F 100.0%     300.00         450.00          50.00            .00          .00           .00        800.00
+  ** TOTAL                        4,200.00       3,050.00       1,300.00      1,250.00-          .00           .00      7,300.00
+  ***** INVESTMENTS
+  G1 FUND            G1*          3,900.00       2,600.00       1,250.00      1,250.00-          .00           .00      6,500.00
+  B2 FUND            B2*            300.00         450.00          50.00            .00          .00           .00        800.00
+  ***** SOURCES
+  Employee 401       **A          3,400.00       1,700.00       1,150.00      1,250.00-          .00           .00      5,000.00
+  ROTH Deferral      **7            500.00         900.00         100.00            .00          .00           .00      1,500.00
+  Employer Safe Har  **F            300.00         450.00          50.00            .00          .00           .00        800.00
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     3      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/11/15        236E 09:00
+
+PLAN 123456       Sample Manufacturing Co 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-00-0103              EE# 1003    STATUS: TERM     00     LOCATION:
+  =>Example, Casey
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/11/15
+  SAMPLE BOND        B2A 100.0%   5,900.00       1,100.00            .00      5,000.00-          .00           .00      2,000.00
+  SAMPLE BOND        B2R 100.0%   9,750.00            .00         250.00            .00          .00           .00     10,000.00
+  ** TOTAL                       15,650.00       1,100.00         250.00      5,000.00-          .00           .00     12,000.00
+  ***** INVESTMENTS
+  B2 FUND            B2*         15,650.00       1,100.00         250.00      5,000.00-          .00           .00     12,000.00
+  ***** SOURCES
+  Employee 401       **A          5,900.00       1,100.00            .00      5,000.00-          .00           .00      2,000.00
+  Employee Rollover  **R          9,750.00            .00         250.00            .00          .00           .00     10,000.00
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     4      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/11/15        236E 09:00
+
+PLAN 123456       Sample Manufacturing Co 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  999-99-9999              EE#         STATUS: ACTIVE   00     LOCATION:
+  =>FORFEITURE ACCOUNT
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/11/15
+  SAMPLE GROWTH      G1D 100.0%     300.00            .00          45.67            .00          .00           .00        345.67
+  ***** INVESTMENTS
+  G1 FUND            G1*            300.00            .00          45.67            .00          .00           .00        345.67
+  ***** SOURCES
+  Employer Profit S  **D            300.00            .00          45.67            .00          .00           .00        345.67
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     5      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/11/15        236E 09:00
+
+PLAN 123456       Sample Manufacturing Co 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  =>PLAN TOTALS
+
+                                 BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID        2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/11/15
+  SAMPLE GROWTH      G1A         12,200.00       4,700.00       1,950.00      1,250.00-      600.00-           .00     17,000.00
+  SAMPLE GROWTH      G1D          2,400.00         500.00         445.67            .00          .00           .00      3,345.67
+  SAMPLE BOND        B2A          8,100.00       1,400.00            .00      5,000.00-          .00           .00      4,500.00
+  LOAN FUND          LNA          4,900.00            .00            .00            .00      578.91-           .00      4,321.09
+  SAMPLE GROWTH      G17            500.00         900.00         100.00            .00          .00           .00      1,500.00
+  SAMPLE BOND        B2F            300.00         450.00          50.00            .00          .00           .00        800.00
+  SAMPLE BOND        B2R          9,750.00            .00         250.00            .00          .00           .00     10,000.00
+  ** TOTAL                       38,150.00       7,950.00       2,795.67      6,250.00-    1,178.91-           .00     41,466.76
+  ***** INVESTMENTS
+  G1 FUND            G1*         15,100.00       6,100.00       2,495.67      1,250.00-      600.00-           .00     21,845.67
+  B2 FUND            B2*         18,150.00       1,850.00         300.00      5,000.00-          .00           .00     15,300.00
+  LN FUND            LN*          4,900.00            .00            .00            .00      578.91-           .00      4,321.09
+  ***** SOURCES
+  Employee 401       **A         25,200.00       6,100.00       1,950.00      6,250.00-    1,178.91-           .00     25,821.09
+  Employer Profit S  **D          2,400.00         500.00         445.67            .00          .00           .00      3,345.67
+  ROTH Deferral      **7            500.00         900.00         100.00            .00          .00           .00      1,500.00
+  Employer Safe Har  **F            300.00         450.00          50.00            .00          .00           .00        800.00
+  Employee Rollover  **R          9,750.00            .00         250.00            .00          .00           .00     10,000.00
+
+    PLAN  PARTICIPANT COUNTS:
+            ACTIVE, FULLY VESTED:       2        SEPARATED, RECEIVING BENEFITS:       0    TERMINATED, AWAITING FORFEITURE:       0
+        ACTIVE, PARTIALLY VESTED:       0  SEPARATED, ENTITLED TO FUTURE BENEFITS:    1         DECEASED WITH BENEFICIARIES:       0
+       TOTAL ACTIVE PARTICIPANTS:       2         TOTAL SEPARATED WITH BENEFITS:      1                     OTHERS ON FILE:       1
+                           TOTAL:       4
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER

@@ -1,0 +1,795 @@
+{
+ "detected": "ALERUS",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "Balance Export",
+  "CONV FILE",
+  "Loan Source",
+  "CIT Balances",
+  "CIT Elections",
+  "BALALLOC",
+  "LOAN_SOURCE",
+  "PRIORYR"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "ALERUS",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "BALALLOC",
+    "Alerus Balances and Allocations",
+    9,
+    ""
+   ],
+   [
+    "",
+    "LOAN_SOURCE",
+    "Loan Source",
+    1,
+    ""
+   ],
+   [
+    "",
+    "PRIORYR",
+    "957 Prior Year Balances",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    6,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Balance Export",
+    8,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Source",
+    1,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Balances",
+    8,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Elections",
+    8,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "3 files selected",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "Case Number",
+    "Type",
+    "Code",
+    "Total",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Employee 401",
+    21500,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "SAMPLE GROWTH FUND",
+    21500
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Employee Rollover",
+    10000,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "SAMPLE BOND FUND",
+    15300
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Employer Profit Sharing",
+    3000,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (2)",
+    36800
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "ROTH Deferral",
+    1500,
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Employer Safe Harbor",
+    800,
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Source Total (5)",
+    36800,
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Balance Export": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source",
+    "Fund",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000101",
+    "Employee 401",
+    "SAMPLE GROWTH FUND",
+    12000
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000101",
+    "Employer Profit Sharing",
+    "SAMPLE GROWTH FUND",
+    3000
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000101",
+    "Employee 401",
+    "SAMPLE BOND FUND",
+    2500
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000102",
+    "Employee 401",
+    "SAMPLE GROWTH FUND",
+    5000
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000102",
+    "ROTH Deferral",
+    "SAMPLE GROWTH FUND",
+    1500
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000102",
+    "Employer Safe Harbor",
+    "SAMPLE BOND FUND",
+    800
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000103",
+    "Employee 401",
+    "SAMPLE BOND FUND",
+    2000
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000103",
+    "Employee Rollover",
+    "SAMPLE BOND FUND",
+    10000
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "SAMPLE GROWTH FUND",
+    "",
+    21500,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "SAMPLE BOND FUND",
+    "",
+    15300,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Loan Source": [
+   [
+    "Social Security Number",
+    "Loan Index",
+    "Source Code",
+    "Loan Balance"
+   ],
+   [
+    "900000101",
+    "",
+    "Employee 401",
+    4321.09
+   ]
+  ],
+  "CIT Balances": [
+   [
+    "Case Number",
+    "SSN",
+    "Source ID",
+    "Fund ID",
+    "Amount"
+   ],
+   [
+    "AB12345   67890",
+    "900000101",
+    "Employee 401",
+    "SAMPLE GROWTH FUND",
+    12000
+   ],
+   [
+    "AB12345   67890",
+    "900000101",
+    "Employer Profit Sharing",
+    "SAMPLE GROWTH FUND",
+    3000
+   ],
+   [
+    "AB12345   67890",
+    "900000101",
+    "Employee 401",
+    "SAMPLE BOND FUND",
+    2500
+   ],
+   [
+    "AB12345   67890",
+    "900000102",
+    "Employee 401",
+    "SAMPLE GROWTH FUND",
+    5000
+   ],
+   [
+    "AB12345   67890",
+    "900000102",
+    "ROTH Deferral",
+    "SAMPLE GROWTH FUND",
+    1500
+   ],
+   [
+    "AB12345   67890",
+    "900000102",
+    "Employer Safe Harbor",
+    "SAMPLE BOND FUND",
+    800
+   ],
+   [
+    "AB12345   67890",
+    "900000103",
+    "Employee 401",
+    "SAMPLE BOND FUND",
+    2000
+   ],
+   [
+    "AB12345   67890",
+    "900000103",
+    "Employee Rollover",
+    "SAMPLE BOND FUND",
+    10000
+   ]
+  ],
+  "CIT Elections": [
+   [
+    "Case Number",
+    "SSN",
+    "Source ID",
+    "Fund ID",
+    "Percent",
+    "Default"
+   ],
+   [
+    "AB12345   67890",
+    "900000101",
+    "Employee 401",
+    "SAMPLE GROWTH FUND",
+    100,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900000101",
+    "Employer Profit Sharing",
+    "SAMPLE GROWTH FUND",
+    100,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900000101",
+    "Employee 401",
+    "SAMPLE BOND FUND",
+    100,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900000102",
+    "Employee 401",
+    "SAMPLE GROWTH FUND",
+    100,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900000102",
+    "ROTH Deferral",
+    "SAMPLE GROWTH FUND",
+    100,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900000102",
+    "Employer Safe Harbor",
+    "SAMPLE BOND FUND",
+    100,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900000103",
+    "Employee 401",
+    "SAMPLE BOND FUND",
+    100,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900000103",
+    "Employee Rollover",
+    "SAMPLE BOND FUND",
+    100,
+    "N"
+   ]
+  ],
+  "BALALLOC": [
+   [
+    "Plan Number",
+    "SSN",
+    "Part Name",
+    "Fund Name",
+    "Money Type",
+    "Share Balance",
+    "Mkt Val",
+    "Allocation%",
+    "Vested by fund by source",
+    "Status",
+    "Division"
+   ],
+   [
+    "123456",
+    "900000101",
+    "SAMPLE, ALEX J",
+    "SAMPLE GROWTH FUND",
+    "Employee 401",
+    400,
+    12000,
+    100,
+    12000,
+    "A",
+    ""
+   ],
+   [
+    "123456",
+    "900000101",
+    "SAMPLE, ALEX J",
+    "SAMPLE GROWTH FUND",
+    "Employer Profit Sharing",
+    100,
+    3000,
+    100,
+    3000,
+    "A",
+    ""
+   ],
+   [
+    "123456",
+    "900000101",
+    "SAMPLE, ALEX J",
+    "SAMPLE BOND FUND",
+    "Employee 401",
+    250,
+    2500,
+    100,
+    2500,
+    "A",
+    ""
+   ],
+   [
+    "123456",
+    "900000101",
+    "SAMPLE, ALEX J",
+    "LOAN FUND",
+    "Employee 401",
+    0,
+    4321.09,
+    0,
+    4321.09,
+    "A",
+    ""
+   ],
+   [
+    "123456",
+    "900000102",
+    "TESTCASE, BRIA",
+    "SAMPLE GROWTH FUND",
+    "Employee 401",
+    166.67,
+    5000,
+    100,
+    5000,
+    "A",
+    ""
+   ],
+   [
+    "123456",
+    "900000102",
+    "TESTCASE, BRIA",
+    "SAMPLE GROWTH FUND",
+    "ROTH Deferral",
+    50,
+    1500,
+    100,
+    1500,
+    "A",
+    ""
+   ],
+   [
+    "123456",
+    "900000102",
+    "TESTCASE, BRIA",
+    "SAMPLE BOND FUND",
+    "Employer Safe Harbor",
+    80,
+    800,
+    100,
+    800,
+    "A",
+    ""
+   ],
+   [
+    "123456",
+    "900000103",
+    "EXAMPLE, CASEY",
+    "SAMPLE BOND FUND",
+    "Employee 401",
+    200,
+    2000,
+    100,
+    2000,
+    "T",
+    ""
+   ],
+   [
+    "123456",
+    "900000103",
+    "EXAMPLE, CASEY",
+    "SAMPLE BOND FUND",
+    "Employee Rollover",
+    1000,
+    10000,
+    100,
+    10000,
+    "T",
+    ""
+   ]
+  ],
+  "LOAN_SOURCE": [
+   [
+    "Social Security Number",
+    "Participant Name",
+    "Loan Number",
+    "Source Code",
+    "Loan Balance",
+    "Note"
+   ],
+   [
+    "900000101",
+    "SAMPLE, ALEX J",
+    "",
+    "Employee 401",
+    4321.09,
+    ""
+   ]
+  ],
+  "PRIORYR": [
+   [
+    "SSN",
+    "Participant",
+    "Status",
+    "401K EE",
+    "Net Roth",
+    "Beg Bal",
+    "Contrib",
+    "Earnings",
+    "Payments",
+    "Loans",
+    "Other",
+    "End Bal"
+   ],
+   [
+    "900-00-0101",
+    "Sample, Alex J",
+    "ACTIVE",
+    "",
+    "",
+    18000,
+    3800,
+    1200,
+    0,
+    -1178.91,
+    0,
+    21821.19
+   ],
+   [
+    "900-00-0102",
+    "Testcase, Bria",
+    "ACTIVE",
+    "",
+    "",
+    4200,
+    3050,
+    1300,
+    -1250,
+    0,
+    0,
+    7300
+   ],
+   [
+    "900-00-0103",
+    "Example, Casey",
+    "TERM",
+    "",
+    "",
+    15650,
+    1100,
+    250,
+    -5000,
+    0,
+    0,
+    12000
+   ],
+   [
+    "999-99-9999",
+    "FORFEITURE ACCOUNT",
+    "ACTIVE",
+    "",
+    "",
+    300,
+    0,
+    45.67,
+    0,
+    0,
+    0,
+    345.67
+   ]
+  ]
+ }
+}

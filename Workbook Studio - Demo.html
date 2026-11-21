@@ -9825,8 +9825,8 @@ body.case-studio {
   };
   SOURCE_RUNTIME_CONFIG.ALERUS = {
     cardMeta: SOURCE_CARD_META.ALERUS,
-    fileAccept: ".csv,.xlsx,.xlsm,.pdf",
-    filePickerHelpText: "Alerus mode is active. Drop the service termination CSV files, one at a time or together, and, if you have it, the Participant Valuation Summary PDF.",
+    fileAccept: ".csv,.xlsx,.xlsm,.pdf,.txt",
+    filePickerHelpText: "Alerus mode is active. Drop the service termination CSV files, one at a time or together, and, if you have it, the Participant Valuation Summary (PDF or text file).",
     normalizers: {}
   };
   SOURCE_RUNTIME_CONFIG.AMERITAS = {
@@ -17865,8 +17865,9 @@ body.case-studio {
      SERVICETERM<code>, SERVTERM<code> or SERVTRM<code> followed by plan number
      and run date. LOAN and LOANPMT are the same reports as LN and LPMT.
      BALALLOC can arrive split across PART1, PART2, ... and the parts are
-     appended to one report. The Participant Valuation Summary PDF is the plan
-     summary report and is held for reference, not parsed. */
+     appended to one report. The Participant Valuation Summary (RPT-957, PDF
+     or text) is read like Milliman's and its end balances are checked
+     against BALALLOC. */
 
   var ALERUS_FILE_SET = {
     label: "Alerus",
@@ -17884,7 +17885,7 @@ body.case-studio {
     ]
   };
 
-  var ALERUS_SUMMARY_PATTERN = /PARTICIPANT[ _-]*VALUATION[ _-]*SUMMARY.*\.pdf$/i;
+  var ALERUS_SUMMARY_PATTERN = /PARTICIPANT[ _-]*VALUATION[ _-]*SUMMARY.*\.(?:pdf|txt)$/i;
   var ALERUS_SSN_KEYS = ["ssn"];
   var ALERUS_PLACEHOLDER_SSN = "000000001";
   var ALERUS_DECIMAL_HINTS = /(amt|amount|balance|mktval|principal|interest|rate|contributions|distributed|month|pre87|post86|hardship|rothdeferrals|rothqualdist|cntrb|aftertax|allocation|vested)/;
@@ -17899,7 +17900,8 @@ body.case-studio {
     }
   };
 
-  var ALERUS_DEEMED_STATUSES = ["Defaulted", "Deemed Distributed", "Active Deemed Distributed", "Pending Deemed Distributed", "Offset Deemed Distributed"];
+  // Loan STATUS codes for Defaulted and the Deemed Distributed kinds.
+  var ALERUS_DEEMED_STATUSES = ["3", "8", "A", "B", "C"];
   var ALERUS_LOAN_HEADER_LAYOUT = [
     { header: "Social Security Number", type: "text" },
     { header: "Participant Name", type: "text" },
@@ -17930,7 +17932,7 @@ body.case-studio {
       mode: "folder",
       supportsExport: true,
       supportsBreakdown: true,
-      folderModeHelpText: "Alerus mode is active. Drop the service termination CSV files (PT, BALALLOC, CONTRIB, DISB, DISBSC, LOAN, LOANPMT, HILN), one at a time or together. Split BALALLOC parts are joined, and the app tracks which ones are still outstanding.",
+      folderModeHelpText: "Alerus mode is active. Drop the service termination CSV files (PT, BALALLOC, CONTRIB, DISB, DISBSC, LOAN, LOANPMT, HILN) and the Participant Valuation Summary (PDF or text file), one at a time or together. Split BALALLOC parts are joined, and the app tracks which ones are still outstanding.",
       reports: [],
       reportNames: {},
       layouts: {},
@@ -21614,6 +21616,10 @@ body.case-studio {
   CONFIG.MILLIMAN.reports.push(RPT957_REPORT);
   CONFIG.MILLIMAN.reportNames[RPT957_REPORT] = "957 Prior Year Balances";
   CONFIG.MILLIMAN.layouts[RPT957_REPORT] = CONFIG.RPT957.layouts[RPT957_REPORT];
+  // Alerus's Participant Valuation Summary is the same RPT-957 printout.
+  CONFIG.ALERUS.reports.push(RPT957_REPORT);
+  CONFIG.ALERUS.reportNames[RPT957_REPORT] = "957 Prior Year Balances";
+  CONFIG.ALERUS.layouts[RPT957_REPORT] = CONFIG.RPT957.layouts[RPT957_REPORT];
   applySourceRuntimeConfig();
 
   function ensureReportNames() {
@@ -26236,16 +26242,16 @@ body.case-studio {
     var openLoans = {};
     var headerRows = (grouped.LN || []).map(function (row) {
       var ssn = loan(row, "SSN");
-      var status = loan(row, "STATUS Description");
+      var status = loan(row, "STATUS");
       var outstanding = loan(row, "OUTSTANDING PRINCIPAL");
-      var deemed = ALERUS_DEEMED_STATUSES.indexOf(status) > -1;
+      var deemed = ALERUS_DEEMED_STATUSES.indexOf(status.replace(/^0+(?=.)/, "").toUpperCase()) > -1;
       if (alightCents(outstanding) > 0) {
         (openLoans[ssn] = openLoans[ssn] || []).push({ number: loan(row, "LOAN #"), cents: alightCents(outstanding) });
       }
       return [
         ssn, loan(row, "PPT NAME"), loan(row, "LOAN #"), loan(row, "ORIGINAL AMT"),
         alerusIsoDate(loan(row, "ISSUE DATE")),
-        loan(row, "PMT FREQ Description") || loan(row, "PMT FREQ"),
+        loan(row, "PMT FREQ"),
         loan(row, "PMT AMT"), outstanding,
         deemed ? status : "",
         deemed ? alerusIsoDate(loan(row, "LAST PMT DATE")) : "",
@@ -26297,6 +26303,53 @@ body.case-studio {
     };
   }
 
+  // Each person's End Bal on the Participant Valuation Summary should equal their Mkt Val total on BALALLOC.
+  function alerusSummaryTieOut(grouped, layoutsByReport) {
+    function digits(value) {
+      var d = String(value || "").replace(/\D/g, "");
+      return d ? (d.length < 9 ? ("000000000" + d).slice(-9) : d) : "";
+    }
+    var balanceCents = {};
+    (grouped.BALALLOC || []).forEach(function (row) {
+      var ssn = digits(getHeaderValueByCandidates(row, layoutsByReport.BALALLOC || [], ["SSN"]));
+      balanceCents[ssn] = (balanceCents[ssn] || 0) + alightCents(getHeaderValueByCandidates(row, layoutsByReport.BALALLOC || [], ["Mkt Val"]));
+    });
+    var messages = [];
+    var differ = [];
+    var summaryOnly = [];
+    var seen = {};
+    (grouped[RPT957_REPORT] || []).forEach(function (row) {
+      var ssn = digits(row[0]);
+      var endCents = alightCents(row[row.length - 1]);
+      seen[ssn] = true;
+      if (/FORF/i.test(row[1]) && !(ssn in balanceCents)) {
+        messages.push({ type: "message", info: true, label: maskVoyaSsn(ssn) + " \"" + row[1] + "\" is the plan's forfeiture account. Its $" + formatVoyaAmount(endCents / 100) + " is on the Valuation Summary only, not on BALALLOC." });
+        return;
+      }
+      if (!(ssn in balanceCents)) {
+        summaryOnly.push(maskVoyaSsn(ssn) + " ($" + formatVoyaAmount(endCents / 100) + ")");
+      } else if (balanceCents[ssn] !== endCents) {
+        differ.push(maskVoyaSsn(ssn) + " (summary $" + formatVoyaAmount(endCents / 100) + ", BALALLOC $" + formatVoyaAmount(balanceCents[ssn] / 100) + ")");
+      }
+    });
+    var balanceOnly = Object.keys(balanceCents).filter(function (ssn) { return !seen[ssn] && balanceCents[ssn] !== 0; }).map(function (ssn) {
+      return maskVoyaSsn(ssn) + " ($" + formatVoyaAmount(balanceCents[ssn] / 100) + ")";
+    });
+    if (differ.length) {
+      messages.push({ type: "message", label: "Valuation Summary End Bal does not match BALALLOC for " + differ.length + " " + (differ.length === 1 ? "person" : "people") + ": " + differ.join("; ") + "." });
+    }
+    if (summaryOnly.length) {
+      messages.push({ type: "message", label: "On the Valuation Summary but not on BALALLOC: " + summaryOnly.join("; ") + "." });
+    }
+    if (balanceOnly.length) {
+      messages.push({ type: "message", label: "On BALALLOC but not on the Valuation Summary: " + balanceOnly.join("; ") + "." });
+    }
+    if (!differ.length && !summaryOnly.length && !balanceOnly.length) {
+      messages.push({ type: "message", info: true, label: "Valuation Summary vs BALALLOC check passed: every person's End Bal matches their Mkt Val total." });
+    }
+    return messages;
+  }
+
   async function parseAlerusFileSet(source, files, runId) {
     var grouped = {};
     var layoutsByReport = {};
@@ -26307,7 +26360,6 @@ body.case-studio {
     var acceptedLines = 0;
     var discardedLines = 0;
     var unmatched = [];
-    var summaryHeld = "";
     var placeholderRows = 0;
     var fileIndex;
 
@@ -26318,7 +26370,21 @@ body.case-studio {
       setLoadingState({ active: true, complete: false, percent: 5 + ((fileIndex / files.length) * 90), title: "Parsing Files", note: "Reading " + fileName + " (" + (fileIndex + 1) + " of " + files.length + ")." });
 
       if (ALERUS_SUMMARY_PATTERN.test(fileName)) {
-        summaryHeld = fileName;
+        var prior = await parse957PriorYearSource(CONFIG.RPT957, [file], runId);
+        if (!prior) { return null; }
+        var priorRows = prior.grouped[RPT957_REPORT] || [];
+        totalLines += prior.totalLines;
+        acceptedLines += priorRows.length;
+        Array.prototype.push.apply(errors, prior.errors);
+        Array.prototype.push.apply(discardReasons, prior.discardReasons);
+        if (priorRows.length) {
+          if (!grouped[RPT957_REPORT]) {
+            grouped[RPT957_REPORT] = [];
+            layoutsByReport[RPT957_REPORT] = CONFIG.RPT957.layouts[RPT957_REPORT];
+            foundReports.push(RPT957_REPORT);
+          }
+          grouped[RPT957_REPORT] = grouped[RPT957_REPORT].concat(priorRows);
+        }
         continue;
       }
 
@@ -26376,10 +26442,6 @@ body.case-studio {
     }
     var note = "Read " + foundReports.length + " of " + ALERUS_FILE_SET.members.length + " Alerus files.";
     note += missing.length ? " Still outstanding: " + missing.join(", ") + "." : " The set is complete.";
-    if (summaryHeld) {
-      note += " " + summaryHeld + " is held for reference; its plan totals are not read.";
-      discardReasons.push({ type: "message", label: summaryHeld + " is held for reference; its plan totals are not read." });
-    }
     if (placeholderRows) {
       discardReasons.push({ type: "message", label: "Left out " + placeholderRows + " row(s) for the OMNI ONLINE placeholder (SSN 1), which is not a person." });
     }
@@ -26404,6 +26466,9 @@ body.case-studio {
     }
     if (loanReports.mismatched) {
       discardReasons.push({ type: "message", label: loanReports.mismatched + " " + (loanReports.mismatched === 1 ? "person's" : "people's") + " Loan Fund total does not match their open loan balance. See the Note column on the Loan Source report." });
+    }
+    if (grouped.BALALLOC && grouped[RPT957_REPORT]) {
+      Array.prototype.push.apply(discardReasons, alerusSummaryTieOut(grouped, layoutsByReport));
     }
 
     return {
@@ -35777,7 +35842,7 @@ body.case-studio {
     { key: "JOHNHANCOCK", patterns: [/DISCONTINUANCE[ _-]*FILE.*\.(?:xlsx|xlsm)$/i, /EHCD.*\.(?:xlsx|xlsm)$/i,/^(?:[A-Za-z0-9_ -]*[0-9_ -])?(?:AC|AI|BD|DP|ID|IE|IW|LA|LH|LN|MV|RI|RM|VI|YT)\.(?:sdf|csv|txt|xls|xlsx)$/i, /ADMINISTRATIVE[ _-]*REPORT.*\.(?:csv|xls|xlsx)$/i] },
     { key: "TIAA", patterns: [/^DCNV\.(?:ACCUM|ALLOC|CYTD|HOLB|INDIC|KEY|LOAN|LOANFUND|ORIGSTAT|PYTD|SRCE1231)\.csv$/i, /^FUND_TOT_RPT.*\.(?:xlsx|xlsm)$/i] },
     { key: "ALIGHT", patterns: [/(?:^|[ _.-])(?:12LN|BELC|CDF|CDH|CRED|CTEL|CTSR|CVBL|DEDS|EEOR|EEST|ELEC|ESVC|FVBL|HHRT|HINC|IVEL|LOAN|OVER|PDLV|PINC|PPAT|PPCT|PPST|PRAD|PRDP|PRLT|PROP|PRQE|PRSN|PTNS|PYRT|PYSC|RCON|SBHS|WTHL|YTDC|SBAL|LN12)(?:[ _.-][^\/]*)?\.(?:txt|text|dat)$/, /(?:^|[ _-])Records\.(?:txt|text|dat)$/i, /Data[ _-]*Dictionary[^\/]*\.(?:xlsx|xlsm)$/i] },
-    { key: "ALERUS", patterns: [/^(?:SERVICETERM|SERVTERM|SERVTRM)(?:BALALLOC|CONTRIB|DISBSC|DISB|LOANPMT|LPMT|HILN|LOAN|LN|PT)\b.*\.(?:csv|xlsx|xlsm)$/i, /^Participant[ _-]*Valuation[ _-]*Summary.*\.pdf$/i] },
+    { key: "ALERUS", patterns: [/^(?:SERVICETERM|SERVTERM|SERVTRM)(?:BALALLOC|CONTRIB|DISBSC|DISB|LOANPMT|LPMT|HILN|LOAN|LN|PT)\b.*\.(?:csv|xlsx|xlsm)$/i, /^Participant[ _-]*Valuation[ _-]*Summary.*\.(?:pdf|txt)$/i] },
     { key: "AMERITAS", patterns: [/^(?!\d{6}_Valuation_\d{8}\.txt$).*(?:^|[ _-])Valuation[^\/]*\.txt$/i, /^Roth[^\/]*\.txt$/i, /(?:^|[ _-])Disburse\w*[^\/]*\.txt$/i, /Check[ _-]*Register[^\/]*\.txt$/i, /^Loan[ _-]*Distribution[^\/]*\.txt$/i, /^Loan[ _-]*Report[^\/]*\.(?:xlsx|xlsm|xls|csv)$/i, /^Investments?[^\/]*\.(?:xlsx|xlsm|xls|csv|txt)$/i, /^Sources?[^\/]*\.(?:xlsx|xlsm|xls|csv|txt)$/i, /Allocation[ _-]*Base[^\/]*\.txt$/i] },
     { key: "PLANDOCS", patterns: [/Onboarding[ _-]*Package.*\.(?:xlsx|xlsm)$/i, /\.docx$/i, /Merger[ _-]*Compar\w*.*\.pdf$/i, /merger[^\/]*\.pdf$/i] },
     { key: "BASEREMIT", patterns: [/base[ _-]*data.*\.(?:txt|text|dat|csv|xlsx|xlsm)$/i, /remit\w*.*\.(?:txt|text|dat|csv|xlsx|xlsm)$/i, /payroll.*\.(?:txt|text|dat|csv|xlsx|xlsm)$/i, /^\d{8}\d*[ _-]?[A-Z]{2}[\d_-]{5,}\.(?:xlsx|xls|csv|txt|text|dat)$/i] },
@@ -35940,13 +36005,20 @@ body.case-studio {
        loaded they stay with them; by itself the 985 is Voya's. */
     var loanReportsOnly = files.length > 0;
     var millimanReportsOnly = files.length > 0 && accumulatedVendorKey === "MILLIMAN" && accumulatedFiles.length > 0;
-    for (var r = 0; r < files.length && (loanReportsOnly || millimanReportsOnly); r += 1) {
+    // Alerus's Valuation Summary is a 957 too, so one dropped after the Alerus CSVs stays with them.
+    var alerusSummaryOnly = files.length > 0 && accumulatedVendorKey === "ALERUS" && accumulatedFiles.length > 0;
+    for (var r = 0; r < files.length && (loanReportsOnly || millimanReportsOnly || alerusSummaryOnly); r += 1) {
       var is985 = await isLoanReport985(files[r]);
+      var is957 = await isReport957Text(files[r]);
       loanReportsOnly = loanReportsOnly && is985;
-      millimanReportsOnly = millimanReportsOnly && (is985 || await isReport957Text(files[r]));
+      millimanReportsOnly = millimanReportsOnly && (is985 || is957);
+      alerusSummaryOnly = alerusSummaryOnly && (is957 || ALERUS_SUMMARY_PATTERN.test(files[r].name || ""));
     }
     if (millimanReportsOnly) {
       return "MILLIMAN";
+    }
+    if (alerusSummaryOnly) {
+      return "ALERUS";
     }
     if (loanReportsOnly && await looksLikeVoyaFileSet(files)) {
       return "VOYA";
@@ -38031,6 +38103,7 @@ These are in the app now and haven't been given a version number yet.
 - **Voya ADP.** Drop in Voya ADP's dcfile and you get Participant Info, Fund Balance, Loan Header, Loan Source, the conversion amounts, each loan's highest balance in the last 12 months and year-to-date contributions. Add the ADPCONRPT spreadsheet too and the app checks the balances against it by fund and by source. Codes such as payment frequency and loan status stay exactly as Voya wrote them.
 - **BPAS.** Drop in BPAS's deconversion spreadsheets and you get Fund Balance, YTD Contributions, Loan Header and Loan Source, plus a tab for each spreadsheet as it came in. Only open loans go on the Loan Header. The loading note tells you if any of the nine spreadsheets are missing.
 - **John Hancock EHCD Template.** Drop in the EHCD Template workbook and you get Fund Balance, Loan Header, Deferrals, Roth Basis, Prior Year and CIT Elections, plus a tab for each sheet in the workbook. Headers split over several rows are read as one. When two columns share a header, such as the fund name and the percent on the elections tab, each gets its proper name from John Hancock's file guide. CIT Elections leaves out each election set's TOTAL line. Codes such as payment frequency stay exactly as John Hancock wrote them. The loading note tells you which sheets are missing.
+- **Alerus balance check.** Drop in Alerus's Participant Valuation Summary with the other files, as a PDF or a text file. Its year-end balances show on their own tab, and the app checks each person's balance against the BALALLOC file. It tells you who doesn't match. The forfeiture account is only on the summary, so the app names it and its amount instead of calling it a mismatch.
 
 ### Better
 - **Good news no longer looks like a warning.** When a loan report reads cleanly, the app notes how many loans it read and that every payment schedule adds up. Those two notes used to turn the Discarded lines count red. They are still listed, but the count stays at zero unless something needs a look.
@@ -38062,6 +38135,8 @@ These are in the app now and haven't been given a version number yet.
 - **Milliman files dropped with a price file are now recognized.** Dropping the export and the price file together could bring up "Vendor Not Recognized". The app now knows the price file by what is inside it, whatever it is called.
 - **Milliman 957 totals were coming out too high.** Under each person, Milliman prints two extra tables: one of share counts and one of cost. The app was adding those in as if they were dollars. It now passes over them.
 - **Big plan totals on a 957 are read.** When a total is long enough to print touching the letter beside it, the app missed it and the check against the plan total could fail for no reason.
+- **Alerus loan codes stay as written.** The Loan Header was changing Alerus's payment frequency and loan status codes into words. They now come through exactly as Alerus wrote them.
+- **An Alerus summary added later stays with Alerus.** Adding the Valuation Summary after the other Alerus files used to start a different vendor. It now joins the files already loaded.
 - **The app tells you when it couldn't use your folder.** If the browser won't let the app save into the folder you chose, the files go to Downloads. The export window now says so, where before it didn't mention it.
 - **Ascensus is now checked on a practice file.** A made-up Ascensus conversion file, built from the screens you shared, now runs through the app with every check. It turned up three problems, now fixed. The SSN was blank on Balance Export and both CIT tabs. Deferrals showed after-tax amounts instead of each person's contribution rate. Prior Year had balances run together with semicolons. Deferrals now lists each person's rate by money type. Prior Year now holds only the prior-year columns from the Indicative tab.
 
@@ -38241,6 +38316,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `Test Samples/Vendor Files/johnhancock/EHCD Template Test.xlsx`: a fictional EHCD Template workbook with the DU0602 File Specifications column names; its IE tab copies the real tab's look (dashed SSNs, six-word election sets ending in a TOTAL line, both percent and fund headed "Fund", TRUE/FALSE cells). Vendor check `johnhancock-ehcd`.
 - `Test Samples/Vendor Files/ascensus/123456 CONVERSION FILE.xlsx`: a fictional Ascensus conversion workbook built from the tab and column names on Ascensus's screens (General Information, Fund Summary, Indicative, Money Type, Investment Elections, Market Value, Cost Record, Loan Record, Loan File, Period Payment, Model Maintenance, Legend, Available). Three people, a gain/loss plug row (888-88-8888), a loan split over two money types and a deemed loan. Vendor check `ascensus`.
 - Ascensus: `specsBySource.ASCENSUS` gains a Deferrals sheet (from `DEFER`, one row per person per money type with a contribution rate above 0: Money Type, Contribution Rate) and a Prior Year sheet (from `IND`: High Comp Code/Prior Year, HC Reason/Prior Year, Prior Yr End Months of Service, PYTD Compensation). Both were left to `AUTO_SUMMARY_SPECS`, which filled Deferrals with the after-tax basis columns and Prior Year with each person's Market Value beginning balances and loan beginning balances joined by semicolons; those are balances at the start of the report period, not the prior year.
+- `Test Samples/Vendor Files/alerus/`: a fictional Alerus file set built from the column names on Alerus's screens (SERVTRM PT, BALALLOC in two parts, CONTRIB, DISB, DISBSC, LOAN, LOANPMT and HILN CSVs) plus a `Participant Valuation Summary.txt` in the RPT-957 layout. Three people, the OMNI ONLINE placeholder (SSN 1), a deemed loan (status 8), a paid-off loan and a forfeiture account (999-99-9999) that is on the summary only. Vendor checks `alerus` and `alerus-summary-mismatch` (one End Bal changed by 0.10).
+- Alerus: the Participant Valuation Summary's End Bal is checked against BALALLOC (`alerusSummaryTieOut`). Mkt Val is added up per 9-digit SSN and compared with each person's End Bal. A person who differs, or is on only one side, gets a counted note; a summary-only row named like a forfeiture account gets an `info` note with its amount; otherwise an `info` note says the check passed.
 
 ### Changed
 - Excel worksheets are read by scanning the sheet text with patterns (`parseWorksheetRows`, new helpers `decodeXmlText` and `readXmlAttribute`) instead of building a `DOMParser` document. Output is the same. A sheet formatted far below its data (200,000 styled empty rows in a 2.3 MB workbook) went from about 8 s to under 1 s per read. Applies to every vendor read through `readFirstSheetRows`, including the Milliman price file, which is read once to recognise it and again to parse it.
@@ -38258,6 +38335,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Export to a chosen folder writes its files side by side. `saveBlobs` wrote them one at a time and waited for each to close; on Windows the browser hands every file to the system's security check as it closes, so those waits stacked up, once per file. The folder writes now run together (`Promise.all`), and `saveExportFiles` takes a progress callback that `completeExportDownload` uses to show "3 of 6 files saved so far..." in place of a fixed "Saving...". Downloads are unchanged, and so are the exported workbooks. New workspace check `tests/folder-save.js` saves to a stand-in folder where each file is slow to close and fails if the files are written one after another, if any is missing, or if the count is not shown.
 - Plan Review Document: the DC Summary leaves off the fields the team does not use. `planDocsDcLeftOut` checks each row's field name against `PLANDOCS_DC_LEFT_OUT` after lower-casing it and dropping bracketed text, dashes and punctuation, and `planDocsReadDcSummary` skips a match and does not count it as accepted. Left off: Current Document Type, Plan Number, Plan Year, Limitation Year, Effective Date - Startup Plans, Effective Date - Existing Plans, Date of Incorporation, Number of Employees, Grandfathered Plan, Plan Administrator, Waiver of Eligibility Requirements, Service with Unrelated Predecessor Employers, Key, Compensation Determination Period, Compensation for Initial Year of Participation, Compensation Dollar Limitation, Deemed Section 125 Compensation, Compensation is excluded unless below is selected, Compensation Exclusions, Post-Severance Compensation Exclusions, Elective Deferrals, Effective Date for Elective Deferrals, Irregular Pay, Age 50 Catch-up Contributions, Higher Catch-Up limit applies, Coverage for New Employees, Permissible Withdrawals under EACA and under QACA, QACA Default Elective Deferral Percentage, Minimum Loan Amount, Coronavirus-Related Loan Relief, a field named exactly Effective Date, and the row with no field name whose answer begins "Are there different terms and conditions". Roth 401(k) Deferrals, Effective Date with Transamerica, both escalation rows and Contribution types in the plan stay. The Onboarding Package path is unchanged. The practice PRD (`make-practice-prd.py`) gained made-up rows for these fields, and new workspace check `tests/prd-summary.js` fails if any of them comes back or the vesting rows change.
 - Milliman: balances come from the PF record's new `Balance` column, not Net Cash (`SUMMARY_RULES.MILLIMAN.amountHeaders`). This feeds the Fund and Source Breakdown, Balance Export, CONV FILE, Roth Basis and the balance report check. Net Cash is still shown on the PF sheet as the vendor sent it. `parseMillimanBalanceReport` and the file outline's balance comparison (`outlineMillimanBalanceCheck`) now include `Balance`. PF rows are added to the summary after prices are applied, in one pass at the end of `parseMillimanFileSet`.
+- Alerus: the Participant Valuation Summary is read, not just held. It is the same RPT-957 printout Milliman sends, so `parseAlerusFileSet` passes it to `parse957PriorYearSource` and puts its rows on a `PRIORYR` tab ("957 Prior Year Balances"), with the 957's own notes. It is taken as a PDF or a text file (`ALERUS_SUMMARY_PATTERN` and the Alerus file-name signature now end `\.(?:pdf|txt)$`; `fileAccept` adds `.txt`).
 
 ### Fixed
 - Milliman: a full set dropped together (EXPORT, price file, QACCT balance report, RPT-985 loan report and the `.T957` 957 report) came up "Vendor Not Recognized". The 957 is its own source, so the set looked like two vendors. `looksLikeMillimanPriceFile` now accepts a 957 text file next to Milliman-named files the way it accepts the 985 (new `isReport957Text`), and `detectVendorKey` keeps a 957 added to a loaded Milliman case with it. `parseMillimanFileSet` reads the 957 through `parse957PriorYearSource` into a `PRIORYR` tab ("957 Prior Year Balances") in the Milliman workbook, with the same rows and notes as 957 mode. `CONFIG.MILLIMAN.autoSummaryReports` is set to the reports before `PRIORYR`, so the 957's Net Roth column stays out of the Roth Basis sheet. A 957 dropped alone still opens in 957 mode. The 957's "End Bal is as of" and "check passed" notes are now `info`, so they no longer count toward the Discarded lines badge, in either mode. New vendor check `milliman-full-set-with-957`.
@@ -38273,6 +38351,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Export: when a save folder was chosen but the browser refused write access, the files went to Downloads and the dialog only said "sent to Downloads". It now says the browser did not allow saving to that folder and that the files went to Downloads instead.
 - Excel TRUE/FALSE cells came through as 1 and 0. `parseWorksheetRows` now reads a boolean cell (`t="b"`) as TRUE or FALSE, the way Excel shows it. Applies to every vendor read from a workbook.
 - Ascensus: the SSN column was blank on Balance Export, CIT Balances and CIT Elections. `SUMMARY_RULES.ASCENSUS`, `CIT_BALANCE_RULES.ASCENSUS` and `CIT_ELECTION_RULES.ASCENSUS` looked for a header named SSN, but the Market Value and Investment Elections tabs call it Social Security Number. All three now accept either.
+- Alerus Loan Header: Payment Frequency and Loan Status came from the `PMT FREQ Description` and `STATUS Description` columns, so they showed words, not the vendor's codes. `buildAlerusLoanReports` now writes PMT FREQ and STATUS exactly as Alerus sent them. A loan counts as deemed when its STATUS, without leading zeros, is one of `ALERUS_DEEMED_STATUSES` (3, 8, A, B, C); only then are Default Date and the deemed amount filled.
+- Alerus: a Participant Valuation Summary dropped after the CSVs were loaded was taken as another vendor (Ameritas). `detectVendorKey` now keeps a file added to a loaded Alerus case with it when every new file is a 957 report or matches `ALERUS_SUMMARY_PATTERN`.
 
 ### Documentation
 - Walkthrough video re-cut to 5:09 with vendor additions, How it's read, export folder and separate-files options, and Merger compare. Phone encode at CRF 30. Email encode at 1280x720, CRF 31, `-tune stillimage` (6.8 MB), used in `Send to Work/`.
