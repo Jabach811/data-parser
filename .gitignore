@@ -1,3 +1,11 @@
 .superpowers/
 node_modules/
 Send to Work/
+
+# May hold real participant data or internal Transamerica material; the repo is public
+Archive/Old Training/
+Reference/Transamerica Docs/
+Reference/Transamerica Tools Design System.html
+Reference/Vendor Layouts/
+Test Samples/Merger Compares/Laguna Blanca - merger compare extract.xlsx
+Training/
