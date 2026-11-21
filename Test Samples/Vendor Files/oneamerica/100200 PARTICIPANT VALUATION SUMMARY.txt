@@ -1,0 +1,144 @@
+PAGE     1      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/09/30        274E 06:15
+
+PLAN 1-00200       Sample Tooling Company       Sample Tooling Company 401(k) Savings Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-00-0201              EE# 2001    STATUS: ACTIVE   00     LOCATION:
+  =>SAMPLE, DANA M
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/09/30
+  SAMPLE STABLE VAL  142  60.0%  12,000.00       3,600.00         210.15                         .00           .00     15,905.55
+                                                                   95.40 D
+  SAMPLE GROWTH IDX  1G2  40.0%   8,000.00       2,400.00         612.33                   1,500.00-           .00      9,512.33
+  SAMPLE GROWTH IDX  1G1 100.0%   4,000.00       1,200.00 F       288.80                         .00           .00      5,488.80
+  LOAN FUND          LO2               .00                         41.10                    1,500.00           .00      1,541.10
+  ** TOTAL                       24,000.00       7,200.00       1,247.78            .00          .00           .00     32,447.78
+  ***** INVESTMENTS
+  SAMPLE STABLE VAL  14*         12,000.00       3,600.00         305.55            .00          .00           .00     15,905.55
+  SAMPLE GROWTH IDX  1G*         12,000.00       3,600.00         901.13            .00    1,500.00-           .00     15,001.13
+  LOAN FUND          LO*               .00            .00          41.10            .00     1,500.00           .00      1,541.10
+  ***** SOURCES
+  EE DEFR            **2         20,000.00       6,000.00         958.98            .00          .00           .00     26,958.98
+  ER REG             **1          4,000.00       1,200.00         288.80            .00          .00           .00      5,488.80
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     2      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/09/30        274E 06:15
+
+PLAN 1-00200       Sample Tooling Company       Sample Tooling Company 401(k) Savings Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-00-0202              EE# 2002    STATUS: TERM     31     LOCATION:
+  =>TESTCASE, ELI
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/09/30
+  SAMPLE STABLE VAL  142 100.0%  15,500.00                        301.02      5,000.00-W         .00           .00     10,921.52
+                                                                  120.50 D
+  SAMPLE STABLE VAL  141 100.0%   3,055.45                           .00                         .00     3,055.45-X          .00
+  SAMPLE BOND INDEX  2B1               .00                         12.40                         .00      3,055.45 X    2,667.85
+                                                                                                           400.00-F
+  ** TOTAL                       18,555.45            .00         433.92      5,000.00-          .00       400.00-     13,589.37
+  ***** INVESTMENTS
+  SAMPLE STABLE VAL  14*         18,555.45            .00         421.52      5,000.00-          .00     3,055.45-     10,921.52
+  SAMPLE BOND INDEX  2B*               .00            .00          12.40            .00          .00      2,655.45      2,667.85
+  ***** SOURCES
+  EE DEFR            **2         15,500.00            .00         421.52      5,000.00-          .00           .00     10,921.52
+  ER REG             **1          3,055.45            .00          12.40            .00          .00       400.00-      2,667.85
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     3      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/09/30        274E 06:15
+
+PLAN 1-00200       Sample Tooling Company       Sample Tooling Company 401(k) Savings Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-00-0203              EE# 2003    STATUS: ACTIVE   00     LOCATION:
+  =>EXAMPLE, FRANKIE
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/09/30
+  SAMPLE GROWTH IDX  1G9  50.0%        .00                      1,840.60                         .00     62,915.42 X   64,756.02
+  SAMPLE BOND INDEX  2B9  50.0%        .00                        410.20                         .00     62,915.42 X   63,391.67
+                                                                   66.05 D
+  SAMPLE GROWTH IDX  1G2 100.0%     900.00       2,100.00         166.66        250.00-T         .00           .00      2,916.66
+  ** TOTAL                          900.00       2,100.00       2,483.51        250.00-          .00    125,830.84    131,064.35
+  ***** INVESTMENTS
+  SAMPLE GROWTH IDX  1G*            900.00       2,100.00       2,007.26        250.00-          .00     62,915.42     67,672.68
+  SAMPLE BOND INDEX  2B*               .00            .00         476.25            .00          .00     62,915.42     63,391.67
+  ***** SOURCES
+  ROLLOV             **9               .00            .00       2,316.85            .00          .00    125,830.84    128,147.69
+  EE DEFR            **2            900.00       2,100.00         166.66        250.00-          .00           .00      2,916.66
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     4      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/09/30        274E 06:15
+
+PLAN 1-00200       Sample Tooling Company       Sample Tooling Company 401(k) Savings Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  999-99-9999              EE#         STATUS: ACTIVE   00     LOCATION:
+  =>FORFEITURE ACCOUNT
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/09/30
+  SAMPLE STABLE VAL  141 100.0%   1,200.00                         33.30      1,200.00-F         .00        400.00 F      433.30
+  ***** INVESTMENTS
+  SAMPLE STABLE VAL  14*          1,200.00            .00          33.30      1,200.00-          .00        400.00        433.30
+  ***** SOURCES
+  ER REG             **1          1,200.00            .00          33.30      1,200.00-          .00        400.00        433.30
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     5      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/09/30        274E 06:15
+
+PLAN 1-00200       Sample Tooling Company       Sample Tooling Company 401(k) Savings Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  =>PLAN TOTALS
+
+                                 BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID        2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/09/30
+  SAMPLE STABLE VAL  142         27,500.00       3,600.00         727.07      5,000.00-          .00           .00     26,827.07
+  SAMPLE GROWTH IDX  1G2          8,900.00       4,500.00         778.99        250.00-    1,500.00-           .00     12,428.99
+  SAMPLE GROWTH IDX  1G1          4,000.00       1,200.00         288.80            .00          .00           .00      5,488.80
+  LOAN FUND          LO2               .00            .00          41.10            .00     1,500.00           .00      1,541.10
+  SAMPLE STABLE VAL  141          4,255.45            .00          33.30      1,200.00-          .00     2,655.45-        433.30
+  SAMPLE BOND INDEX  2B1               .00            .00          12.40            .00          .00      2,655.45      2,667.85
+  SAMPLE GROWTH IDX  1G9               .00            .00       1,840.60            .00          .00     62,915.42     64,756.02
+  SAMPLE BOND INDEX  2B9               .00            .00         476.25            .00          .00     62,915.42     63,391.67
+  ** TOTAL                       44,655.45       9,300.00       4,198.51      6,450.00-          .00    125,830.84    177,534.80
+  ***** INVESTMENTS
+  SAMPLE STABLE VAL  14*         31,755.45       3,600.00         760.37      6,200.00-          .00     2,655.45-     27,260.37
+  SAMPLE GROWTH IDX  1G*         12,900.00       5,700.00       2,908.39        250.00-    1,500.00-     62,915.42     82,673.81
+  LOAN FUND          LO*               .00            .00          41.10            .00     1,500.00           .00      1,541.10
+  SAMPLE BOND INDEX  2B*               .00            .00         488.65            .00          .00     65,570.87     66,059.52
+  ***** SOURCES
+  EE DEFR            **2         36,400.00       8,100.00       1,547.16      5,250.00-          .00           .00     40,797.16
+  ER REG             **1          8,255.45       1,200.00         334.50      1,200.00-          .00           .00      8,589.95
+  ROLLOV             **9               .00            .00       2,316.85            .00          .00    125,830.84    128,147.69
+
+  DESCRIPTION         ID          UNITS/SHARES        COST/UNIV       MARKET VALUE
+  SAMPLE STABLE VAL  14*                2208.1041          12.3456          27,260.37
+  SAMPLE GROWTH IDX  1G*                6696.6215          12.3456          82,673.81
+  LOAN FUND          LO*                1541.1000           1.0000           1,541.10
+  SAMPLE BOND INDEX  2B*                5350.8554          12.3456          66,059.52
+
+    PLAN  PARTICIPANT COUNTS:
+            ACTIVE, FULLY VESTED:       2        SEPARATED, RECEIVING BENEFITS:       0    TERMINATED, AWAITING FORFEITURE:       0
+        ACTIVE, PARTIALLY VESTED:       0  SEPARATED, ENTITLED TO FUTURE BENEFITS:    1         DECEASED WITH BENEFICIARIES:       0
+       TOTAL ACTIVE PARTICIPANTS:       2         TOTAL SEPARATED WITH BENEFITS:      1                     OTHERS ON FILE:       1
+                           TOTAL:       4
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER

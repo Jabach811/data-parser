@@ -35,6 +35,7 @@ const CASES = [
   { name: "paychex", files: ["paychex/123456M.txt", "paychex/123456LN.txt"] },
   { name: "oneamerica", files: ["oneamerica/A12345PV.TXT", "oneamerica/A12345LN.TXT"] },
   { name: "oneamerica-final", files: ["oneamerica/G12345.FINAL.xlsx"] },
+  { name: "oneamerica-summary", files: ["oneamerica/100200 PARTICIPANT VALUATION SUMMARY.txt"] },
   { name: "vanguard", files: ["vanguard/ENTJ767_TEST.txt", "vanguard/ENTJ768_TEST-PAYROLL-PART.txt"] },
   { name: "voya", files: ["voya/EXTRACT_LH_123456.TXT", "voya/EXTRACT_LF_123456.TXT"] },
   { name: "principal", files: ["principal/1-12345 Principal Test.xlsx"] },

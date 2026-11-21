@@ -12794,7 +12794,7 @@ body.case-studio {
   var VOYA_957_COLS = ["beg", "contrib", "earnings", "payments", "loans", "other", "end"];
   var VOYA_957_COL_LABELS = ["Beg Bal", "Contrib", "Earnings", "Payments", "Loans", "Other", "End Bal"];
   var VOYA_957_SSN_RE = /^\s{0,10}(\d{3}-\d{2}-\d{4})(\s|$)/;
-  var VOYA_957_STATUS_RE = /STATUS:\s+(\S+)/;
+  var VOYA_957_STATUS_RE = /STATUS:\s+(\S+)(?:\s+(\d{1,2})\b)?/;
   var VOYA_957_EE_RE = /401K EE:\s*([\d,]+\.\d{2})/;
   var VOYA_957_NET_ROTH_RE = /NET ROTH:\s*([\d,]+\.\d{2})(-)?/;
   var VOYA_957_MONEY_RE = /^(\d[\d,]*\.\d+|\.\d+)(-)?([A-Z])?$/;
@@ -12866,6 +12866,7 @@ body.case-studio {
       var at = m.index;
       // A wide end balance prints touching the code letter of the amount before it: "1,050.88 X96,364.24".
       if (prev && at - prev.right <= 3 && /^[A-Z][\d.]/.test(tok)) {
+        prev.code = tok.charAt(0);
         tok = tok.slice(1);
         at += 1;
       }
@@ -12873,11 +12874,13 @@ body.case-studio {
       if (mm) {
         prev = {
           value: parseFloat(mm[1].replace(/,/g, "")) * (mm[2] ? -1 : 1),
+          code: mm[3] || "",
           start: at,
           right: at + tok.length
         };
         out.push(prev);
       } else if (prev && VOYA_957_CODE_RE.test(tok) && m.index - prev.right <= 3) {
+        prev.code = tok;
         prev = null;
       } else {
         prev = null;
@@ -12892,6 +12895,7 @@ body.case-studio {
 
   function parseVoya957Text(text) {
     var rows = [];
+    var planRows = [];
     var participants = [];
     var planTotal = null;
     var planCounts = [];
@@ -12922,6 +12926,10 @@ body.case-studio {
           if (d < bestD) { bestD = d; best = ci; }
         }
         row[VOYA_957_COLS[best]] += tk.value;
+        var codeList = row.codes[VOYA_957_COLS[best]];
+        if (codeList && tk.code && codeList.indexOf(tk.code) === -1) {
+          codeList.push(tk.code);
+        }
       }
     }
 
@@ -12969,9 +12977,9 @@ body.case-studio {
         diag.ssnLines += 1;
         flushParticipant();
         planMode = false;
-        p = { ssn: ssnM[1], name: "", status: "", ee: null, netRoth: null, endBal: null };
+        p = { ssn: ssnM[1], name: "", status: "", statusCode: "", ee: null, netRoth: null, endBal: null };
         var sm0 = line.match(VOYA_957_STATUS_RE);
-        if (sm0) { p.status = sm0[1]; }
+        if (sm0) { p.status = sm0[1]; p.statusCode = sm0[2] || ""; }
         section = "Allocation";
         sideTable = false;
         pendingRow = null;
@@ -13075,11 +13083,13 @@ body.case-studio {
           desc: desc,
           id: id,
           alloc: alloc,
-          beg: 0, contrib: 0, earnings: 0, payments: 0, loans: 0, other: 0, end: 0
+          beg: 0, contrib: 0, earnings: 0, payments: 0, loans: 0, other: 0, end: 0,
+          codes: { contrib: [], earnings: [], payments: [], loans: [], other: [] }
         };
         assign(row, toks);
         if (planMode) {
           if (desc === "TOTAL") { planTotal = row.end; }
+          planRows.push(row);
           pendingRow = row;
         } else if (p) {
           rows.push(row);
@@ -13097,9 +13107,10 @@ body.case-studio {
     }
     flushParticipant();
 
-    for (var ri = 0; ri < rows.length; ri += 1) {
+    var allRows = rows.concat(planRows);
+    for (var ri = 0; ri < allRows.length; ri += 1) {
       for (var ci2 = 0; ci2 < VOYA_957_COLS.length; ci2 += 1) {
-        rows[ri][VOYA_957_COLS[ci2]] = Math.round(rows[ri][VOYA_957_COLS[ci2]] * 100) / 100;
+        allRows[ri][VOYA_957_COLS[ci2]] = Math.round(allRows[ri][VOYA_957_COLS[ci2]] * 100) / 100;
       }
     }
     if (planTotal !== null) { planTotal = Math.round(planTotal * 100) / 100; }
@@ -13109,7 +13120,7 @@ body.case-studio {
       }
     }
 
-    return { rows: rows, participants: participants, planTotal: planTotal, planCounts: planCounts, diag: diag };
+    return { rows: rows, planRows: planRows, participants: participants, planTotal: planTotal, planCounts: planCounts, diag: diag };
   }
 
   // Fund rows carry a 3-character fund+source id; anything else is a subtotal line.
@@ -15450,7 +15461,7 @@ body.case-studio {
       supportsExport: true,
       supportsBreakdown: true,
       summaryIncluded: true,
-      folderModeHelpText: "OneAmerica file picker mode is active. Select the FINAL workbook (for example G12345.FINAL.xlsx), or the valuation and loan text files, and the app will classify them automatically.",
+      folderModeHelpText: "OneAmerica file picker mode is active. Select the FINAL workbook (for example G12345.FINAL.xlsx), or the text files (the PARTICIPANT VALUATION SUMMARY and the loan report), and the app will classify them automatically. PLAN DATA and PLAN RECORD KEY files are held for reference.",
       reports: ["BALANCES", "ELECTIONS", "LOAN_HEADER", "LOAN_SOURCE"],
       reportNames: {
         BALANCES: "Balances",
@@ -15471,9 +15482,13 @@ body.case-studio {
           { header: "Allocation Percent", type: "decimal" },
           { header: "Begin Balance", type: "decimal" },
           { header: "Contribution", type: "decimal" },
+          { header: "Contribution Code", type: "text" },
           { header: "Earnings", type: "decimal" },
+          { header: "Earnings Code", type: "text" },
           { header: "Payments", type: "decimal" },
+          { header: "Payments Code", type: "text" },
           { header: "Loans Activity", type: "decimal" },
+          { header: "Loans Code", type: "text" },
           { header: "Other Amount", type: "decimal" },
           { header: "Other Activity Code", type: "text" },
           { header: "End Balance", type: "decimal" },
@@ -15540,158 +15555,69 @@ body.case-studio {
     return oneAmericaTextParser.parseNumber(raw);
   }
 
-  function parseOneAmericaPercent(raw) {
-    return oneAmericaTextParser.parsePercent(raw);
-  }
-
-  function parseOneAmericaOtherValue(raw) {
-    return oneAmericaTextParser.parseOtherValue(raw);
-  }
-
   function buildOneAmericaLayoutRows(layouts, records) {
     return oneAmericaTextParser.buildLayoutRows(layouts, records);
   }
 
-  function parseOneAmericaBalanceDetailLine(line, participant, asOfDate) {
-    var tokens = trimValue(line).split(/\s{2,}/).filter(Boolean);
-    if (tokens.length < 9) {
-      return null;
-    }
-    var rowId = trimValue(tokens[tokens.length - 9] || "");
-    var allocRaw = trimValue(tokens[tokens.length - 8] || "");
-    if (!/^[A-Z0-9]{3}$/.test(rowId) || allocRaw.indexOf("%") === -1) {
-      return null;
-    }
-    var record = {
-      "Participant Id": participant.participantId || "",
-      "Participant Name": participant.participantName || "",
-      "Status": participant.status || "",
-      "Status Code": participant.statusCode || "",
-      "Description": trimValue(tokens.slice(0, tokens.length - 9).join(" ")),
-      "Row ID": rowId,
-      "Fund Code": rowId.substring(0, 2),
-      "Source Code": rowId.substring(2),
-      "Allocation Percent": parseOneAmericaPercent(allocRaw),
-      "Begin Balance": parseOneAmericaNumber(tokens[tokens.length - 7]),
-      "Contribution": parseOneAmericaNumber(tokens[tokens.length - 6]),
-      "Earnings": parseOneAmericaNumber(tokens[tokens.length - 5]),
-      "Payments": parseOneAmericaNumber(tokens[tokens.length - 4]),
-      "Loans Activity": parseOneAmericaNumber(tokens[tokens.length - 3]),
-      "End Balance": parseOneAmericaNumber(tokens[tokens.length - 1]),
-      "As Of Date": asOfDate || ""
-    };
-    var otherInfo = parseOneAmericaOtherValue(tokens[tokens.length - 2]);
-    record["Other Amount"] = otherInfo.amount;
-    record["Other Activity Code"] = otherInfo.code;
-    record["Current Balance"] = record["End Balance"] !== 0 ? record["End Balance"] : record["Other Amount"];
-    if (!record["Description"]) {
-      return null;
-    }
-    if (record["Current Balance"] === 0 && record["Allocation Percent"] === 0) {
-      return null;
-    }
-    return record;
-  }
-
+  // The Participant Valuation Summary is the same RPT-957 printout Voya, Milliman and Alerus send,
+  // so it is read with the shared 957 reader. Fund rows carry a fund (2 characters) + source (1) id.
   function parseOneAmericaBalanceText(text) {
-    var lines = String(text || "").split(/\r\n|\n|\r/);
+    var parsed = parseVoya957Text(text);
+    var asOfMatch = String(text || "").match(/AS OF\s+(\d{4})\/(\d{2})\/(\d{2})/);
+    var asOfDate = asOfMatch ? asOfMatch[1] + "-" + asOfMatch[2] + "-" + asOfMatch[3] : "";
+    var planMatch = String(text || "").match(/^\s*PLAN\s+\d-\d{5}\s+(.+)$/m);
+    var statusCodes = {};
+    parsed.participants.forEach(function (p) { statusCodes[p.ssn] = p.statusCode || ""; });
+
     var holdings = [];
-    var planName = "";
-    var asOfDate = "";
-    var participant = null;
-    var section = "detail";
-    var inPlanTotals = false;
+    voya957MainRows(parsed.rows).forEach(function (r) {
+      var alloc = parseFloat(r.alloc) || 0;
+      if (r.end === 0 && alloc === 0) {
+        return;
+      }
+      holdings.push({
+        "Participant Id": r.ssn,
+        "Participant Name": r.name,
+        "Status": r.status,
+        "Status Code": statusCodes[r.ssn] || "",
+        "Description": r.desc,
+        "Row ID": r.id,
+        "Fund Code": r.id.substring(0, 2),
+        "Source Code": r.id.substring(2),
+        "Allocation Percent": alloc,
+        "Begin Balance": r.beg,
+        "Contribution": r.contrib,
+        "Contribution Code": r.codes.contrib.join(", "),
+        "Earnings": r.earnings,
+        "Earnings Code": r.codes.earnings.join(", "),
+        "Payments": r.payments,
+        "Payments Code": r.codes.payments.join(", "),
+        "Loans Activity": r.loans,
+        "Loans Code": r.codes.loans.join(", "),
+        "Other Amount": r.other,
+        "Other Activity Code": r.codes.other.join(", "),
+        "End Balance": r.end,
+        "Current Balance": r.end,
+        "As Of Date": asOfDate
+      });
+    });
+
     var planTotalFunds = {};
     var planTotalSources = {};
-    var planTotalSection = "detail";
-
-    for (var i = 0; i < lines.length; i += 1) {
-      var line = trimValue(lines[i] || "");
-      if (!line) {
-        continue;
+    parsed.planRows.forEach(function (r) {
+      if (/^[A-Z0-9]{2}\*$/i.test(r.id)) {
+        planTotalFunds[r.id.substring(0, 2)] = (planTotalFunds[r.id.substring(0, 2)] || 0) + r.end;
+      } else if (/^\*\*[A-Z0-9]$/i.test(r.id)) {
+        planTotalSources[r.id.charAt(2)] = (planTotalSources[r.id.charAt(2)] || 0) + r.end;
       }
-      var asOfMatch = line.match(/AS OF\s+(\d{2}[-/]\d{2}[-/]\d{4})/i);
-      if (asOfMatch) {
-        asOfDate = normalizeOneAmericaDate(asOfMatch[1]);
-      }
-      var planMatch = line.match(/^PLAN\s+([A-Z]-\d{5})\s+(.+)$/i);
-      if (planMatch) {
-        planName = trimValue(planMatch[2]);
-        continue;
-      }
-      if (/^=>PLAN TOTALS/i.test(line) || /^\*{4}\s+CONTINUATION OF PLAN TOTALS/i.test(line)) {
-        inPlanTotals = true;
-        planTotalSection = "detail";
-        participant = null;
-        continue;
-      }
-      var participantMatch = line.match(/^(\d{3}-\d{2}-\d{4})(?:\s+EE#\s*[A-Z0-9]+)?(?:\s+STATUS:\s*([A-Z]+)\s+([0-9]{2})\s+LOCATION:\s*(.*))?$/i);
-      if (participantMatch && line.indexOf("PAGE") !== 0) {
-        participant = {
-          participantId: participantMatch[1],
-          participantName: "",
-          status: participantMatch[2] ? participantMatch[2].toUpperCase() : "",
-          statusCode: participantMatch[3] || ""
-        };
-        section = "detail";
-        inPlanTotals = false;
-        continue;
-      }
-      var continuationMatch = line.match(/^\*{4}\s+CONTINUATION OF PARTICIPANT\s+(\d{3}-\d{2}-\d{4})\s+(.+)$/i);
-      if (continuationMatch) {
-        participant = participant || {};
-        participant.participantId = continuationMatch[1];
-        participant.participantName = trimValue(continuationMatch[2]);
-        section = "detail";
-        inPlanTotals = false;
-        continue;
-      }
-      if (/^=>/.test(line) && participant) {
-        participant.participantName = trimValue(line.replace(/^=>/, "").split(/\s{2,}/)[0] || "");
-        continue;
-      }
-      if (/^\*{5}\s+INVESTMENTS/i.test(line)) {
-        if (inPlanTotals) { planTotalSection = "investments"; }
-        section = "investments";
-        continue;
-      }
-      if (/^\*{5}\s+SOURCES/i.test(line)) {
-        if (inPlanTotals) { planTotalSection = "sources"; }
-        section = "sources";
-        continue;
-      }
-      if (/^(PAGE|DESCRIPTION|BIRTH:|HIRE:|ENTRY:|CNTB:|TRNF:|TERM:|F-FORF|Y-PLAN XFER)/i.test(line)) {
-        continue;
-      }
-      if (/^(\*{2}\s+TOTAL|401K EE:)/i.test(line)) {
-        continue;
-      }
-      if (inPlanTotals) {
-        var oaPlanTotalRow = parsePlanTotalLine(line, parseOneAmericaNumber, parseOneAmericaOtherValue);
-        if (oaPlanTotalRow) {
-          if (oaPlanTotalRow.type === "fund") {
-            planTotalFunds[oaPlanTotalRow.code] = (planTotalFunds[oaPlanTotalRow.code] || 0) + oaPlanTotalRow.currentBalance;
-          } else {
-            planTotalSources[oaPlanTotalRow.code] = (planTotalSources[oaPlanTotalRow.code] || 0) + oaPlanTotalRow.currentBalance;
-          }
-        }
-        continue;
-      }
-      if (!participant || section !== "detail") {
-        continue;
-      }
-      var detailRow = parseOneAmericaBalanceDetailLine(line, participant, asOfDate);
-      if (detailRow) {
-        holdings.push(detailRow);
-      }
-    }
+    });
 
     return {
-      planName: planName,
+      planName: planMatch ? planMatch[1].trim().replace(/\s{2,}/g, " ") : "",
       asOfDate: asOfDate,
       holdings: holdings,
       elections: buildOneAmericaElections(holdings),
-      nonBlankLineCount: lines.filter(function (lineItem) { return !!trimValue(lineItem); }).length,
+      nonBlankLineCount: String(text || "").split(/\r\n|\n|\r/).filter(function (lineItem) { return !!trimValue(lineItem); }).length,
       planTotalFunds: planTotalFunds,
       planTotalSources: planTotalSources
     };
@@ -15704,7 +15630,8 @@ body.case-studio {
       if ((holding["Fund Code"] === "LO" || holding["Fund Code"] === "L0") || holding["Allocation Percent"] === 0) {
         continue;
       }
-      var electionKey = holding["Participant Id"] + "|" + holding["Fund Code"];
+      // Each fund + source row carries its own election percent, so they stay apart.
+      var electionKey = holding["Participant Id"] + "|" + holding["Fund Code"] + "|" + holding["Source Code"];
       if (!electionMap[electionKey]) {
         electionMap[electionKey] = {
           "Participant Id": holding["Participant Id"],
@@ -15712,27 +15639,12 @@ body.case-studio {
           "Fund Code": holding["Fund Code"],
           "Source Code": holding["Source Code"],
           "Percent": 0,
-          "As Of Date": holding["As Of Date"],
-          _sourceSet: {}
+          "As Of Date": holding["As Of Date"]
         };
       }
       electionMap[electionKey]["Percent"] += Number(holding["Allocation Percent"] || 0);
-      if (holding["Source Code"]) {
-        electionMap[electionKey]._sourceSet[holding["Source Code"]] = true;
-      }
-      var sourceKeys = Object.keys(electionMap[electionKey]._sourceSet);
-      electionMap[electionKey]["Source Code"] = sourceKeys.length === 1 ? sourceKeys[0] : "";
     }
-
-    var elections = [];
-    var electionKeyName;
-    for (electionKeyName in electionMap) {
-      if (electionMap.hasOwnProperty(electionKeyName)) {
-        delete electionMap[electionKeyName]._sourceSet;
-        elections.push(electionMap[electionKeyName]);
-      }
-    }
-    return elections;
+    return Object.keys(electionMap).map(function (key) { return electionMap[key]; });
   }
 
   function parseOneAmericaLoanHeaderLine(line) {
@@ -16109,7 +16021,8 @@ body.case-studio {
     var allAsOfDates = {};
     var summaryPlanTotalFunds = null;
     var summaryPlanTotalSources = null;
-    var oneAmericaReportNamePattern = /^[A-Z]\d{5}(?:(PV|LN)\.TXT|\.FINAL\.xlsx|\.FINAL\.xlsm)$/i;
+    var oneAmericaReportNamePattern = /^(?:[A-Z]\d{5}(?:(PV|LN)\.TXT|\.FINAL\.xlsx|\.FINAL\.xlsm)|\d+\s+PARTICIPANT VALUATION SUMMARY\.txt)$/i;
+    var oneAmericaHeldNamePattern = /^\d+\s+PLAN (?:DATA|RECORD KEY)\.txt$/i;
 
     function pushGrouped(code, rows) {
       if (!rows || !rows.length) {
@@ -16136,6 +16049,11 @@ body.case-studio {
         note: "Reading " + file.name + " (" + (fileIndex + 1) + " of " + files.length + ")."
       });
       try {
+        if (oneAmericaHeldNamePattern.test(file.name || "")) {
+          skippedFiles += 1;
+          discardReasons.push({ type: "message", label: "Held for reference: " + file.name + ". This file isn't read yet." });
+          continue;
+        }
         if (!oneAmericaReportNamePattern.test(file.name || "")) {
           skippedFiles += 1;
           discardReasons.push({ type: "message", label: "Skipped file: " + file.name + ". The name doesn't match a OneAmerica report name." });
@@ -35835,7 +35753,7 @@ body.case-studio {
     { key: "NATIONWIDE", patterns: [/^NWI/i, /^\d{5}\s*-\s*Plan Summary Report\.pdf$/i] },
     { key: "NEWPORT", patterns: [/^['’]?PME/i, /Liquidation Report.*\.pdf$/i] },
     { key: "PAYCHEX", patterns: [/^\d{6}(?:M|LN)\.txt$/i, /^\d{6}_(?:Valuation|Loans)_\d{8}\.txt$/i, /^\d{6}_(?:Roth|Census)_\d{8}\.pdf$/i, /^\d{6}_AutoEnroll_\d{8}\.xlsx$/i] },
-    { key: "ONEAMERICA", patterns: [/^[A-Z]\d{5}(?:PV|LN)\.TXT$/i, /^[A-Z]\d{5}\.FINAL\.(?:xlsx|xlsm)$/i] },
+    { key: "ONEAMERICA", patterns: [/^[A-Z]\d{5}(?:PV|LN)\.TXT$/i, /^[A-Z]\d{5}\.FINAL\.(?:xlsx|xlsm)$/i, /^\d+\s+(?:PARTICIPANT VALUATION SUMMARY|PLAN DATA|PLAN RECORD KEY)\.txt$/i] },
     { key: "VANGUARD", patterns: [/^ENTJ767.*\.txt$/i, /^ENTJ768.*-PAYROLL-PART\.txt$/i] },
     { key: "PRINCIPAL", patterns: [/^\d-\d{5}\b.*\.(?:xlsx|xlsm)$/i, /DE[ _-]*CONVERSION[ _-]*FILE.*\.(?:xlsx|xlsm)$/i, /^\d{5,6}\b[^\/]*\bfinal[ _-]*(?:report|file)\b[^\/]*\.(?:xlsx|xlsm)$/i] },
     { key: "ASCENSUS", patterns: [/(?:^|[^A-Z])CONVERSION[ _-]*FILE.*\.(?:xlsx|xlsm)$/i] },
@@ -35843,7 +35761,7 @@ body.case-studio {
     { key: "TIAA", patterns: [/^DCNV\.(?:ACCUM|ALLOC|CYTD|HOLB|INDIC|KEY|LOAN|LOANFUND|ORIGSTAT|PYTD|SRCE1231)\.csv$/i, /^FUND_TOT_RPT.*\.(?:xlsx|xlsm)$/i] },
     { key: "ALIGHT", patterns: [/(?:^|[ _.-])(?:12LN|BELC|CDF|CDH|CRED|CTEL|CTSR|CVBL|DEDS|EEOR|EEST|ELEC|ESVC|FVBL|HHRT|HINC|IVEL|LOAN|OVER|PDLV|PINC|PPAT|PPCT|PPST|PRAD|PRDP|PRLT|PROP|PRQE|PRSN|PTNS|PYRT|PYSC|RCON|SBHS|WTHL|YTDC|SBAL|LN12)(?:[ _.-][^\/]*)?\.(?:txt|text|dat)$/, /(?:^|[ _-])Records\.(?:txt|text|dat)$/i, /Data[ _-]*Dictionary[^\/]*\.(?:xlsx|xlsm)$/i] },
     { key: "ALERUS", patterns: [/^(?:SERVICETERM|SERVTERM|SERVTRM)(?:BALALLOC|CONTRIB|DISBSC|DISB|LOANPMT|LPMT|HILN|LOAN|LN|PT)\b.*\.(?:csv|xlsx|xlsm)$/i, /^Participant[ _-]*Valuation[ _-]*Summary.*\.(?:pdf|txt)$/i] },
-    { key: "AMERITAS", patterns: [/^(?!\d{6}_Valuation_\d{8}\.txt$).*(?:^|[ _-])Valuation[^\/]*\.txt$/i, /^Roth[^\/]*\.txt$/i, /(?:^|[ _-])Disburse\w*[^\/]*\.txt$/i, /Check[ _-]*Register[^\/]*\.txt$/i, /^Loan[ _-]*Distribution[^\/]*\.txt$/i, /^Loan[ _-]*Report[^\/]*\.(?:xlsx|xlsm|xls|csv)$/i, /^Investments?[^\/]*\.(?:xlsx|xlsm|xls|csv|txt)$/i, /^Sources?[^\/]*\.(?:xlsx|xlsm|xls|csv|txt)$/i, /Allocation[ _-]*Base[^\/]*\.txt$/i] },
+    { key: "AMERITAS", patterns: [/^(?!\d{6}_Valuation_\d{8}\.txt$|\d+\s+PARTICIPANT VALUATION SUMMARY\.txt$).*(?:^|[ _-])Valuation[^\/]*\.txt$/i, /^Roth[^\/]*\.txt$/i, /(?:^|[ _-])Disburse\w*[^\/]*\.txt$/i, /Check[ _-]*Register[^\/]*\.txt$/i, /^Loan[ _-]*Distribution[^\/]*\.txt$/i, /^Loan[ _-]*Report[^\/]*\.(?:xlsx|xlsm|xls|csv)$/i, /^Investments?[^\/]*\.(?:xlsx|xlsm|xls|csv|txt)$/i, /^Sources?[^\/]*\.(?:xlsx|xlsm|xls|csv|txt)$/i, /Allocation[ _-]*Base[^\/]*\.txt$/i] },
     { key: "PLANDOCS", patterns: [/Onboarding[ _-]*Package.*\.(?:xlsx|xlsm)$/i, /\.docx$/i, /Merger[ _-]*Compar\w*.*\.pdf$/i, /merger[^\/]*\.pdf$/i] },
     { key: "BASEREMIT", patterns: [/base[ _-]*data.*\.(?:txt|text|dat|csv|xlsx|xlsm)$/i, /remit\w*.*\.(?:txt|text|dat|csv|xlsx|xlsm)$/i, /payroll.*\.(?:txt|text|dat|csv|xlsx|xlsm)$/i, /^\d{8}\d*[ _-]?[A-Z]{2}[\d_-]{5,}\.(?:xlsx|xls|csv|txt|text|dat)$/i] },
     { key: "MILLIMAN", patterns: [/^EXPORT\.\d{8}\.\d+(?:\.(?:txt|text|dat))?$/i, /milliman[^\/]*\.(?:txt|text|dat)$/i, /QACCT[^\/]*\.csv$/i] },
@@ -38104,6 +38022,7 @@ These are in the app now and haven't been given a version number yet.
 - **BPAS.** Drop in BPAS's deconversion spreadsheets and you get Fund Balance, YTD Contributions, Loan Header and Loan Source, plus a tab for each spreadsheet as it came in. Only open loans go on the Loan Header. The loading note tells you if any of the nine spreadsheets are missing.
 - **John Hancock EHCD Template.** Drop in the EHCD Template workbook and you get Fund Balance, Loan Header, Deferrals, Roth Basis, Prior Year and CIT Elections, plus a tab for each sheet in the workbook. Headers split over several rows are read as one. When two columns share a header, such as the fund name and the percent on the elections tab, each gets its proper name from John Hancock's file guide. CIT Elections leaves out each election set's TOTAL line. Codes such as payment frequency stay exactly as John Hancock wrote them. The loading note tells you which sheets are missing.
 - **Alerus balance check.** Drop in Alerus's Participant Valuation Summary with the other files, as a PDF or a text file. Its year-end balances show on their own tab, and the app checks each person's balance against the BALALLOC file. It tells you who doesn't match. The forfeiture account is only on the summary, so the app names it and its amount instead of calling it a mismatch.
+- **One America valuation summary.** Drop in One America's Participant Valuation Summary text file and you get balances by person, fund and source, plus elections. The activity codes beside each amount, such as D for dividend or X for transfer, come through exactly as One America wrote them, and so does each person's status code. The Plan Data and Plan Record Key files are accepted and kept for reference, but not read yet.
 
 ### Better
 - **Good news no longer looks like a warning.** When a loan report reads cleanly, the app notes how many loans it read and that every payment schedule adds up. Those two notes used to turn the Discarded lines count red. They are still listed, but the count stays at zero unless something needs a look.
@@ -38136,6 +38055,7 @@ These are in the app now and haven't been given a version number yet.
 - **Milliman 957 totals were coming out too high.** Under each person, Milliman prints two extra tables: one of share counts and one of cost. The app was adding those in as if they were dollars. It now passes over them.
 - **Big plan totals on a 957 are read.** When a total is long enough to print touching the letter beside it, the app missed it and the check against the plan total could fail for no reason.
 - **Alerus loan codes stay as written.** The Loan Header was changing Alerus's payment frequency and loan status codes into words. They now come through exactly as Alerus wrote them.
+- **The One America summary is recognized as One America.** Its file name looked like an Ameritas file too, so the app couldn't decide and read it the wrong way. It now goes straight to One America.
 - **An Alerus summary added later stays with Alerus.** Adding the Valuation Summary after the other Alerus files used to start a different vendor. It now joins the files already loaded.
 - **The app tells you when it couldn't use your folder.** If the browser won't let the app save into the folder you chose, the files go to Downloads. The export window now says so, where before it didn't mention it.
 - **Ascensus is now checked on a practice file.** A made-up Ascensus conversion file, built from the screens you shared, now runs through the app with every check. It turned up three problems, now fixed. The SSN was blank on Balance Export and both CIT tabs. Deferrals showed after-tax amounts instead of each person's contribution rate. Prior Year had balances run together with semicolons. Deferrals now lists each person's rate by money type. Prior Year now holds only the prior-year columns from the Indicative tab.
@@ -38318,6 +38238,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Ascensus: `specsBySource.ASCENSUS` gains a Deferrals sheet (from `DEFER`, one row per person per money type with a contribution rate above 0: Money Type, Contribution Rate) and a Prior Year sheet (from `IND`: High Comp Code/Prior Year, HC Reason/Prior Year, Prior Yr End Months of Service, PYTD Compensation). Both were left to `AUTO_SUMMARY_SPECS`, which filled Deferrals with the after-tax basis columns and Prior Year with each person's Market Value beginning balances and loan beginning balances joined by semicolons; those are balances at the start of the report period, not the prior year.
 - `Test Samples/Vendor Files/alerus/`: a fictional Alerus file set built from the column names on Alerus's screens (SERVTRM PT, BALALLOC in two parts, CONTRIB, DISB, DISBSC, LOAN, LOANPMT and HILN CSVs) plus a `Participant Valuation Summary.txt` in the RPT-957 layout. Three people, the OMNI ONLINE placeholder (SSN 1), a deemed loan (status 8), a paid-off loan and a forfeiture account (999-99-9999) that is on the summary only. Vendor checks `alerus` and `alerus-summary-mismatch` (one End Bal changed by 0.10).
 - Alerus: the Participant Valuation Summary's End Bal is checked against BALALLOC (`alerusSummaryTieOut`). Mkt Val is added up per 9-digit SSN and compared with each person's End Bal. A person who differs, or is on only one side, gets a counted note; a summary-only row named like a forfeiture account gets an `info` note with its amount; otherwise an `info` note says the check passed.
+- One America: the `<plan> PARTICIPANT VALUATION SUMMARY.txt` file is read. It is the RPT-957 printout, so `parseOneAmericaBalanceText` now runs it through `parseVoya957Text` and builds BALANCES from the main fund rows (rows with no end balance and no allocation are left off). New columns: Status Code (from the SSN line), Fund Code and Source Code (the 2-character fund and 1-character source of the 3-character row id), and Contribution Code, Earnings Code, Payments Code and Loans Code next to Other Activity Code, each listing the code letters printed beside that column's amounts, exactly as written. Elections are keyed by person + fund + source (`buildOneAmericaElections`) and percents on the same key are added together. Plan fund and source totals come from the plan-totals rows. `parseOneAmericaFolderSource` takes the new name (`oneAmericaReportNamePattern`) and holds `<plan> PLAN DATA.txt` and `<plan> PLAN RECORD KEY.txt` with a counted "Held for reference" note; neither is read yet. The vendor signature for One America knows all three names. New fictional sample `Test Samples/Vendor Files/oneamerica/100200 PARTICIPANT VALUATION SUMMARY.txt` and vendor check `oneamerica-summary`.
 
 ### Changed
 - Excel worksheets are read by scanning the sheet text with patterns (`parseWorksheetRows`, new helpers `decodeXmlText` and `readXmlAttribute`) instead of building a `DOMParser` document. Output is the same. A sheet formatted far below its data (200,000 styled empty rows in a 2.3 MB workbook) went from about 8 s to under 1 s per read. Applies to every vendor read through `readFirstSheetRows`, including the Milliman price file, which is read once to recognise it and again to parse it.
@@ -38336,6 +38257,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Plan Review Document: the DC Summary leaves off the fields the team does not use. `planDocsDcLeftOut` checks each row's field name against `PLANDOCS_DC_LEFT_OUT` after lower-casing it and dropping bracketed text, dashes and punctuation, and `planDocsReadDcSummary` skips a match and does not count it as accepted. Left off: Current Document Type, Plan Number, Plan Year, Limitation Year, Effective Date - Startup Plans, Effective Date - Existing Plans, Date of Incorporation, Number of Employees, Grandfathered Plan, Plan Administrator, Waiver of Eligibility Requirements, Service with Unrelated Predecessor Employers, Key, Compensation Determination Period, Compensation for Initial Year of Participation, Compensation Dollar Limitation, Deemed Section 125 Compensation, Compensation is excluded unless below is selected, Compensation Exclusions, Post-Severance Compensation Exclusions, Elective Deferrals, Effective Date for Elective Deferrals, Irregular Pay, Age 50 Catch-up Contributions, Higher Catch-Up limit applies, Coverage for New Employees, Permissible Withdrawals under EACA and under QACA, QACA Default Elective Deferral Percentage, Minimum Loan Amount, Coronavirus-Related Loan Relief, a field named exactly Effective Date, and the row with no field name whose answer begins "Are there different terms and conditions". Roth 401(k) Deferrals, Effective Date with Transamerica, both escalation rows and Contribution types in the plan stay. The Onboarding Package path is unchanged. The practice PRD (`make-practice-prd.py`) gained made-up rows for these fields, and new workspace check `tests/prd-summary.js` fails if any of them comes back or the vesting rows change.
 - Milliman: balances come from the PF record's new `Balance` column, not Net Cash (`SUMMARY_RULES.MILLIMAN.amountHeaders`). This feeds the Fund and Source Breakdown, Balance Export, CONV FILE, Roth Basis and the balance report check. Net Cash is still shown on the PF sheet as the vendor sent it. `parseMillimanBalanceReport` and the file outline's balance comparison (`outlineMillimanBalanceCheck`) now include `Balance`. PF rows are added to the summary after prices are applied, in one pass at the end of `parseMillimanFileSet`.
 - Alerus: the Participant Valuation Summary is read, not just held. It is the same RPT-957 printout Milliman sends, so `parseAlerusFileSet` passes it to `parse957PriorYearSource` and puts its rows on a `PRIORYR` tab ("957 Prior Year Balances"), with the 957's own notes. It is taken as a PDF or a text file (`ALERUS_SUMMARY_PATTERN` and the Alerus file-name signature now end `\.(?:pdf|txt)$`; `fileAccept` adds `.txt`).
+- RPT-957 reader: `parseVoya957Text` keeps the code letter of every amount by column (`row.codes`, with `contrib`, `earnings`, `payments`, `loans` and `other` lists, each letter once), in place of the Other-only `otherCodes`. `VOYA_957_STATUS_RE` captures the status code and participants carry `statusCode`. Plan-totals rows go to their own `planRows` list. Voya, Milliman, Alerus and Ameritas output is unchanged.
 
 ### Fixed
 - Milliman: a full set dropped together (EXPORT, price file, QACCT balance report, RPT-985 loan report and the `.T957` 957 report) came up "Vendor Not Recognized". The 957 is its own source, so the set looked like two vendors. `looksLikeMillimanPriceFile` now accepts a 957 text file next to Milliman-named files the way it accepts the 985 (new `isReport957Text`), and `detectVendorKey` keeps a 957 added to a loaded Milliman case with it. `parseMillimanFileSet` reads the 957 through `parse957PriorYearSource` into a `PRIORYR` tab ("957 Prior Year Balances") in the Milliman workbook, with the same rows and notes as 957 mode. `CONFIG.MILLIMAN.autoSummaryReports` is set to the reports before `PRIORYR`, so the 957's Net Roth column stays out of the Roth Basis sheet. A 957 dropped alone still opens in 957 mode. The 957's "End Bal is as of" and "check passed" notes are now `info`, so they no longer count toward the Discarded lines badge, in either mode. New vendor check `milliman-full-set-with-957`.
@@ -38353,6 +38275,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Ascensus: the SSN column was blank on Balance Export, CIT Balances and CIT Elections. `SUMMARY_RULES.ASCENSUS`, `CIT_BALANCE_RULES.ASCENSUS` and `CIT_ELECTION_RULES.ASCENSUS` looked for a header named SSN, but the Market Value and Investment Elections tabs call it Social Security Number. All three now accept either.
 - Alerus Loan Header: Payment Frequency and Loan Status came from the `PMT FREQ Description` and `STATUS Description` columns, so they showed words, not the vendor's codes. `buildAlerusLoanReports` now writes PMT FREQ and STATUS exactly as Alerus sent them. A loan counts as deemed when its STATUS, without leading zeros, is one of `ALERUS_DEEMED_STATUSES` (3, 8, A, B, C); only then are Default Date and the deemed amount filled.
 - Alerus: a Participant Valuation Summary dropped after the CSVs were loaded was taken as another vendor (Ameritas). `detectVendorKey` now keeps a file added to a loaded Alerus case with it when every new file is a 957 report or matches `ALERUS_SUMMARY_PATTERN`.
+- One America's `<plan> PARTICIPANT VALUATION SUMMARY.txt` matched both the One America and the Ameritas file-name rules, so `detectVendorKey` gave up on names and read it as Voya. The first Ameritas rule now leaves that name out.
 
 ### Documentation
 - Walkthrough video re-cut to 5:09 with vendor additions, How it's read, export folder and separate-files options, and Merger compare. Phone encode at CRF 30. Email encode at 1280x720, CRF 31, `-tune stillimage` (6.8 MB), used in `Send to Work/`.
