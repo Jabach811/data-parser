@@ -38,6 +38,7 @@ const CASES = [
   { name: "vanguard", files: ["vanguard/ENTJ767_TEST.txt", "vanguard/ENTJ768_TEST-PAYROLL-PART.txt"] },
   { name: "voya", files: ["voya/EXTRACT_LH_123456.TXT", "voya/EXTRACT_LF_123456.TXT"] },
   { name: "principal", files: ["principal/1-12345 Principal Test.xlsx"] },
+  { name: "ascensus", files: ["ascensus/123456 CONVERSION FILE.xlsx"] },
   { name: "ameritas", files: ["ameritas/Participant_Valuation.txt", "ameritas/Participant_Allocation_Base_Report.txt", "ameritas/Disbursement_Report.txt", "ameritas/Loan_Report.csv"] },
   { name: "voyaadp", files: ["voyaadp/123456_654321_20250714_064551_dcfile.txt", "voyaadp/ADPCONRPT.PART.123456.20250714.065713.csv"] },
   { name: "voyaadp-dcfile-only", files: ["voyaadp/123456_654321_20250714_064551_dcfile.txt"] },

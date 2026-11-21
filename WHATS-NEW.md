@@ -58,6 +58,7 @@ These are in the app now and haven't been given a version number yet.
 - **Milliman 957 totals were coming out too high.** Under each person, Milliman prints two extra tables: one of share counts and one of cost. The app was adding those in as if they were dollars. It now passes over them.
 - **Big plan totals on a 957 are read.** When a total is long enough to print touching the letter beside it, the app missed it and the check against the plan total could fail for no reason.
 - **The app tells you when it couldn't use your folder.** If the browser won't let the app save into the folder you chose, the files go to Downloads. The export window now says so, where before it didn't mention it.
+- **Ascensus is now checked on a practice file.** A made-up Ascensus conversion file, built from the screens you shared, now runs through the app with every check. It turned up three problems, now fixed. The SSN was blank on Balance Export and both CIT tabs. Deferrals showed after-tax amounts instead of each person's contribution rate. Prior Year had balances run together with semicolons. Deferrals now lists each person's rate by money type. Prior Year now holds only the prior-year columns from the Indicative tab.
 
 ## Version 1.0 — November 16, 2026
 **Workbook Studio becomes the official team app.**
