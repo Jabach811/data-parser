@@ -1,6 +1,6 @@
 {
  "detected": "FIDELITY",
- "message": "390 parse anomalies — values were not changed, but this file may not be clean.360 × Record shorter than its layout (fields truncated)09 line length 40 < 80 row 1 = \"12345       210000001        09003500002\"09 line length 40 < 80 row 2 = \"12345       210000002        09004000005\"09 line length 40 < 80 row 3 = \"12345       210000003        09004500007\"30 × Declared date, value is not a dateDate = \"081420\"Date = \"092720\"Date = \"101320\"Short records by report: 18 (30), 37 (30), 38 (30), 40 (30), 70 (60), 79 (90), 09 (60), 07D (30)",
+ "message": "390 parse anomalies — values were not changed, but this file may not be clean.360 × Record shorter than its layout (fields truncated)09 line length 40 < 80 row 1 = \"12345       210000001        09003500002\"09 line length 40 < 80 row 2 = \"12345       210000002        09004000005\"09 line length 40 < 80 row 3 = \"12345       210000003        09004500007\"30 × Declared date, value is not a dateDate = \"081420\"Date = \"092720\"Date = \"101320\"Short records by report: 18 (30), 37 (30), 38 (30), 40 (30), 70 (60), 79 (90), 09 (60), 07D (30)Save file outlineA text file showing the shape of what you loaded. Every letter is written as A and every digit as 9, so it holds no real names or numbers.",
  "exportAllowed": true,
  "sheetOrder": [
   "Title Page",

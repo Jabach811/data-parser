@@ -1,0 +1,119 @@
+Option Explicit
+Private WithEvents lstTabs As MSForms.ListBox
+Private WithEvents btnWire As MSForms.CommandButton
+Private WithEvents btnMapping As MSForms.CommandButton
+Private WithEvents btnAll As MSForms.CommandButton
+Private WithEvents btnNone As MSForms.CommandButton
+Private WithEvents btnCancel As MSForms.CommandButton
+Private WithEvents btnExport As MSForms.CommandButton
+Private lblStatus As Object
+
+' Tabs are listed in this order; packages must follow the same order.
+Private Const QUERY_TABS As String = "Bill_Remit|Transact_Det|Case_Remit|Det_Rem|Fin Act Pend|Fin Act Elec|Reversal"
+Private Const PKG_WIRE As String = "Bill_Remit|Case_Remit|Det_Rem|Fin Act Pend|Fin Act Elec"
+Private Const PKG_MAPPING As String = QUERY_TABS
+
+Private Sub UserForm_Initialize()
+    Const w As Single = 340
+    Dim t As Variant
+    FK_SetupForm Me, "Export Queries", "Export Queries", "Pick a package, or tick tabs one by one. Exports values only.", w, 322
+    FK_AddLabel Me, "lblPkgs", "PACKAGES", 16, 60, w - 32, 12, 8, True, FK_MUTED
+    Set btnWire = FK_AddButton(Me, "btnWire", "Day of Wire", 16, 74, 150, False)
+    Set btnMapping = FK_AddButton(Me, "btnMapping", "Mapping PPT Balances", 174, 74, 150, False)
+    Set lblStatus = FK_AddLabel(Me, "lblStatus", "", 16, 258, w - 32, 16, 9, True)
+    FK_AddFooter Me, 278
+    Set btnAll = FK_AddButton(Me, "btnAll", "All", 16, 287, 50, False)
+    Set btnNone = FK_AddButton(Me, "btnNone", "None", 72, 287, 50, False)
+    Set btnCancel = FK_AddButton(Me, "btnCancel", "Cancel", w - 192, 287, 80, False)
+    Set btnExport = FK_AddButton(Me, "btnExport", "Export", w - 96, 287, 80, True)
+    btnCancel.Cancel = True
+    FK_AddLabel Me, "lblTabs", "TABS", 16, 112, w - 32, 12, 8, True, FK_MUTED
+    Set lstTabs = Me.Controls.Add("Forms.ListBox.1", "lstTabs")
+    With lstTabs
+        .Left = 16: .Top = 126: .Width = w - 32: .Height = 126
+        .ListStyle = fmListStyleOption: .MultiSelect = fmMultiSelectMulti
+        .SpecialEffect = 0: .BorderStyle = 1: .BorderColor = FK_BORDER
+        .Font.Name = FK_FONT: .Font.Size = 10: .ForeColor = FK_TEXT
+        .TabIndex = 0
+    End With
+    For Each t In Split(QUERY_TABS, "|")
+        If HasSheet(CStr(t)) Then lstTabs.AddItem t
+    Next t
+    RefreshStatus
+End Sub
+
+Public Sub ApplyPackage(ByVal names As String)
+    Dim i As Long
+    For i = 0 To lstTabs.ListCount - 1
+        lstTabs.Selected(i) = InStr("|" & names & "|", "|" & lstTabs.List(i) & "|") > 0
+    Next i
+    RefreshStatus
+End Sub
+
+Public Function SelectedTabs() As String
+    Dim i As Long, s As String
+    For i = 0 To lstTabs.ListCount - 1
+        If lstTabs.Selected(i) Then s = s & IIf(s = "", "", "|") & lstTabs.List(i)
+    Next i
+    SelectedTabs = s
+End Function
+
+Public Sub ExportSelected(Optional ByVal saveTo As String)
+    Dim picked As New Collection, t As Variant
+    For Each t In Split(SelectedTabs, "|")
+        picked.Add CStr(t)
+    Next t
+    Me.Hide
+    ExportSheetsByName picked, saveTo
+    Unload Me
+End Sub
+
+Private Sub RefreshStatus()
+    Dim s As String, n As Long
+    s = SelectedTabs
+    If s <> "" Then n = UBound(Split(s, "|")) + 1
+    If n = 0 Then
+        lblStatus.Caption = "Pick a package or at least one tab."
+        lblStatus.ForeColor = FK_MUTED
+    Else
+        lblStatus.Caption = ChrW(10003) & "  " & IIf(s = PKG_WIRE, "Day of Wire: ", IIf(s = PKG_MAPPING, "Mapping PPT Balances: ", "")) & _
+            n & " tab" & IIf(n = 1, "", "s") & " selected"
+        lblStatus.ForeColor = FK_OK
+    End If
+    FK_StyleButton btnExport, True, n > 0
+End Sub
+
+Private Function HasSheet(ByVal nm As String) As Boolean
+    Dim ws As Worksheet
+    On Error Resume Next
+    Set ws = ThisWorkbook.Worksheets(nm)
+    HasSheet = Not ws Is Nothing
+End Function
+
+Private Sub lstTabs_Change()
+    RefreshStatus
+End Sub
+
+Private Sub btnWire_Click()
+    ApplyPackage PKG_WIRE
+End Sub
+
+Private Sub btnMapping_Click()
+    ApplyPackage PKG_MAPPING
+End Sub
+
+Private Sub btnAll_Click()
+    ApplyPackage QUERY_TABS
+End Sub
+
+Private Sub btnNone_Click()
+    ApplyPackage ""
+End Sub
+
+Private Sub btnExport_Click()
+    ExportSelected
+End Sub
+
+Private Sub btnCancel_Click()
+    Unload Me
+End Sub

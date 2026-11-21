@@ -1,0 +1,56 @@
+Option Explicit
+
+' Copies the fund rows on TOA (below "Current Fund", above "TOTAL" and "Loans") into fund mapping H:AA.
+' TOA K (Fund Type) and O (Core Fund) have no spot on fund mapping, so they're skipped.
+Public Sub Copy_TOA_To_Fund_Mapping()
+    Dim toa As Worksheet, fm As Worksheet, hit As Range
+    Dim lastA As Long, r As Long, firstRow As Long, totalRow As Long, lastRow As Long, n As Long
+
+    Set toa = ThisWorkbook.Worksheets("TOA")
+    Set fm = ThisWorkbook.Worksheets("fund mapping")
+    lastA = toa.Cells(toa.Rows.Count, "A").End(xlUp).Row
+
+    For r = 1 To lastA
+        If firstRow = 0 Then
+            If LCase(Trim(toa.Cells(r, "A").Text)) = "current fund" Then firstRow = r + 1
+        ElseIf UCase(Trim(toa.Cells(r, "A").Text)) = "TOTAL" Then
+            totalRow = r
+            Exit For
+        End If
+    Next r
+
+    If firstRow = 0 Then
+        MsgBox "Couldn't find ""Current Fund"" in column A of TOA. Nothing was changed.", vbExclamation, "TOA to fund mapping"
+        Exit Sub
+    End If
+    If totalRow = 0 Then
+        MsgBox "Couldn't find ""TOTAL"" in column A of TOA below Current Fund. Nothing was changed.", vbExclamation, "TOA to fund mapping"
+        Exit Sub
+    End If
+    If LCase(Trim(toa.Cells(firstRow, "A").Text)) = "core fund information" Then firstRow = firstRow + 1
+
+    lastRow = totalRow - 1
+    If LCase(Trim(toa.Cells(lastRow, "A").Text)) = "loans" Then lastRow = lastRow - 1
+
+    n = lastRow - firstRow + 1
+    If n < 1 Then
+        MsgBox "There are no fund rows between Current Fund and TOTAL on TOA. Nothing was changed.", vbExclamation, "TOA to fund mapping"
+        Exit Sub
+    End If
+
+    Set hit = fm.Range("H:AA").Find("*", , xlFormulas, , xlByRows, xlPrevious)
+    If Not hit Is Nothing Then
+        If hit.Row > 1 Then fm.Range("H2:AA" & hit.Row).ClearContents
+    End If
+
+    ' Paste values (not a plain copy) so CUSIPs like 024071813 keep their leading zero.
+    toa.Range("A" & firstRow & ":J" & lastRow).Copy
+    fm.Range("H2").PasteSpecial xlPasteValues
+    toa.Range("L" & firstRow & ":N" & lastRow).Copy
+    fm.Range("S2").PasteSpecial xlPasteValues
+    toa.Range("P" & firstRow & ":U" & lastRow).Copy
+    fm.Range("V2").PasteSpecial xlPasteValues
+    Application.CutCopyMode = False
+
+    MsgBox n & " rows copied from TOA to fund mapping.", vbInformation, "TOA to fund mapping"
+End Sub

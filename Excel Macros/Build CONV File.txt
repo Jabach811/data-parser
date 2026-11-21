@@ -1,0 +1,141 @@
+Option Explicit
+
+' Fills the CONV File tab from fund mapping, the CaseNum cell and the rollover SRC_I on source map.
+Public Sub Build_CONV_File()
+    MsgBox RunBuildCONVFile(), vbInformation, "CONV File"
+End Sub
+
+Public Function RunBuildCONVFile() As String
+    Dim wb As Workbook: Set wb = ThisWorkbook
+    Dim fm As Worksheet, conv As Worksheet
+    Dim caseNum As String, srcI As String, note As String
+    Dim lastRow As Long, r As Long, outRow As Long, c As Variant
+
+    caseNum = FormatCaseNumber(CStr(wb.Names("CaseNum").RefersToRange.Value))
+    If Left(caseNum, 1) = "!" Then
+        RunBuildCONVFile = "Nothing was changed." & vbLf & vbLf & Mid(caseNum, 2)
+        Exit Function
+    End If
+
+    Set fm = wb.Worksheets("fund mapping")
+    Set conv = wb.Worksheets("CONV File")
+    srcI = RolloverSrcI(wb.Worksheets("source map"), note)
+
+    lastRow = 1
+    For Each c In Array("B", "E", "G", "Q", "T")
+        lastRow = Application.Max(lastRow, fm.Cells(fm.Rows.Count, c).End(xlUp).Row)
+    Next c
+
+    r = conv.Cells.Find("*", , xlValues, , xlByRows, xlPrevious).Row
+    If r > 1 Then conv.Range("A2:G" & r).ClearContents
+    conv.Range("A:C,E:G").NumberFormat = "@"
+
+    outRow = 2
+    For r = 2 To lastRow
+        If Application.CountA(fm.Range("B" & r & ",E" & r & ",G" & r & ",Q" & r & ",T" & r)) > 0 Then
+            conv.Cells(outRow, "A").Value = caseNum
+            conv.Cells(outRow, "B").Value = AsText(fm.Cells(r, "B").Value)
+            conv.Cells(outRow, "C").Value = AsText(fm.Cells(r, "Q").Value)
+            conv.Cells(outRow, "D").Value = fm.Cells(r, "E").Value
+            conv.Cells(outRow, "E").Value = AsText(fm.Cells(r, "G").Value)
+            conv.Cells(outRow, "F").Value = srcI
+            conv.Cells(outRow, "G").Value = YesNo(fm.Cells(r, "T").Value)
+            outRow = outRow + 1
+        End If
+    Next r
+
+    RunBuildCONVFile = (outRow - 2) & " rows written to CONV File for " & caseNum & "." & note
+End Function
+
+' T plans: 2 letters, 6 digits, 2 spaces, 5 digits. 67 plans: 6 digits, 4 spaces, 5 digits.
+' Everything else: 2 letters, 5 digits, 3 spaces, 5 digits. A leading "!" means it couldn't be fixed.
+Private Function FormatCaseNumber(ByVal raw As String) As String
+    Dim compact As String, prefix As String, digits As String
+    Dim first As Long, spaces As Long
+
+    compact = UCase(Replace(Replace(Trim(raw), " ", ""), Chr(160), ""))
+    prefix = Left(compact, 2)
+    digits = Mid(compact, 3)
+
+    If prefix = "67" Then
+        first = 4: spaces = 4
+    ElseIf Left(prefix, 1) = "T" Then
+        first = 6: spaces = 2
+    Else
+        first = 5: spaces = 3
+    End If
+
+    If compact = "" Then
+        FormatCaseNumber = "!The CaseNum cell is empty."
+    ElseIf Not (prefix Like "[A-Z][A-Z]" Or prefix = "67") Then
+        FormatCaseNumber = "!Case number " & raw & " must start with two letters or 67."
+    ElseIf digits Like "*[!0-9]*" Or Len(digits) <> first + 5 Then
+        FormatCaseNumber = "!Case number " & raw & " should have " & (first + 5) & " digits after " & prefix & "."
+    Else
+        FormatCaseNumber = prefix & Left(digits, first) & Space(spaces) & Right(digits, 5)
+    End If
+End Function
+
+' The SRC_I on the row whose REPORT_1_NM, REPORT_2_NM or DOC_NM is exactly "Rollover".
+Private Function RolloverSrcI(ByVal ws As Worksheet, ByRef note As String) As String
+    Dim lo As ListObject, cand As ListObject, i As Long, nm As Variant, found As Long
+
+    On Error Resume Next
+    Set lo = ws.ListObjects("SOURCE_I")
+    If lo Is Nothing Then Set lo = ws.ListObjects("SRC_I")
+    On Error GoTo 0
+    If lo Is Nothing Then
+        For Each cand In ws.ListObjects
+            If HasColumn(cand, "SRC_I") Then Set lo = cand: Exit For
+        Next cand
+    End If
+    If lo Is Nothing Then
+        note = vbLf & vbLf & "Couldn't find the SRC_I table on source map, so SRC I was left blank."
+        Exit Function
+    End If
+    If lo.DataBodyRange Is Nothing Then
+        note = vbLf & vbLf & "The SRC_I table is empty, so SRC I was left blank."
+        Exit Function
+    End If
+
+    For i = 1 To lo.ListRows.Count
+        For Each nm In Array("REPORT_1_NM", "REPORT_2_NM", "DOC_NM")
+            If HasColumn(lo, CStr(nm)) Then
+                If UCase(Trim(CStr(lo.ListColumns(nm).DataBodyRange.Cells(i).Value))) = "ROLLOVER" Then
+                    found = found + 1
+                    If found = 1 Then RolloverSrcI = AsText(lo.ListColumns("SRC_I").DataBodyRange.Cells(i).Value)
+                    Exit For
+                End If
+            End If
+        Next nm
+    Next i
+
+    If found = 0 Then
+        note = vbLf & vbLf & "No Rollover row in the SRC_I table, so SRC I was left blank."
+    ElseIf found > 1 Then
+        note = vbLf & vbLf & found & " rows say Rollover. Used the first one: " & RolloverSrcI & "."
+    End If
+End Function
+
+Private Function HasColumn(ByVal lo As ListObject, ByVal nm As String) As Boolean
+    Dim lc As ListColumn
+    For Each lc In lo.ListColumns
+        If UCase(Trim(lc.Name)) = nm Then HasColumn = True: Exit Function
+    Next lc
+End Function
+
+' Long ID numbers stay as typed instead of turning into 1.23E+15.
+Private Function AsText(ByVal v As Variant) As String
+    If VarType(v) = vbDouble Or VarType(v) = vbCurrency Or VarType(v) = vbLong Then
+        AsText = Format(v, "0")
+    Else
+        AsText = Trim(CStr(v))
+    End If
+End Function
+
+Private Function YesNo(ByVal v As Variant) As String
+    Select Case UCase(Left(Trim(CStr(v)), 1))
+        Case "Y": YesNo = "Y"
+        Case "N": YesNo = "N"
+    End Select
+End Function

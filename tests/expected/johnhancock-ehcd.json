@@ -1,0 +1,1642 @@
+{
+ "detected": "JOHN HANCOCK",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "Balance Export",
+  "CONV FILE",
+  "Loan Header",
+  "Deferrals",
+  "Roth Basis",
+  "YTD",
+  "Prior Year",
+  "CIT Elections",
+  "ID",
+  "DP",
+  "AI",
+  "VI",
+  "AC",
+  "MV",
+  "IE",
+  "YT",
+  "IW",
+  "BD",
+  "LA",
+  "LH",
+  "LN",
+  "RI",
+  "ADMIN"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "JOHN HANCOCK",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "ID",
+    "John Hancock Census Data",
+    3,
+    ""
+   ],
+   [
+    "",
+    "DP",
+    "John Hancock Deferral Percentages",
+    3,
+    ""
+   ],
+   [
+    "",
+    "AI",
+    "John Hancock Automatic Increase and Auto Enrollment",
+    2,
+    ""
+   ],
+   [
+    "",
+    "VI",
+    "John Hancock Vesting Information",
+    3,
+    ""
+   ],
+   [
+    "",
+    "AC",
+    "John Hancock Pre and After Tax Accumulators",
+    3,
+    ""
+   ],
+   [
+    "",
+    "MV",
+    "John Hancock Market Value",
+    6,
+    ""
+   ],
+   [
+    "",
+    "IE",
+    "John Hancock Participant Investment Elections",
+    17,
+    ""
+   ],
+   [
+    "",
+    "YT",
+    "John Hancock Year To Date Contributions",
+    3,
+    ""
+   ],
+   [
+    "",
+    "IW",
+    "John Hancock Inception To Date Withdrawals",
+    1,
+    ""
+   ],
+   [
+    "",
+    "BD",
+    "John Hancock Beneficiary Data",
+    3,
+    ""
+   ],
+   [
+    "",
+    "LA",
+    "John Hancock Loan Activity",
+    2,
+    ""
+   ],
+   [
+    "",
+    "LH",
+    "John Hancock Loan History",
+    2,
+    ""
+   ],
+   [
+    "",
+    "LN",
+    "John Hancock Loans",
+    2,
+    ""
+   ],
+   [
+    "",
+    "RI",
+    "John Hancock Rollover Information",
+    2,
+    ""
+   ],
+   [
+    "",
+    "ADMIN",
+    "John Hancock Administrative Report",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Balance Export",
+    6,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Header",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Deferrals",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Roth Basis",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "YTD",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Prior Year",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Elections",
+    11,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "EHCD Template Test.xlsx",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "Case Number",
+    "Type",
+    "Code",
+    "Total",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "EE",
+    134732.68,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "999000101",
+    140213.5
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "ER",
+    16953.38,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "999000303",
+    10250.5
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "RO",
+    5480.82,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "999000202",
+    6702.88
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Source Total (3)",
+    157166.88,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (3)",
+    157166.88
+   ]
+  ],
+  "Balance Export": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source",
+    "Fund",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900111111",
+    "EE",
+    "999000101",
+    31877.42
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900111111",
+    "ER",
+    "999000202",
+    6702.88
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900111111",
+    "RO",
+    "999000101",
+    5480.82
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900222222",
+    "EE",
+    "999000101",
+    77445.19
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900222222",
+    "ER",
+    "999000303",
+    10250.5
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900333333",
+    "EE",
+    "999000101",
+    25410.07
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "999000101",
+    "",
+    140213.5,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "999000303",
+    "",
+    10250.5,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "999000202",
+    "",
+    6702.88,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Loan Header": [
+   [
+    "Social Security Number",
+    "Index",
+    "Issued Amount",
+    "Issue Date",
+    "Payment Frequency",
+    "Payment Amount",
+    "Outstanding Balance",
+    "Loan Status",
+    "Default Date",
+    "Deemed Amount",
+    "Interest Rate",
+    "Maturity Date"
+   ],
+   [
+    "900111111",
+    1,
+    12000,
+    45422,
+    "26",
+    124.62,
+    8604.55,
+    "",
+    "",
+    0,
+    9.25,
+    47248
+   ],
+   [
+    "900222222",
+    2,
+    8000,
+    44788,
+    "12",
+    151.88,
+    5311.2,
+    "",
+    46022,
+    0,
+    5.25,
+    46614
+   ]
+  ],
+  "Deferrals": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Pre Tax Deferral Percentage",
+    "After Tax Deferral Percentage",
+    "Catch-up Deferral Percentage",
+    "Managed Savings Incr Code",
+    "Managed Savings Start Date",
+    "Managed Savings Increase Percentage",
+    "Defaulted Participant",
+    "Pre-87 After Tax Accumulator (Net Value)",
+    "Post-86 After Tax Accumulator (Net Value)",
+    "Roth Deferral Percentage",
+    "Roth Catch up Rate Numeric"
+   ],
+   [
+    "AB12345   67890",
+    "900111111",
+    8,
+    0,
+    0,
+    "AI",
+    46023,
+    1,
+    "FALSE",
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    "AB12345   67890",
+    "900222222",
+    6,
+    0,
+    2,
+    "",
+    "",
+    "",
+    "FALSE",
+    0,
+    250,
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "900333333",
+    4,
+    0,
+    0,
+    "AI",
+    46113,
+    1,
+    "TRUE",
+    0,
+    0,
+    2,
+    0
+   ]
+  ],
+  "Roth Basis": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Hardship Accumulator (Net Value)",
+    "Pre-87 After Tax Accumulator (Net Value)",
+    "Post-86 After Tax Accumulator (Net Value)",
+    "Roth Start Date",
+    "Roth Deferral Percentage",
+    "Roth Accumulator",
+    "Roth Catch up Rate Numeric"
+   ],
+   [
+    "AB12345   67890",
+    "900111111",
+    6100,
+    0,
+    0,
+    45292,
+    2,
+    1200,
+    0
+   ],
+   [
+    "AB12345   67890",
+    "900222222",
+    4800,
+    0,
+    250,
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "900333333",
+    430.77,
+    0,
+    0,
+    44287,
+    2,
+    215.38,
+    0
+   ]
+  ],
+  "YTD": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "YTD Hours",
+    "YTD Contributions All Funds"
+   ],
+   [
+    "AB12345   67890",
+    "900111111",
+    1560,
+    7300
+   ],
+   [
+    "AB12345   67890",
+    "900222222",
+    1210,
+    4800
+   ],
+   [
+    "AB12345   67890",
+    "900333333",
+    1580,
+    646.15
+   ]
+  ],
+  "Prior Year": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Prior Balance"
+   ],
+   [
+    "AB12345   67890",
+    "900111111",
+    33100.12
+   ],
+   [
+    "AB12345   67890",
+    "900222222",
+    85211.4
+   ],
+   [
+    "AB12345   67890",
+    "900333333",
+    21400.55
+   ]
+  ],
+  "CIT Elections": [
+   [
+    "Case Number",
+    "SSN",
+    "Source ID",
+    "Fund ID",
+    "Percent",
+    "Default"
+   ],
+   [
+    "AB12345   67890",
+    "900111111",
+    "EE Pretax",
+    "Example Stock Index Fund – 999000101",
+    80,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900111111",
+    "EE Pretax",
+    "Example Bond Fund – 999000202",
+    20,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900111111",
+    "Rollover",
+    "Example Stock Index Fund – 999000101",
+    80,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900111111",
+    "Rollover",
+    "Example Bond Fund – 999000202",
+    20,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900111111",
+    "Safe Harbr",
+    "Example Stock Index Fund – 999000101",
+    80,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900111111",
+    "Safe Harbr",
+    "Example Bond Fund – 999000202",
+    20,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900222222",
+    "EE Pretax",
+    "Example Stock Index Fund – 999000101",
+    100,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900222222",
+    "ER Discret",
+    "Example Stable Value Fund – 999000303",
+    100,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900333333",
+    "EE Pretax",
+    "Example Stock Index Fund – 999000101",
+    60,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900333333",
+    "EE Pretax",
+    "Example Bond Fund – 999000202",
+    30,
+    "N"
+   ],
+   [
+    "AB12345   67890",
+    "900333333",
+    "EE Pretax",
+    "Example Stable Value Fund – 999000303",
+    10,
+    "N"
+   ]
+  ],
+  "ID": [
+   [
+    "Social Security Number",
+    "Name",
+    "Employee Number",
+    "Gender",
+    "Address 1",
+    "Address 2",
+    "City",
+    "State",
+    "Country",
+    "Zip Code",
+    "Birth Date",
+    "Hire Date",
+    "Participation Date",
+    "Vesting Date",
+    "Termination Date",
+    "Rehire Date",
+    "Status Code",
+    "Payroll Frequency",
+    "Payroll Code",
+    "Pending QDRO Code",
+    "Email Address",
+    "Enrollment Code",
+    "Division"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "E1001",
+    "F",
+    "14 Maple Court",
+    "",
+    "Springfield",
+    "IL",
+    "USA",
+    "62704",
+    30753,
+    42156,
+    42186,
+    42156,
+    "",
+    "",
+    "Active",
+    "BW",
+    "0001",
+    "N",
+    "ana.rivera@example.com",
+    "Y",
+    "001"
+   ],
+   [
+    "900222222",
+    "Marcus Chen",
+    "E1002",
+    "M",
+    "220 Harbor Lane",
+    "Apt 3",
+    "Portland",
+    "ME",
+    "USA",
+    "04101",
+    26239,
+    39496,
+    39539,
+    39496,
+    45930,
+    "",
+    "Terminated",
+    "BW",
+    "0001",
+    "N",
+    "marcus.chen@example.com",
+    "Y",
+    "001"
+   ],
+   [
+    "900333333",
+    "Jude Okafor",
+    "E1003",
+    "M",
+    "9 Birch Road",
+    "",
+    "Madison",
+    "WI",
+    "USA",
+    "53703",
+    33075,
+    44207,
+    44287,
+    44207,
+    "",
+    "",
+    "Active",
+    "SM",
+    "0002",
+    "N",
+    "jude.okafor@example.com",
+    "Y",
+    "002"
+   ]
+  ],
+  "DP": [
+   [
+    "Social Security Number",
+    "Name",
+    "Pre Tax Deferral Percentage",
+    "After Tax Deferral Percentage",
+    "Catch-up Deferral Percentage"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    8,
+    0,
+    0
+   ],
+   [
+    "900222222",
+    "Marcus Chen",
+    6,
+    0,
+    2
+   ],
+   [
+    "900333333",
+    "Jude Okafor",
+    4,
+    0,
+    0
+   ]
+  ],
+  "AI": [
+   [
+    "Social Security Number",
+    "Name",
+    "Managed Savings Incr Code",
+    "Managed Savings Start Date",
+    "Managed Savings Increase Percentage",
+    "Admin",
+    "Enrollment Code",
+    "Defaulted Participant",
+    "Status Description"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "AI",
+    46023,
+    1,
+    "JH",
+    "TRUE",
+    "FALSE",
+    "Active"
+   ],
+   [
+    "900333333",
+    "Jude Okafor",
+    "AI",
+    46113,
+    1,
+    "JH",
+    "TRUE",
+    "TRUE",
+    "Active"
+   ]
+  ],
+  "VI": [
+   [
+    "Social Security Number",
+    "Name",
+    "Status Description",
+    "Vesting Date",
+    "YTD Hours",
+    "SH Match Vested %",
+    "SH Match Vested Years of Service"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "Active",
+    42156,
+    1560,
+    100,
+    10
+   ],
+   [
+    "900222222",
+    "Marcus Chen",
+    "Terminated",
+    39496,
+    1210,
+    100,
+    17
+   ],
+   [
+    "900333333",
+    "Jude Okafor",
+    "Active",
+    44207,
+    1580,
+    100,
+    3
+   ]
+  ],
+  "AC": [
+   [
+    "Social Security Number",
+    "Name",
+    "Hardship Accumulator (Net Value)",
+    "Pre-87 After Tax Accumulator (Net Value)",
+    "Post-86 After Tax Accumulator (Net Value)"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    6100,
+    0,
+    0
+   ],
+   [
+    "900222222",
+    "Marcus Chen",
+    4800,
+    0,
+    250
+   ],
+   [
+    "900333333",
+    "Jude Okafor",
+    430.77,
+    0,
+    0
+   ]
+  ],
+  "MV": [
+   [
+    "Account ID",
+    "SSN",
+    "Fund Cusip",
+    "Portion Code",
+    "Ending Balance",
+    "Shares",
+    "Special Code"
+   ],
+   [
+    "7001001",
+    "900111111",
+    "999000101",
+    "EE",
+    31877.42,
+    412.1234,
+    ""
+   ],
+   [
+    "7001001",
+    "900111111",
+    "999000202",
+    "ER",
+    6702.88,
+    598.7,
+    ""
+   ],
+   [
+    "7001001",
+    "900111111",
+    "999000101",
+    "RO",
+    5480.82,
+    70.9,
+    ""
+   ],
+   [
+    "7001002",
+    "900222222",
+    "999000101",
+    "EE",
+    77445.19,
+    1001.25,
+    ""
+   ],
+   [
+    "7001002",
+    "900222222",
+    "999000303",
+    "ER",
+    10250.5,
+    10250.5,
+    ""
+   ],
+   [
+    "7001003",
+    "900333333",
+    "999000101",
+    "EE",
+    25410.07,
+    1720.004,
+    ""
+   ]
+  ],
+  "IE": [
+   [
+    "Social Security Number",
+    "Name",
+    "Status Description",
+    "Election Set",
+    "Fund Name",
+    "Fund Percentage",
+    "Defaulted Participant"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "Active",
+    "EE Pretax",
+    "Example Stock Index Fund – 999000101",
+    80,
+    "FALSE"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "Active",
+    "EE Pretax",
+    "Example Bond Fund – 999000202",
+    20,
+    "FALSE"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "Active",
+    "EE Pretax",
+    "TOTAL",
+    100,
+    "FALSE"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "Active",
+    "Rollover",
+    "Example Stock Index Fund – 999000101",
+    80,
+    "FALSE"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "Active",
+    "Rollover",
+    "Example Bond Fund – 999000202",
+    20,
+    "FALSE"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "Active",
+    "Rollover",
+    "TOTAL",
+    100,
+    "FALSE"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "Active",
+    "Safe Harbr",
+    "Example Stock Index Fund – 999000101",
+    80,
+    "FALSE"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "Active",
+    "Safe Harbr",
+    "Example Bond Fund – 999000202",
+    20,
+    "FALSE"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "Active",
+    "Safe Harbr",
+    "TOTAL",
+    100,
+    "FALSE"
+   ],
+   [
+    "900222222",
+    "Marcus Chen",
+    "Terminated",
+    "EE Pretax",
+    "Example Stock Index Fund – 999000101",
+    100,
+    "FALSE"
+   ],
+   [
+    "900222222",
+    "Marcus Chen",
+    "Terminated",
+    "EE Pretax",
+    "TOTAL",
+    100,
+    "FALSE"
+   ],
+   [
+    "900222222",
+    "Marcus Chen",
+    "Terminated",
+    "ER Discret",
+    "Example Stable Value Fund – 999000303",
+    100,
+    "FALSE"
+   ],
+   [
+    "900222222",
+    "Marcus Chen",
+    "Terminated",
+    "ER Discret",
+    "TOTAL",
+    100,
+    "FALSE"
+   ],
+   [
+    "900333333",
+    "Jude Okafor",
+    "Active",
+    "EE Pretax",
+    "Example Stock Index Fund – 999000101",
+    60,
+    "TRUE"
+   ],
+   [
+    "900333333",
+    "Jude Okafor",
+    "Active",
+    "EE Pretax",
+    "Example Bond Fund – 999000202",
+    30,
+    "TRUE"
+   ],
+   [
+    "900333333",
+    "Jude Okafor",
+    "Active",
+    "EE Pretax",
+    "Example Stable Value Fund – 999000303",
+    10,
+    "TRUE"
+   ],
+   [
+    "900333333",
+    "Jude Okafor",
+    "Active",
+    "EE Pretax",
+    "TOTAL",
+    100,
+    "TRUE"
+   ]
+  ],
+  "YT": [
+   [
+    "Social Security Number",
+    "Name",
+    "YTD Contributions All Funds",
+    "Portion 1",
+    "Portion 2",
+    "Portion 3"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    7300,
+    6100,
+    1200,
+    0
+   ],
+   [
+    "900222222",
+    "Marcus Chen",
+    4800,
+    4800,
+    0,
+    0
+   ],
+   [
+    "900333333",
+    "Jude Okafor",
+    646.15,
+    430.77,
+    215.38,
+    0
+   ]
+  ],
+  "IW": [
+   [
+    "Social Security Number",
+    "Name",
+    "Inception To Date Withdrawals All Funds",
+    "Portion 1",
+    "Portion 2",
+    "Portion 3"
+   ],
+   [
+    "900222222",
+    "Marcus Chen",
+    5057,
+    5057,
+    0,
+    0
+   ]
+  ],
+  "BD": [
+   [
+    "Full Name",
+    "SSN",
+    "Set Number",
+    "Account Id",
+    "Beneficiary SSN",
+    "Beneficiary Name",
+    "Beneficiary DOB",
+    "Beneficiary Type",
+    "Beneficiary Percent"
+   ],
+   [
+    "RIVERA, ANA M",
+    "900111111",
+    "1",
+    "7001001",
+    "900444444",
+    "RIVERA, LUIS",
+    30589,
+    "Primary",
+    100
+   ],
+   [
+    "CHEN, MARCUS",
+    "900222222",
+    "1",
+    "7001002",
+    "900555555",
+    "CHEN, LILY",
+    37230,
+    "Primary",
+    60
+   ],
+   [
+    "CHEN, MARCUS",
+    "900222222",
+    "1",
+    "7001002",
+    "900666666",
+    "CHEN, OWEN",
+    38095,
+    "Primary",
+    40
+   ]
+  ],
+  "LA": [
+   [
+    "socsec",
+    "fullname",
+    "achalias",
+    "achactnum",
+    "achacttype",
+    "achrtnumb"
+   ],
+   [
+    "900111111",
+    "RIVERA, ANA M",
+    "Payroll",
+    "000111222333",
+    "1",
+    "999000111"
+   ],
+   [
+    "900222222",
+    "CHEN, MARCUS",
+    "Home",
+    "000444555666",
+    "2",
+    "999000222"
+   ]
+  ],
+  "LH": [
+   [
+    "Social Security Number",
+    "Name",
+    "Month 12 Balance",
+    "Month 11 Balance",
+    "Month 10 Balance",
+    "Month 9 Balance",
+    "Month 8 Balance",
+    "Month 7 Balance",
+    "Month 6 Balance",
+    "Month 5 Balance",
+    "Month 4 Balance",
+    "Month 3 Balance",
+    "Month 2 Balance",
+    "Month 1 Balance"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    10400.55,
+    10250.55,
+    10100.55,
+    9950.55,
+    9800.55,
+    9650.55,
+    9500.55,
+    9350.55,
+    9200.55,
+    9050.55,
+    8900.55,
+    8750.55
+   ],
+   [
+    "900222222",
+    "Marcus Chen",
+    5311.2,
+    5311.2,
+    5311.2,
+    5311.2,
+    5311.2,
+    5311.2,
+    5311.2,
+    5311.2,
+    5311.2,
+    5311.2,
+    5311.2,
+    5311.2
+   ]
+  ],
+  "LN": [
+   [
+    "SSN",
+    "Name",
+    "Status",
+    "Division",
+    "Region",
+    "Termination Date",
+    "Loan Number",
+    "Loan Type",
+    "Payments Per Year",
+    "Repayment Amount",
+    "Interest Rate",
+    "Total Number of Payments",
+    "Payments Left",
+    "Loan Start Date",
+    "Last Change Date",
+    "Re-Amortization Date",
+    "Payoff Date",
+    "Original Balance",
+    "Principal Balance",
+    "Interest Balance",
+    "Defaulted",
+    "Defaulted Date",
+    "Rehire Date",
+    "Employee Number",
+    "Zero Loan Balance Date"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    "A",
+    "001",
+    "",
+    "",
+    "2",
+    "G",
+    "26",
+    124.62,
+    9.25,
+    130,
+    76,
+    45422,
+    46006,
+    "",
+    47248,
+    12000,
+    8604.55,
+    31.05,
+    "N",
+    "",
+    "",
+    "E1001",
+    ""
+   ],
+   [
+    "900222222",
+    "Marcus Chen",
+    "B",
+    "001",
+    "",
+    45930,
+    "1",
+    "G",
+    "12",
+    151.88,
+    5.25,
+    60,
+    20,
+    44788,
+    45915,
+    "",
+    46614,
+    8000,
+    5311.2,
+    48.12,
+    "Y",
+    46022,
+    "",
+    "E1002",
+    ""
+   ]
+  ],
+  "RI": [
+   [
+    "Social Security Number",
+    "Name",
+    "Roth Start Date",
+    "Roth Deferral Percentage",
+    "Roth Accumulator",
+    "Roth Catch up Rate Numeric"
+   ],
+   [
+    "900111111",
+    "Ana M. Rivera",
+    45292,
+    2,
+    1200,
+    0
+   ],
+   [
+    "900333333",
+    "Jude Okafor",
+    44287,
+    2,
+    215.38,
+    0
+   ]
+  ],
+  "ADMIN": [
+   [
+    "SSN",
+    "Name",
+    "Status",
+    "Division",
+    "Fund",
+    "Portion",
+    "Prior Balance",
+    "Contributions",
+    "Rollovers",
+    "Earnings",
+    "New Loans",
+    "Loan Repayments",
+    "Transfers",
+    "Withdrawals",
+    "Forfeitures",
+    "Fees",
+    "Excess Returned",
+    "Other Activity",
+    "Ending balance"
+   ],
+   [
+    "900111111",
+    "RIVERA, ANA M",
+    "Active",
+    "001",
+    "All Funds",
+    "All Portions",
+    33100.12,
+    7300,
+    0,
+    2185.6,
+    0,
+    1520.4,
+    0,
+    0,
+    0,
+    -45,
+    0,
+    0,
+    44061.12
+   ],
+   [
+    "900222222",
+    "CHEN, MARCUS",
+    "Terminated",
+    "001",
+    "All Funds",
+    "All Portions",
+    85211.4,
+    4800,
+    0,
+    2741.29,
+    0,
+    0,
+    0,
+    -5057,
+    0,
+    0,
+    0,
+    0,
+    87695.69
+   ],
+   [
+    "900333333",
+    "OKAFOR, JUDE",
+    "Active",
+    "002",
+    "All Funds",
+    "All Portions",
+    21400.55,
+    646.15,
+    2500,
+    863.37,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    25410.07
+   ]
+  ]
+ }
+}

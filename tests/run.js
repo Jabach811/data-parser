@@ -7,6 +7,10 @@ const path = require("path");
 const { pathToFileURL } = require("url");
 const { chromium } = require("playwright");
 const XLSX = require("xlsx");
+const checkCaseOverview = require("./case-overview");
+const checkLargePreview = require("./large-preview");
+const checkFolderSave = require("./folder-save");
+const checkPrdSummary = require("./prd-summary");
 
 const ROOT = path.resolve(__dirname, "..");
 const APP = pathToFileURL(path.join(ROOT, "Workbook Studio.html")).href;
@@ -20,8 +24,14 @@ const CASES = [
   { name: "fidelity-special-rollover", files: ["fidelity/FIDELITY_special_rollover_mock.txt"] },
   { name: "newport", files: ["newport/PME_vendor_summary_test.txt"] },
   { name: "nationwide", files: ["nationwide/NWI_vendor_summary_test.txt"] },
+  { name: "nationwide-loan-sources-off", files: [{ name: "NWI_vendor_summary_test.txt", buffer: nationwideLoanSourcesOff() }] },
   { name: "adp", files: ["adp/123456_EXTRAC.txt", "adp/123456_REPORT.txt"] },
   { name: "empower", files: ["empower/d123456_test.txt", "empower/s123456_summary.txt"] },
+  { name: "empower-with-names", files: empowerWithNames() },
+  { name: "empower-loan-splits-off", files: [{ name: "d123456_test.txt", buffer: empowerLoanSplitsOff() }, { name: "s123456_summary.txt", buffer: fs.readFileSync(path.join(VENDOR, "empower", "s123456_summary.txt")) }] },
+  { name: "empower-ytd-contributions", files: [{ name: "d123456_test.txt", buffer: empowerWithYtdContributions() }, { name: "s123456_summary.txt", buffer: fs.readFileSync(path.join(VENDOR, "empower", "s123456_summary.txt")) }] },
+  { name: "johnhancock-discontinuance", files: ["johnhancock/Discontinuance File Test.xlsx"] },
+  { name: "johnhancock-ehcd", files: ["johnhancock/EHCD Template Test.xlsx"] },
   { name: "paychex", files: ["paychex/123456M.txt", "paychex/123456LN.txt"] },
   { name: "oneamerica", files: ["oneamerica/A12345PV.TXT", "oneamerica/A12345LN.TXT"] },
   { name: "oneamerica-final", files: ["oneamerica/G12345.FINAL.xlsx"] },
@@ -29,17 +39,165 @@ const CASES = [
   { name: "voya", files: ["voya/EXTRACT_LH_123456.TXT", "voya/EXTRACT_LF_123456.TXT"] },
   { name: "principal", files: ["principal/1-12345 Principal Test.xlsx"] },
   { name: "ameritas", files: ["ameritas/Participant_Valuation.txt", "ameritas/Participant_Allocation_Base_Report.txt", "ameritas/Disbursement_Report.txt", "ameritas/Loan_Report.csv"] },
+  { name: "voyaadp", files: ["voyaadp/123456_654321_20250714_064551_dcfile.txt", "voyaadp/ADPCONRPT.PART.123456.20250714.065713.csv"] },
+  { name: "voyaadp-dcfile-only", files: ["voyaadp/123456_654321_20250714_064551_dcfile.txt"] },
+  { name: "bpas", files: ["ParticipantHeader", "ParticipantSource", "ParticipantFund", "ParticipantAnnualFinancial", "LoanHeader", "LoanFund", "HistoryBaseRecord", "Disbursement", "AssociatedIndividual"].map(function (type) { return "bpas/123456.20260115.093000." + type + ".xlsx"; }) },
+  { name: "bpas-no-loans", files: ["ParticipantHeader", "ParticipantFund", "ParticipantAnnualFinancial"].map(function (type) { return "bpas/123456.20260115.093000." + type + ".xlsx"; }) },
   { name: "milliman", files: ["milliman/EXPORT.20240131.123456", "milliman/123ABC-RPT.QACCT_013124.csv"] },
   { name: "milliman-export-only", files: ["milliman/EXPORT.20240131.123456"] },
+  { name: "milliman-with-prices", files: ["milliman/EXPORT.20240131.123456", "milliman/123ABC-PRICES_013124.xlsx", "milliman/123ABC-RPT.QACCT_013124.csv"] },
+  // The T985 loan report dropped with the other files, named the way they arrive.
+  { name: "milliman-loan-report", files: [{ name: "EXPORT.20240131.123456.TXT", buffer: longAfExport() }, { name: "123ABC_PRICE FILE.xlsx", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC-PRICES_013124.xlsx")) }, { name: "123ABC-RPT.QACCT_123456.csv", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC-RPT.QACCT_013124.csv")) }, { name: "123ABC_T985 LOAN REPORT.txt", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC_T985 LOAN REPORT.txt")) }] },
+  // The loan report with LF lines that split each loan by source (see loanSplitExport).
+  { name: "milliman-loan-sources", files: [{ name: "EXPORT.20240131.123456.TXT", buffer: loanSplitExport() }, { name: "123ABC_PRICE FILE.xlsx", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC-PRICES_013124.xlsx")) }, { name: "123ABC_T985 LOAN REPORT.txt", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC_T985 LOAN REPORT.txt")) }] },
+  // The same loan report dropped by itself. "LOAN" in its name must not send it to Alight; alone it opens as Voya's.
+  { name: "milliman-full-set-with-957", files: [{ name: "EXPORT.20240131.123456.TXT", buffer: longAfExport() }, { name: "123ABC_PRICE FILE.xlsx", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC-PRICES_013124.xlsx")) }, { name: "123ABC-RPT.QACCT_123456.csv", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC-RPT.QACCT_013124.csv")) }, { name: "123ABC_T985 LOAN REPORT.txt", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC_T985 LOAN REPORT.txt")) }, { name: "REPORT.20240131.123456.01.T957", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC-PARTVAL.t957")) }] },
+  { name: "loan-report-985-alone", files: [{ name: "123ABC_T985 LOAN REPORT.txt", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC_T985 LOAN REPORT.txt")) }] },
+  // A price file saved as .csv that leaves one fund out and has a price that isn't a round number.
+  { name: "milliman-price-missing-fund", files: [{ name: "EXPORT.20240131.123456", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "EXPORT.20240131.123456")) }, { name: "prices.csv", buffer: Buffer.from("OMNI INV,INVESTMENT NAME,CUSIP,TICKER,PRICE\n\nCC*,Sample Growth Fund,000000BB0,SMPGX,10\nC6*,Sample Bond Fund,000000CC0,SMPBX,10.125\n") }] },
+  // The same short price file with the balance report, which supplies the missing fund's price.
+  { name: "milliman-price-from-balance-report", files: [{ name: "EXPORT.20240131.123456", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "EXPORT.20240131.123456")) }, { name: "prices.csv", buffer: Buffer.from("OMNI INV,INVESTMENT NAME,CUSIP,TICKER,PRICE\n\nCC*,Sample Growth Fund,000000BB0,SMPGX,10\nC6*,Sample Bond Fund,000000CC0,SMPBX,10.125\n") }, { name: "123ABC-RPT.QACCT_013124.csv", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC-RPT.QACCT_013124.csv")) }] },
+  // Named the way they arrive: the export has lines longer than the layout and the price file's name says nothing about the vendor.
+  { name: "milliman-price-file-any-name", files: [{ name: "EXPORT.20240131.123456.TXT", buffer: longAfExport() }, { name: "123ABC_PRICE FILE.xlsx", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC-PRICES_013124.xlsx")) }, { name: "123ABC-RPT.QACCT_123456.csv", buffer: fs.readFileSync(path.join(VENDOR, "milliman", "123ABC-RPT.QACCT_013124.csv")) }] },
+  // The same long AF lines with amounts in the shifted spots, so each must be read from where it really sits.
+  { name: "milliman-af-long-amounts", files: [{ name: "EXPORT.20240131.123456", buffer: longAfExport(["000001234.56+", "000000002.00+", "000000003.00+", "000000004.00+", "000000005.00+", "000000050.00-"]) }] },
+  { name: "milliman-dates-without-sign", files: [{ name: "EXPORT.20240131.123456", buffer: datesWithoutSign("milliman/EXPORT.20240131.123456") }] },
+  { name: "milliman-end-blanks-dropped", files: [{ name: "EXPORT.20240131.123456", buffer: endBlanksDropped("milliman/EXPORT.20240131.123456") }] },
+  { name: "milliman-957-t957", files: ["milliman/123ABC-PARTVAL.t957"] },
+  { name: "broken-cut-off-milliman", files: [{ name: "EXPORT.20240131.123456", buffer: cutOff("milliman/EXPORT.20240131.123456", 150) }] },
   { name: "broken-empty-file", files: [{ name: "empty.txt", buffer: Buffer.alloc(0) }] },
   { name: "broken-not-a-vendor-file", files: [{ name: "notes.txt", buffer: Buffer.from("Meeting notes\nCall Kim about the plan\nNothing to parse here\n") }] },
   { name: "broken-cut-off-fidelity", files: [{ name: "FIDELITY_cut_off.txt", buffer: cutOff("fidelity/FIDELITY_summary_tabs_mock.txt") }] }
 ];
 
+// The Milliman export with AF lines the way newer exports write them: out to 1,283 characters, and from the
+// 17th amount on (position 299) one extra character in front of each amount. The first AF line has an A there.
+// amounts optionally replaces those six amounts (13 characters each) on every AF line.
+function longAfExport(amounts) {
+  let first = true;
+  const text = fs.readFileSync(path.join(VENDOR, "milliman", "EXPORT.20240131.123456"), "latin1").replace(/^AF.*$/gm, function (line) {
+    let out = line.padEnd(376).slice(0, 298);
+    for (let n = 0; n < 6; n += 1) {
+      out += (first && n === 0 ? "A" : " ") + ((amounts && amounts[n]) || line.padEnd(376).substr(298 + n * 13, 13));
+    }
+    first = false;
+    return out.padEnd(1282) + "0";
+  });
+  return Buffer.from(text, "latin1");
+}
+
+// The long-AF export plus LF lines for the four loans in the sample 985 report. Source A of the first loan
+// sits in two funds, the second person's first loan is written "1" instead of "001", loan 003 is paid off,
+// and the last loan's sources come to 0.05 more than the report's balance.
+function loanSplitExport() {
+  const text = longAfExport().toString("latin1");
+  const tail = text.match(/^LF.*$/m)[0].slice(114);
+  const amount = (value) => value.toFixed(2).padStart(12, "0") + "+";
+  const lf = (part, fund, source, loan, original, repaid) => "LF123456" + part + " ".repeat(8) + fund + source + "20240131    123456000+" +
+    part + " ".repeat(8) + loan.padStart(3) + " ".repeat(16) + "LF" + amount(original) + amount(repaid) + tail;
+  const lines = [
+    lf("900000001", "1A", "A", "001", 5000, 645.76),
+    lf("900000001", "2B", "A", "001", 3000, 387.45),
+    lf("900000001", "1A", "B", "001", 4000, 516.61),
+    lf("900000002", "1A", "A", "1", 5000, 3789.45),
+    lf("900000002", "1A", "A", "002", 2000, 107.96),
+    lf("900000002", "1A", "C", "002", 1500, 80.97),
+    lf("900000004", "1A", "A", "001", 20000, 1235.05),
+    lf("900000004", "1A", "A", "003", 1000, 1000)
+  ];
+  return Buffer.from(text.replace(/((?:^LF.*\r?\n)+)/m, (block) => block + lines.join("\n") + "\n"), "latin1");
+}
+
+// The Empower sample the way a real set arrives: a qual digit after each fund code, and a summary whose
+// Appendix C and D give the name of every source and fund. One source is listed twice and one fund is not in the data.
+function empowerWithNames() {
+  const read = (file) => fs.readFileSync(path.join(VENDOR, "empower", file), "utf8");
+  const data = read("d123456_test.txt").split(/\r?\n/).map((line) => (/^(BALANC|ALLOC) /.test(line) ? line.slice(0, 147) + "1" + line.slice(148) : line)).join("\n");
+  const summary = read("s123456_summary.txt").replace(/\s*$/, "\n") + [
+    "APPENDIX C - MONEY TYPE CODES",
+    "GROUP ACCOUNT  MONEY TYPE  SEQ  DESCRIPTION",
+    "-------------  ----------  ---  ------------------------------",
+    "123456-01      RTH         1    ROTH DEFERRAL",
+    "123456-01      PRE         2    EMPLOYEE BEFORE TAX",
+    "123456-01      ERM         3    EMPLOYER MATCH",
+    "123456-01      ERM         4    PRIOR PLAN MATCH",
+    "APPENDIX D - INVESTMENT OPTION CODES",
+    "GROUP ACCOUNT  IO CODE  QUAL  SHORT  LEGAL NAME",
+    "-------------  -------  ----  -----  ------------------------------",
+    "123456-01      FND01    1     LCIX   Sample Large Cap Index Fund",
+    "123456-01      FND02    1     BOND   Sample Core Bond Fund",
+    "123456-01      FND03    1     T2040  Sample Target Date 2040 Fund",
+    "123456-01      FND04    1     INTL   Sample International Equity Fund",
+    "123456-01      FND05    1     STBL   Sample Stable Value Fund",
+    "123456-01      FND09    1     MMKT   Sample Money Market Fund",
+    ""
+  ].join("\n");
+  return [{ name: "d123456_test.txt", buffer: Buffer.from(data) }, { name: "s123456_summary.txt", buffer: Buffer.from(summary) }];
+}
+
+// The Empower sample with split percents that do not add up to 100: one loan split three ways at 33.33 (sources
+// come up short) and one at 65.01 and 35.00 (sources run over). Both must be brought back to the loan header.
+function empowerLoanSplitsOff() {
+  const put = (line, start, value) => line.slice(0, start - 1) + value + line.slice(start - 1 + value.length);
+  const lines = [];
+  fs.readFileSync(path.join(VENDOR, "empower", "d123456_test.txt"), "utf8").split(/\r?\n/).forEach((line) => {
+    if (!line.startsWith("LOMNTY")) return lines.push(line);
+    if (line.includes("LN001")) {
+      lines.push(put(line, 153, "33.33"));
+      if (line.slice(145, 148) === "ER ") lines.push(put(put(line, 146, "RTH0003"), 153, "33.33"));
+    } else {
+      lines.push(line.slice(145, 148) === "EE " ? put(line, 153, "65.01") : line);
+    }
+  });
+  return Buffer.from(lines.join("\n"));
+}
+
+// The Empower sample with year-to-date contribution lines added: one line per person per source, laid out the way
+// Empower sends them, with the source at 494 and the first amount ending at 575.
+function empowerWithYtdContributions() {
+  const put = (line, start, value) => line.slice(0, start - 1) + value + line.slice(start - 1 + value.length);
+  const row = (ssn, last, first, code, name, amount) => {
+    let line = " ".repeat(700);
+    [[1, "YTDCNT"], [20, ssn], [46, last], [81, first], [136, "TEST PLAN 401K"], [236, "ZZZZ"], [246, "MULTIPLE DIVISIONS OR UNASSIGNED"],
+      [346, last + ", " + first], [423, "0000012345T"], [435, "20260101"], [443, "20261031"], [451, "20261031"], [459, "PAYROLL"],
+      [494, code], [499, name], [576 - amount.length, amount], [590, ".00"], [610 - amount.length, amount], [624, ".00C"], [660 - amount.length, amount], [660, " .00N"]
+    ].forEach(([start, value]) => { line = put(line, start, value); });
+    return line.replace(/\s+$/, "");
+  };
+  const text = fs.readFileSync(path.join(VENDOR, "empower", "d123456_test.txt"), "utf8").replace(/\s*$/, "\n");
+  return Buffer.from(text + [
+    row("111223333", "DOE", "JOHN", "BTK1", "EMPLOYEE BEFORE TAX", "10000.00"),
+    row("111223333", "DOE", "JOHN", "ERM1", "EMPLOYER MATCH", "2500.50"),
+    row("111223333", "DOE", "JOHN", "RTH1", "ROTH CONTRIBUTION", "750.25"),
+    row("222334444", "CHEN", "MARA", "BTK1", "EMPLOYEE BEFORE TAX", "4321.09"),
+    row("222334444", "CHEN", "MARA", "ERM1", "EMPLOYER MATCH", "1080.27")
+  ].join("\n") + "\n");
+}
+
+// The Nationwide sample with one loan source 6 cents too high. The amounts are the vendor's own, so they must be left
+// alone and the loan's rows flagged.
+function nationwideLoanSourcesOff() {
+  const text = fs.readFileSync(path.join(VENDOR, "nationwide", "NWI_vendor_summary_test.txt"), "utf8");
+  return Buffer.from(text.replace("L0001EE 350.00", "L0001EE 350.06"));
+}
+
 // A real file whose lines are chopped short, like a download that stopped halfway.
-function cutOff(file) {
+function cutOff(file, keep = 40) {
   const text = fs.readFileSync(path.join(VENDOR, file), "utf8");
-  return Buffer.from(text.split(/\r?\n/).map((line) => line.slice(0, 40)).join("\n"));
+  return Buffer.from(text.split(/\r?\n/).map((line) => line.slice(0, keep)).join("\n"));
+}
+
+// The Milliman sample the way Milliman really sends it: no plus sign after the last number, and the blanks at the end of each line dropped.
+function endBlanksDropped(file) {
+  const text = fs.readFileSync(path.join(VENDOR, file), "utf8");
+  return Buffer.from(text.split(/\r?\n/).map((line) => line.replace(/\+?\s*$/, "")).join("\n"));
+}
+
+// The Milliman sample with compensation dates written as eight digits and a blank, with no + or - after them.
+function datesWithoutSign(file) {
+  const put = (line, start, value) => line.slice(0, start - 1) + value + line.slice(start - 1 + value.length);
+  const text = fs.readFileSync(path.join(VENDOR, file), "utf8");
+  return Buffer.from(text.split(/\r?\n/).map((line) => (line.startsWith("CM") ? put(put(line, 68, "20240131 "), 311, "20240115 ") : line)).join("\n"));
 }
 
 function inputFiles(files) {
@@ -83,6 +241,18 @@ async function runCase(browser, test) {
     message: (await page.textContent("#errorText")).trim(),
     exportAllowed: !(await page.$eval("#exportWorkbookBtn", (b) => b.disabled))
   };
+  if (["EMPOWER", "MILLIMAN", "VOYA ADP", "BPAS"].includes(result.detected)) {
+    const note = await page.textContent("#loadingNote");
+    if (!/Load times — identify [\d.]+ s, read [\d.]+ s, parse [\d.]+ s, prepare preview [\d.]+ s/.test(note)) {
+      problems.push("Missing import timing breakdown.");
+    }
+  }
+  // The outline link must save a file and leave a link on screen for browsers that block the save.
+  if (await page.$("[data-save-outline]")) {
+    const [outline] = await Promise.all([page.waitForEvent("download", { timeout: 30000 }).catch(() => null), page.click("[data-save-outline]")]);
+    if (!outline || outline.suggestedFilename() !== "file-outline.txt") problems.push("Save file outline did not save a file.");
+    if (!(await page.$(".anomaly-foot a[download='file-outline.txt']"))) problems.push("Save file outline left no link on screen.");
+  }
   if (result.exportAllowed) {
     await page.click("#exportWorkbookBtn");
     await page.waitForTimeout(500);
@@ -134,7 +304,9 @@ function differences(expected, actual) {
 
 (async () => {
   fs.mkdirSync(EXPECTED, { recursive: true });
-  const browser = await chromium.launch();
+  const installedChrome = path.join(process.env.ProgramFiles || "", "Google", "Chrome", "Application", "chrome.exe");
+  const useLocalChrome = process.platform === "win32" && !fs.existsSync(chromium.executablePath()) && fs.existsSync(installedChrome);
+  const browser = await chromium.launch(useLocalChrome ? { channel: "chrome" } : {});
   let failed = 0;
   for (const test of CASES.filter((c) => !ONLY || c.name.includes(ONLY))) {
     const file = path.join(EXPECTED, test.name + ".json");
@@ -157,6 +329,21 @@ function differences(expected, actual) {
       diffs.forEach((d) => console.log("         " + d));
     } else {
       console.log("OK       " + test.name + " (" + sheetCount + ")");
+    }
+  }
+  if (!UPDATE && !ONLY) {
+    try {
+      await checkCaseOverview(browser, ROOT);
+      console.log("OK       case overview and summary download");
+      await checkLargePreview(browser, ROOT);
+      console.log("OK       large worksheet preview and Show All");
+      await checkFolderSave(browser, ROOT);
+      console.log("OK       saving to a chosen folder");
+      await checkPrdSummary(browser, ROOT);
+      console.log("OK       DC Summary from a Plan Review Document");
+    } catch (error) {
+      failed++;
+      console.error("FAILED   workspace check:", error.message);
     }
   }
   await browser.close();

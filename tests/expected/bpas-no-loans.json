@@ -1,0 +1,831 @@
+{
+ "detected": "BPAS",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "Balance Export",
+  "CONV FILE",
+  "PH",
+  "BAL",
+  "YTD",
+  "PF",
+  "PAF"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "BPAS",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "PH",
+    "Participant Header",
+    3,
+    ""
+   ],
+   [
+    "",
+    "BAL",
+    "Fund Balance",
+    5,
+    ""
+   ],
+   [
+    "",
+    "YTD",
+    "YTD Contributions",
+    5,
+    ""
+   ],
+   [
+    "",
+    "PF",
+    "Participant Fund",
+    5,
+    ""
+   ],
+   [
+    "",
+    "PAF",
+    "Annual Financial",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    5,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Balance Export",
+    5,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "3 files selected",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Total"
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "AB12345   67890",
+    "Fund",
+    "SP500",
+    109322.61
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "AB12345   67890",
+    "Fund",
+    "TDF45",
+    25410.07
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "AB12345   67890",
+    "Fund",
+    "STBL1",
+    10250.5
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "AB12345   67890",
+    "Fund",
+    "BOND1",
+    6702.88
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (4)",
+    151686.06
+   ]
+  ],
+  "Balance Export": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source",
+    "Fund",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900111111",
+    "",
+    "SP500",
+    31877.42
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900111111",
+    "",
+    "BOND1",
+    6702.88
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900222222",
+    "",
+    "SP500",
+    77445.19
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900222222",
+    "",
+    "STBL1",
+    10250.5
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900333333",
+    "",
+    "TDF45",
+    25410.07
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "SP500",
+    "",
+    109322.61,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "TDF45",
+    "",
+    25410.07,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "STBL1",
+    "",
+    10250.5,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "BOND1",
+    "",
+    6702.88,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "PH": [
+   [
+    "Plan Num",
+    "Part Id",
+    "Name",
+    "Empl Num",
+    "Status",
+    "Sex",
+    "Hce Ind",
+    "Birth Date",
+    "Death Date",
+    "Employment Date",
+    "Plan Entry Date",
+    "Termination Date",
+    "Rehire Date",
+    "Withdrawal Restrict Reason",
+    "Stat Reason",
+    "Employee Type",
+    "Employee Stat",
+    "E Mail Address",
+    "Salary",
+    "Address Type",
+    "Address Line 1",
+    "Address Line 2",
+    "City",
+    "State",
+    "Zip Code",
+    "First Cntrb Date",
+    "Last Cntrb Date",
+    "Roth Cntrb",
+    "Roth First Cntrb Date"
+   ],
+   [
+    "123456",
+    "900111111",
+    "RIVERA, ANA M",
+    "E1001",
+    "Active",
+    "F",
+    "N",
+    30753,
+    "",
+    42156,
+    42186,
+    "",
+    "",
+    "",
+    "",
+    "N/A",
+    "Active",
+    "ana.rivera@example.com",
+    68250.5,
+    "Domestic Address",
+    "14 Maple Court",
+    "",
+    "Springfield",
+    "IL",
+    "62704",
+    42200,
+    46031,
+    "Y",
+    43469
+   ],
+   [
+    "123456",
+    "900222222",
+    "CHEN, MARCUS",
+    "E1002",
+    "Terminated",
+    "M",
+    "N",
+    26239,
+    "",
+    39496,
+    39539,
+    45930,
+    "",
+    "",
+    "Voluntary",
+    "N/A",
+    "Terminated",
+    "marcus.chen@example.com",
+    0,
+    "Domestic Address",
+    "220 Harbor Lane",
+    "Apt 3",
+    "Portland",
+    "ME",
+    "04101",
+    39553,
+    45926,
+    "N",
+    ""
+   ],
+   [
+    "123456",
+    "900333333",
+    "OKAFOR, JUDE",
+    "E1003",
+    "Active",
+    "M",
+    "Y",
+    33075,
+    "",
+    44207,
+    44287,
+    "",
+    45047,
+    "",
+    "Rehire",
+    "N/A",
+    "Active",
+    "jude.okafor@example.com",
+    112000,
+    "Domestic Address",
+    "9 Birch Road",
+    "",
+    "Madison",
+    "WI",
+    "53703",
+    44301,
+    46031,
+    "Y",
+    44301
+   ]
+  ],
+  "BAL": [
+   [
+    "Plan Number",
+    "Participant ID",
+    "Name",
+    "Fund",
+    "Balance"
+   ],
+   [
+    "123456",
+    "900111111",
+    "RIVERA, ANA M",
+    "SP500",
+    31877.42
+   ],
+   [
+    "123456",
+    "900111111",
+    "RIVERA, ANA M",
+    "BOND1",
+    6702.88
+   ],
+   [
+    "123456",
+    "900222222",
+    "CHEN, MARCUS",
+    "SP500",
+    77445.19
+   ],
+   [
+    "123456",
+    "900222222",
+    "CHEN, MARCUS",
+    "STBL1",
+    10250.5
+   ],
+   [
+    "123456",
+    "900333333",
+    "OKAFOR, JUDE",
+    "TDF45",
+    25410.07
+   ]
+  ],
+  "YTD": [
+   [
+    "Plan Number",
+    "Participant ID",
+    "Year",
+    "Source",
+    "YTD Contributions"
+   ],
+   [
+    "123456",
+    "900111111",
+    "2026",
+    "1",
+    262.5
+   ],
+   [
+    "123456",
+    "900111111",
+    "2026",
+    "5",
+    50
+   ],
+   [
+    "123456",
+    "900111111",
+    "2026",
+    "2",
+    131.25
+   ],
+   [
+    "123456",
+    "900333333",
+    "2026",
+    "1",
+    430.77
+   ],
+   [
+    "123456",
+    "900333333",
+    "2026",
+    "5",
+    215.38
+   ]
+  ],
+  "PF": [
+   [
+    "Plan Number",
+    "Part Id",
+    "Fund Id",
+    "Net Cntrbs",
+    "Net Dollars",
+    "Shr Bal Cur",
+    "Shr Bal Prev",
+    "Loan Issue",
+    "Pend Cash",
+    "Reserved Cash",
+    "Market Value"
+   ],
+   [
+    "123456",
+    "900111111",
+    "SP500",
+    18250,
+    24310.55,
+    412.1234,
+    405.5,
+    0,
+    0,
+    0,
+    31877.42
+   ],
+   [
+    "123456",
+    "900111111",
+    "BOND1",
+    6400,
+    6612.1,
+    598.7,
+    590.2,
+    0,
+    0,
+    0,
+    6702.88
+   ],
+   [
+    "123456",
+    "900222222",
+    "SP500",
+    52100,
+    60444,
+    1001.25,
+    1001.25,
+    0,
+    0,
+    0,
+    77445.19
+   ],
+   [
+    "123456",
+    "900222222",
+    "STBL1",
+    9800,
+    10250.5,
+    10250.5,
+    10250.5,
+    0,
+    0,
+    0,
+    10250.5
+   ],
+   [
+    "123456",
+    "900333333",
+    "TDF45",
+    21300.25,
+    22987,
+    1720.004,
+    1690.1,
+    0,
+    0,
+    0,
+    25410.07
+   ]
+  ],
+  "PAF": [
+   [
+    "Plan Number",
+    "Participant Id",
+    "Year",
+    "Employee Deferral",
+    "Roth Deferral",
+    "Employer Match",
+    "Source Id (1)",
+    "Plan Year Contribution (1)",
+    "Source Id (2)",
+    "Plan Year Contribution (2)",
+    "Source Id (3)",
+    "Plan Year Contribution (3)",
+    "Source Id (4)",
+    "Plan Year Contribution (4)",
+    "Source Id (5)",
+    "Plan Year Contribution (5)",
+    "Source Id (6)",
+    "Plan Year Contribution (6)",
+    "Source Id (7)",
+    "Plan Year Contribution (7)",
+    "Source Id (8)",
+    "Plan Year Contribution (8)",
+    "Source Id (9)",
+    "Plan Year Contribution (9)",
+    "Source Id (10)",
+    "Plan Year Contribution (10)"
+   ],
+   [
+    "123456",
+    "900111111",
+    "2025",
+    6100,
+    1200,
+    3050,
+    "1",
+    6100,
+    "5",
+    1200,
+    "2",
+    3050,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0
+   ],
+   [
+    "123456",
+    "900111111",
+    "2026",
+    262.5,
+    50,
+    131.25,
+    "1",
+    262.5,
+    "5",
+    50,
+    "2",
+    131.25,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0
+   ],
+   [
+    "123456",
+    "900222222",
+    "2025",
+    4800,
+    0,
+    2400,
+    "1",
+    4800,
+    "2",
+    2400,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0
+   ],
+   [
+    "123456",
+    "900333333",
+    "2026",
+    430.77,
+    215.38,
+    0,
+    "1",
+    430.77,
+    "5",
+    215.38,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0
+   ]
+  ]
+ }
+}

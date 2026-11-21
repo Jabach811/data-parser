@@ -1,0 +1,197 @@
+{
+ "detected": "957 PRIOR YEAR",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "PRIORYR"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "957 PRIOR YEAR",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "PRIORYR",
+    "Prior Year Balances",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "123ABC-PARTVAL.t957",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "PRIORYR": [
+   [
+    "SSN",
+    "Participant",
+    "Status",
+    "401K EE",
+    "Net Roth",
+    "Beg Bal",
+    "Contrib",
+    "Earnings",
+    "Payments",
+    "Loans",
+    "Other",
+    "End Bal"
+   ],
+   [
+    "900-11-0001",
+    "Sample, Alpha M",
+    "ACTIVE",
+    6325.68,
+    6325.68,
+    11727.04,
+    8646.81,
+    2252.81,
+    0,
+    0,
+    0,
+    22626.66
+   ],
+   [
+    "900-11-0002",
+    "Sample, Bravo A",
+    "ACTIVE",
+    21866.76,
+    "",
+    38336.15,
+    30217.5,
+    6028.96,
+    0,
+    0,
+    -1050.88,
+    73531.73
+   ],
+   [
+    "900-11-0003",
+    "Sample-Layton, Charlie",
+    "TERM",
+    204,
+    "",
+    0,
+    204,
+    1.85,
+    0,
+    0,
+    0,
+    205.85
+   ]
+  ]
+ }
+}

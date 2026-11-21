@@ -1,0 +1,787 @@
+{
+ "detected": "JOHN HANCOCK",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "Balance Export",
+  "CONV FILE",
+  "Loan Header",
+  "Loan Source",
+  "CENSUS",
+  "BRKDWN",
+  "LOANSUM",
+  "LOANDET"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "JOHN HANCOCK",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "CENSUS",
+    "John Hancock Census Details",
+    3,
+    ""
+   ],
+   [
+    "",
+    "BRKDWN",
+    "John Hancock Breakdown and Hardship Basis",
+    6,
+    ""
+   ],
+   [
+    "",
+    "LOANSUM",
+    "John Hancock Loan Summary",
+    4,
+    ""
+   ],
+   [
+    "",
+    "LOANDET",
+    "John Hancock Loan Details",
+    7,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    5,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Balance Export",
+    6,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Header",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Source",
+    7,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "Discontinuance File Test.xlsx",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "Case Number",
+    "Type",
+    "Code",
+    "Total",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "EEDEF",
+    55451.48,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "LCI",
+    72150.83
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "EERC",
+    41000,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "BND",
+    32450.75
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "ERMC1",
+    6100.1,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (2)",
+    104601.58
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "EEROT",
+    2050,
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Source Total (4)",
+    104601.58,
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Balance Export": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source",
+    "Fund",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "111223333",
+    "EEDEF",
+    "LCI",
+    15250.4
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "111223333",
+    "ERMC1",
+    "LCI",
+    6100.1
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "111223333",
+    "EEROT",
+    "BND",
+    2050
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "222334444",
+    "EEDEF",
+    "BND",
+    30400.75
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "222334444",
+    "EERC",
+    "LCI",
+    41000
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "333445555",
+    "EEDEF",
+    "LCI",
+    9800.33
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "LCI",
+    "",
+    72150.83,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "BND",
+    "",
+    32450.75,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Loan Header": [
+   [
+    "Social Security Number",
+    "Index",
+    "Issued Amount",
+    "Issue Date",
+    "Payment Frequency",
+    "Payment Amount",
+    "Outstanding Balance",
+    "Loan Status",
+    "Default Date",
+    "Deemed Amount",
+    "Interest Rate",
+    "Maturity Date"
+   ],
+   [
+    "111223333",
+    1,
+    10000,
+    "04/07/2024",
+    "",
+    "",
+    5925.05,
+    "DF",
+    "",
+    0,
+    7.75,
+    "04/04/2029"
+   ],
+   [
+    "111223333",
+    2,
+    5000,
+    "09/10/2025",
+    "",
+    "",
+    3196,
+    "DF",
+    "",
+    0,
+    8.5,
+    "09/14/2028"
+   ],
+   [
+    "222334444",
+    3,
+    26000,
+    "05/24/2024",
+    "",
+    "",
+    23758.82,
+    "DF",
+    "",
+    0,
+    9.5,
+    "05/18/2029"
+   ],
+   [
+    "333445555",
+    4,
+    1940.7,
+    "06/26/2026",
+    "",
+    "",
+    867.07,
+    "DF",
+    "",
+    0,
+    8,
+    "01/08/2027"
+   ]
+  ],
+  "Loan Source": [
+   [
+    "Social Security Number",
+    "Index",
+    "Source Code",
+    "Outstanding Balance"
+   ],
+   [
+    "111223333",
+    1,
+    "EEDEF",
+    4200.5
+   ],
+   [
+    "111223333",
+    1,
+    "ERMC1",
+    1300.25
+   ],
+   [
+    "111223333",
+    1,
+    "EEROT",
+    424.3
+   ],
+   [
+    "111223333",
+    2,
+    "EEDEF",
+    3196
+   ],
+   [
+    "222334444",
+    3,
+    "EEDEF",
+    1059.11
+   ],
+   [
+    "222334444",
+    3,
+    "EERC",
+    22699.71
+   ],
+   [
+    "333445555",
+    4,
+    "EEDEF",
+    867.07
+   ]
+  ],
+  "CENSUS": [
+   [
+    "LAST NAME",
+    "FIRST NAME",
+    "SSN",
+    "BIRTH DATE",
+    "HIRE DATE"
+   ],
+   [
+    "DOE",
+    "JOHN",
+    "111223333",
+    "01/15/1980",
+    "03/01/2010"
+   ],
+   [
+    "CHEN",
+    "MARA",
+    "222334444",
+    "07/22/1975",
+    "06/15/2005"
+   ],
+   [
+    "PATEL",
+    "RAVI",
+    "333445555",
+    "11/03/1990",
+    "09/09/2019"
+   ]
+  ],
+  "BRKDWN": [
+   [
+    "Type",
+    "LAST NAME",
+    "FIRST NAME",
+    "SSN",
+    "Money Type",
+    "Money Type Name",
+    "Fund ID",
+    "Amount"
+   ],
+   [
+    "Balance",
+    "DOE",
+    "JOHN",
+    "111223333",
+    "EEDEF",
+    "Employee Deferral",
+    "LCI",
+    15250.4
+   ],
+   [
+    "Balance",
+    "DOE",
+    "JOHN",
+    "111223333",
+    "ERMC1",
+    "Employer Match",
+    "LCI",
+    6100.1
+   ],
+   [
+    "Balance",
+    "DOE",
+    "JOHN",
+    "111223333",
+    "EEROT",
+    "Employee Roth",
+    "BND",
+    2050
+   ],
+   [
+    "Balance",
+    "CHEN",
+    "MARA",
+    "222334444",
+    "EEDEF",
+    "Employee Deferral",
+    "BND",
+    30400.75
+   ],
+   [
+    "Balance",
+    "CHEN",
+    "MARA",
+    "222334444",
+    "EERC",
+    "Employee Rollover",
+    "LCI",
+    41000
+   ],
+   [
+    "Balance",
+    "PATEL",
+    "RAVI",
+    "333445555",
+    "EEDEF",
+    "Employee Deferral",
+    "LCI",
+    9800.33
+   ]
+  ],
+  "LOANSUM": [
+   [
+    "NAME",
+    "SSN",
+    "LOAN #",
+    "OUTSTANDING BALANCE"
+   ],
+   [
+    "DOE, JOHN",
+    "111223333",
+    "1",
+    5925.05
+   ],
+   [
+    "DOE, JOHN",
+    "111223333",
+    "2",
+    3196
+   ],
+   [
+    "CHEN, MARA",
+    "222334444",
+    "1",
+    23758.82
+   ],
+   [
+    "PATEL, RAVI",
+    "333445555",
+    "3",
+    867.07
+   ]
+  ],
+  "LOANDET": [
+   [
+    "LAST NAME",
+    "FIRST NAME",
+    "SSN",
+    "LOAN #",
+    "ISSUE EFF DATE",
+    "ISSUED AMT",
+    "INTEREST RATE",
+    "MATURITY DATE",
+    "LOAN STATUS",
+    "LOANORIG",
+    "MLIMT",
+    "Money Type Name",
+    "FIAMT",
+    "PRINCIPAL",
+    "INTEREST"
+   ],
+   [
+    "DOE",
+    "JOHN",
+    "111223333",
+    "1",
+    "04/07/2024",
+    10000,
+    7.75,
+    "04/04/2029",
+    "DF",
+    "I",
+    "EEDEF",
+    "Employee Deferral",
+    -4200.5,
+    "",
+    ""
+   ],
+   [
+    "DOE",
+    "JOHN",
+    "111223333",
+    "1",
+    "04/07/2024",
+    10000,
+    7.75,
+    "04/04/2029",
+    "DF",
+    "I",
+    "ERMC1",
+    "Employer Match",
+    -1300.25,
+    "",
+    ""
+   ],
+   [
+    "DOE",
+    "JOHN",
+    "111223333",
+    "1",
+    "04/07/2024",
+    10000,
+    7.75,
+    "04/04/2029",
+    "DF",
+    "I",
+    "EEROT",
+    "Employee Roth",
+    -424.3,
+    "",
+    ""
+   ],
+   [
+    "DOE",
+    "JOHN",
+    "111223333",
+    "2",
+    "09/10/2025",
+    5000,
+    8.5,
+    "09/14/2028",
+    "DF",
+    "I",
+    "EEDEF",
+    "Employee Deferral",
+    -3196,
+    "",
+    ""
+   ],
+   [
+    "CHEN",
+    "MARA",
+    "222334444",
+    "1",
+    "05/24/2024",
+    26000,
+    9.5,
+    "05/18/2029",
+    "DF",
+    "I",
+    "EEDEF",
+    "Employee Deferral",
+    -1059.11,
+    "",
+    ""
+   ],
+   [
+    "CHEN",
+    "MARA",
+    "222334444",
+    "1",
+    "05/24/2024",
+    26000,
+    9.5,
+    "05/18/2029",
+    "DF",
+    "I",
+    "EERC",
+    "Employee Rollover",
+    -22699.71,
+    "",
+    ""
+   ],
+   [
+    "PATEL",
+    "RAVI",
+    "333445555",
+    "3",
+    "06/26/2026",
+    1940.7,
+    8,
+    "01/08/2027",
+    "DF",
+    "I",
+    "EEDEF",
+    "Employee Deferral",
+    -867.07,
+    "",
+    ""
+   ]
+  ]
+ }
+}

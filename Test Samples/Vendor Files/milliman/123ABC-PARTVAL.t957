@@ -1,0 +1,236 @@
+PAGE     1      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/08/24        236E 12:19
+
+PLAN 2-99TST     Sample Proving Ground Federal    Credit Union 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-11-0001              EE# 02653       STATUS: ACTIVE   00     LOCATION:
+  =>Sample, Alpha M
+                                                       401K EE:       6,325.68                          NET ROTH:       6,325.68
+
+     * * * * * * * * * * * * *   V E S T I N G   I N F O R M A T I O N   * * * * * * * * * * * * *
+  SOURCE          VESTED %    VESTED AMT   SOURCE          VESTED %   VESTED AMT   SOURCE          VESTED %   VESTED AMT
+  Discretionar    **1 100.00    11363.71 /  Employer Mat    **D 100.00        0.17 /  Safe Harbor     **T 100.00     3750.61
+  TOTAL VESTED BALANCE        22626.66
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/08/24
+  DISC VTTSX         CB1 100.0%   5,310.34       4,908.33       1,145.04            .00          .00           .00     11,363.71
+  EMPLOYE VILVX      CBD 100.0%        .00            .00            .17            .00          .00           .00           .17
+  SAFE HA VILVX      CBT 100.0%   2,281.00       1,088.58         381.03            .00          .00           .00      3,750.61
+  ROTH DE VILVX      CBU 100.0%   4,135.70       2,649.90         726.57            .00          .00           .00      7,512.17
+  ** TOTAL                       11,727.04       8,646.81       2,252.81            .00          .00           .00     22,626.66
+  ***** INVESTMENTS
+  VTTSX              CB*         11,727.04       8,646.81       2,252.81            .00          .00           .00     22,626.66
+  ***** SOURCES
+  Discretionary Con  **1          5,310.34       4,908.33       1,145.04            .00          .00           .00     11,363.71
+  Employer Match     **D               .00            .00            .17            .00          .00           .00           .17
+  Safe Harbor Contr  **T          2,281.00       1,088.58         381.03            .00          .00           .00      3,750.61
+  Roth Deferrals     **U          4,135.70       2,649.90         726.57            .00          .00           .00      7,512.17
+
+                           BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                             END BAL
+  DESCRIPTION             2026/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2026/08/24
+  DISC VTTSX         CB1   87.0548       77.1750         .0000         .0000         .0000         .0000         164.2155
+  EMPLOYE VILVX      CBD     .0000         .0000         .0000         .0000         .0000         .0000            .0025
+  SAFE HA VILVX      CBT   37.3934       17.1160         .0000         .0000         .0000         .0000          54.1996
+  ROTH DE VILVX      CBU   67.7984       41.6651         .0000         .0000         .0000         .0000         108.5574
+  ***** TOTAL
+  VTTSX              CB*  192.2466      135.9561         .0000         .0000         .0000         .0000         326.9749
+
+                                        * * * * *   COST/UNIV/RESERVED/PENDED CASH   * * * * *
+  DESCRIPTION                   COST          UNIV      RESERVED   PEND CREDIT    PEND DEBIT
+  DISC VTTSX         CB1  9,772.79           .00           .00           .00           .00
+  EMPLOYE VILVX      CBD       .15           .00           .00           .00           .00
+  SAFE HA VILVX      CBT  3,225.52           .00           .00           .00           .00
+  ROTH DE VILVX      CBU  6,460.47           .00           .00           .00           .00
+  ***** TOTAL
+  DISC VTTSX         CB*  19,458.93          .00           .00           .00           .00
+
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     2      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/08/24        236E 12:19
+
+PLAN 2-99TST     Sample Proving Ground Federal    Credit Union 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-11-0002              EE# 02648       STATUS: ACTIVE   00     LOCATION:
+  =>Sample, Bravo A
+                                                       401K EE:      21,866.76
+
+     * * * * * * * * * * * * *   V E S T I N G   I N F O R M A T I O N   * * * * * * * * * * * * *
+  SOURCE          VESTED %    VESTED AMT   SOURCE          VESTED %   VESTED AMT   SOURCE          VESTED %   VESTED AMT
+  Discretionar    **1 100.00    36233.60 /  Employee Def    **A 100.00    25370.23 /  Employer Mat    **D 100.00        0.52
+  TOTAL VESTED BALANCE        73531.73
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/08/24
+  DISC VFORX         C71 100.0%  16,281.72      16,948.44       3,003.44            .00          .00           .00     36,233.60
+  EMPLOYE VIRSX      C7A 100.0%  15,071.74       9,329.88       2,019.49            .00          .00    1,050.88-M     25,370.23
+  EMPLOYE VIRSX      C7D 100.0%        .00            .00            .52            .00          .00           .00           .52
+  SAFE HA VIRSX      C7T 100.0%   6,982.69       3,939.18       1,005.51            .00          .00           .00     11,927.38
+  ** TOTAL                       38,336.15      30,217.50       6,028.96            .00          .00    1,050.88-M     73,531.73
+  ***** INVESTMENTS
+  VFORX              C7*         38,336.15      30,217.50       6,028.96            .00          .00    1,050.88-M     73,531.73
+  ***** SOURCES
+  Discretionary Con  **1         16,281.72      16,948.44       3,003.44            .00          .00           .00     36,233.60
+  Employee Deferral  **A         15,071.74       9,329.88       2,019.49            .00          .00    1,050.88-M     25,370.23
+  Employer Match     **D               .00            .00            .52            .00          .00           .00           .52
+  Safe Harbor Contr  **T          6,982.69       3,939.18       1,005.51            .00          .00           .00     11,927.38
+
+                           BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                             END BAL
+  DESCRIPTION             2026/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2026/08/24
+  DISC VFORX         C71  266.9134      266.4849         .0000         .0000         .0000         .0000         523.6069
+  EMPLOYE VIRSX      C7A  247.0777      146.6962         .0000         .0000         .0000         .0000         366.6218
+  EMPLOYE VIRSX      C7D     .0000         .0000         .0000         .0000         .0000         .0000            .0075
+  SAFE HA VIRSX      C7T  114.4703       61.9368         .0000         .0000         .0000         .0000         172.3610
+  ***** TOTAL
+  VFORX              C7*  628.4615      475.1179         .0000         .0000         .0000         .0000        1062.5973
+
+                                        * * * * *   COST/UNIV/RESERVED/PENDED CASH   * * * * *
+  DESCRIPTION                   COST          UNIV      RESERVED   PEND CREDIT    PEND DEBIT
+  DISC VFORX         C71  31,160.90          .00           .00           .00           .00
+  EMPLOYE VIRSX      C7A  21,818.40          .00           .00           .00           .00
+  EMPLOYE VIRSX      C7D       .45           .00           .00           .00           .00
+  SAFE HA VIRSX      C7T  10,257.55          .00           .00           .00           .00
+  ***** TOTAL
+  DISC VFORX         C7*  63,237.29          .00           .00           .00           .00
+
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     3      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/08/24        236E 12:19
+
+PLAN 2-99TST     Sample Proving Ground Federal    Credit Union 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-11-0003              EE# 100022      STATUS: TERM     00     LOCATION:
+  =>Sample-Layton, Charlie
+                                                       401K EE:         204.00
+
+     * * * * * * * * * * * * *   V E S T I N G   I N F O R M A T I O N   * * * * * * * * * * * * *
+  SOURCE          VESTED %    VESTED AMT   SOURCE          VESTED %   VESTED AMT   SOURCE          VESTED %   VESTED AMT
+  Employee Def    **A 100.00      205.85
+  TOTAL VESTED BALANCE          205.85
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/08/24
+  PRETAX VSVNX       CDA 100.0%        .00         204.00           1.85            .00          .00           .00        205.85
+  ***** INVESTMENTS
+  VSVNX              CD*               .00         204.00           1.85            .00          .00           .00        205.85
+  ***** SOURCES
+  Employee Deferral  **A               .00         204.00           1.85            .00          .00           .00        205.85
+
+                           BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                             END BAL
+  DESCRIPTION             2026/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2026/08/24
+  PRETAX VSVNX       CDA     .0000        3.2075         .0000         .0000         .0000         .0000           2.9747
+  ***** TOTAL
+  VSVNX              CD*     .0000        3.2075         .0000         .0000         .0000         .0000           2.9747
+
+                                        * * * * *   COST/UNIV/RESERVED/PENDED CASH   * * * * *
+  DESCRIPTION                   COST          UNIV      RESERVED   PEND CREDIT    PEND DEBIT
+  PRETAX VSVNX       CDA    177.03           .00           .00           .00           .00
+  ***** TOTAL
+  PRETAX VSVNX       CD*    177.03           .00           .00           .00           .00
+
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     4      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/08/24        236E 12:19
+
+PLAN 2-99TST     Sample Proving Ground Federal    Credit Union 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  =>PLAN TOTALS
+
+                                 BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID        2026/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2026/08/24
+  DISC VTTSX         CB1          5,310.34       4,908.33       1,145.04            .00          .00           .00     11,363.71
+  EMPLOYE VILVX      CBD               .00            .00            .17            .00          .00           .00           .17
+  SAFE HA VILVX      CBT          2,281.00       1,088.58         381.03            .00          .00           .00      3,750.61
+  ROTH DE VILVX      CBU          4,135.70       2,649.90         726.57            .00          .00           .00      7,512.17
+  DISC VFORX         C71         16,281.72      16,948.44       3,003.44            .00          .00           .00     36,233.60
+  EMPLOYE VIRSX      C7A         15,071.74       9,329.88       2,019.49            .00          .00    1,050.88-M     25,370.23
+  EMPLOYE VIRSX      C7D               .00            .00            .52            .00          .00           .00           .52
+  SAFE HA VIRSX      C7T          6,982.69       3,939.18       1,005.51            .00          .00           .00     11,927.38
+  PRETAX VSVNX       CDA               .00         204.00           1.85            .00          .00           .00        205.85
+  ** TOTAL                       50,063.19      39,068.31       8,283.62            .00          .00         1,050.88 X96,364.24
+                                                                                                        2,101.76-X
+
+  ***** INVESTMENTS
+  VTTSX              CB*         11,727.04       8,646.81       2,252.81            .00          .00           .00     22,626.66
+  VFORX              C7*         38,336.15      30,217.50       6,028.96            .00          .00    1,050.88-M     73,531.73
+  VSVNX              CD*               .00         204.00           1.85            .00          .00           .00        205.85
+  ***** SOURCES
+  Discretionary Con  **1         21,592.06      21,856.77       4,148.48            .00          .00           .00     47,597.31
+  Employee Deferral  **A         15,071.74       9,533.88       2,021.34            .00          .00    1,050.88-M     25,576.08
+  Employer Match     **D               .00            .00            .69            .00          .00           .00           .69
+  Safe Harbor Contr  **T          9,263.69       5,027.76       1,386.54            .00          .00           .00     15,677.99
+  Roth Deferrals     **U          4,135.70       2,649.90         726.57            .00          .00           .00      7,512.17
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     5      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/08/24        236E 12:19
+
+PLAN 2-99TST     Sample Proving Ground Federal    Credit Union 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+   **** CONTINUATION OF PLAN TOTALS
+
+                           BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                             END BAL
+  DESCRIPTION             2026/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2026/08/24
+  DISC VTTSX         CB1   87.0548       77.1750         .0000         .0000         .0000         .0000         164.2155
+  EMPLOYE VILVX      CBD     .0000         .0000         .0000         .0000         .0000         .0000            .0025
+  SAFE HA VILVX      CBT   37.3934       17.1160         .0000         .0000         .0000         .0000          54.1996
+  ROTH DE VILVX      CBU   67.7984       41.6651         .0000         .0000         .0000         .0000         108.5574
+  DISC VFORX         C71  266.9134      266.4849         .0000         .0000         .0000         .0000         523.6069
+  EMPLOYE VIRSX      C7A  247.0777      146.6962         .0000         .0000         .0000         .0000         366.6218
+  EMPLOYE VIRSX      C7D     .0000         .0000         .0000         .0000         .0000         .0000            .0075
+  SAFE HA VIRSX      C7T  114.4703       61.9368         .0000         .0000         .0000         .0000         172.3610
+  PRETAX VSVNX       CDA     .0000        3.2075         .0000         .0000         .0000         .0000           2.9747
+  ***** TOTAL
+  VTTSX              CB*  192.2466      135.9561         .0000         .0000         .0000         .0000         326.9749
+  VFORX              C7*  628.4615      475.1179         .0000         .0000         .0000         .0000        1062.5973
+  VSVNX              CD*     .0000        3.2075         .0000         .0000         .0000         .0000           2.9747
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     6      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2026/08/24        236E 12:19
+
+PLAN 2-99TST     Sample Proving Ground Federal    Credit Union 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+   **** CONTINUATION OF PLAN TOTALS
+
+                                        * * * * *   COST/UNIV/RESERVED/PENDED CASH   * * * * *
+  DESCRIPTION                   COST          UNIV      RESERVED   PEND CREDIT    PEND DEBIT
+  DISC VTTSX         CB1  9,772.79           .00           .00           .00           .00
+  EMPLOYE VILVX      CBD       .15           .00           .00           .00           .00
+  SAFE HA VILVX      CBT  3,225.52           .00           .00           .00           .00
+  ROTH DE VILVX      CBU  6,460.47           .00           .00           .00           .00
+  DISC VFORX         C71  31,160.90          .00           .00           .00           .00
+  EMPLOYE VIRSX      C7A  21,818.40          .00           .00           .00           .00
+  EMPLOYE VIRSX      C7D       .45           .00           .00           .00           .00
+  SAFE HA VIRSX      C7T  10,257.55          .00           .00           .00           .00
+  PRETAX VSVNX       CDA    177.03           .00           .00           .00           .00
+  ***** TOTAL
+  DISC VTTSX         CB*  19,458.93          .00           .00           .00           .00
+  DISC VFORX         C7*  63,237.29          .00           .00           .00           .00
+  PRETAX VSVNX       CD*    177.03           .00           .00           .00           .00
+
+    PLAN  PARTICIPANT COUNTS:
+            ACTIVE, FULLY VESTED:       2        SEPARATED, RECEIVING BENEFITS:       0    TERMINATED, AWAITING FORFEITURE:       0
+        ACTIVE, PARTIALLY VESTED:       0  SEPARATED, ENTITLED TO FUTURE BENEFITS:    1         DECEASED WITH BENEFICIARIES:       0
+       TOTAL ACTIVE PARTICIPANTS:       2         TOTAL SEPARATED WITH BENEFITS:      1                     OTHERS ON FILE:       0
+                           TOTAL:       3
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
