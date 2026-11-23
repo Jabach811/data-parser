@@ -631,6 +631,7 @@
   "CIT Balances": [
    [
     "Case Number",
+    "Region",
     "SSN",
     "Source ID",
     "Fund ID",
@@ -638,6 +639,7 @@
    ],
    [
     "AB12345   67890",
+    "CORP",
     "900000101",
     "Employee 401",
     "SAMPLE GROWTH FUND",
@@ -645,6 +647,7 @@
    ],
    [
     "AB12345   67890",
+    "CORP",
     "900000101",
     "Employer Profit Sharing",
     "SAMPLE GROWTH FUND",
@@ -652,6 +655,7 @@
    ],
    [
     "AB12345   67890",
+    "CORP",
     "900000101",
     "Employee 401",
     "SAMPLE BOND FUND",
@@ -659,6 +663,7 @@
    ],
    [
     "AB12345   67890",
+    "CORP",
     "900000102",
     "Employee 401",
     "SAMPLE GROWTH FUND",
@@ -666,6 +671,7 @@
    ],
    [
     "AB12345   67890",
+    "CORP",
     "900000102",
     "ROTH Deferral",
     "SAMPLE GROWTH FUND",
@@ -673,6 +679,7 @@
    ],
    [
     "AB12345   67890",
+    "CORP",
     "900000102",
     "Employer Safe Harbor",
     "SAMPLE BOND FUND",
@@ -680,6 +687,7 @@
    ],
    [
     "AB12345   67890",
+    "CORP",
     "900000103",
     "Employee 401",
     "SAMPLE BOND FUND",
@@ -687,6 +695,7 @@
    ],
    [
     "AB12345   67890",
+    "CORP",
     "900000103",
     "Employee Rollover",
     "SAMPLE BOND FUND",
@@ -695,74 +704,65 @@
   ],
   "CIT Elections": [
    [
-    "Case Number",
-    "SSN",
-    "Source ID",
-    "Fund ID",
-    "Percent",
-    "Default"
+    "Social Security Number",
+    "Fund",
+    "Source",
+    "Percentage",
+    "Default Indicator"
    ],
    [
-    "AB12345   67890",
     "900000101",
-    "Employee 401",
     "SAMPLE GROWTH FUND",
+    "Employee 401",
     100,
     "N"
    ],
    [
-    "AB12345   67890",
     "900000101",
+    "SAMPLE GROWTH FUND",
     "Employer Profit Sharing",
-    "SAMPLE GROWTH FUND",
     100,
     "N"
    ],
    [
-    "AB12345   67890",
     "900000101",
-    "Employee 401",
     "SAMPLE BOND FUND",
-    100,
-    "N"
-   ],
-   [
-    "AB12345   67890",
-    "900000102",
     "Employee 401",
-    "SAMPLE GROWTH FUND",
     100,
     "N"
    ],
    [
-    "AB12345   67890",
     "900000102",
+    "SAMPLE GROWTH FUND",
+    "Employee 401",
+    100,
+    "N"
+   ],
+   [
+    "900000102",
+    "SAMPLE GROWTH FUND",
     "ROTH Deferral",
-    "SAMPLE GROWTH FUND",
     100,
     "N"
    ],
    [
-    "AB12345   67890",
     "900000102",
+    "SAMPLE BOND FUND",
     "Employer Safe Harbor",
-    "SAMPLE BOND FUND",
     100,
     "N"
    ],
    [
-    "AB12345   67890",
     "900000103",
+    "SAMPLE BOND FUND",
     "Employee 401",
-    "SAMPLE BOND FUND",
     100,
     "N"
    ],
    [
-    "AB12345   67890",
     "900000103",
-    "Employee Rollover",
     "SAMPLE BOND FUND",
+    "Employee Rollover",
     100,
     "N"
    ]

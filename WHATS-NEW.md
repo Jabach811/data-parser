@@ -30,6 +30,13 @@ These are in the app now and haven't been given a version number yet.
 - **One America valuation summary.** Drop in One America's Participant Valuation Summary text file and you get balances by person, fund and source, plus elections. The activity codes beside each amount, such as D for dividend or X for transfer, come through exactly as One America wrote them, and so does each person's status code. The Plan Data and Plan Record Key files are accepted and kept for reference, but not read yet.
 
 ### Better
+- **Upload files come out named and shaped the way the upload system wants.** When you save each supporting sheet as its own file:
+  - CIT Balances is a text file named like CIT_BALANCE_670024_00001_Standard.txt. Every column keeps its set width, so it lines up for the upload.
+  - Loan Header and Loan Source are named like CITS Loan Header 670024_00001.txt.
+  - The CONV file is now a text file too, named like CONV_FILE_670024_00001.txt.
+  - Elections is a text file named like TOELECTIONS - 670024_00001.txt.
+- **CIT Balances shows the region.** A new Region column says TDA for case numbers that start with T, and CORP for everything else.
+- **Elections has a new layout.** It's now Social Security Number, Fund, Source, Percentage and Default Indicator, with N in the last column on every line.
 - **Good news no longer looks like a warning.** When a loan report reads cleanly, the app notes how many loans it read and that every payment schedule adds up. Those two notes used to turn the Discarded lines count red. They are still listed, but the count stays at zero unless something needs a look.
 - Studio uses one built-in font family across screens. Case numbers and codes have evenly spaced characters so they are easier to check.
 - The workspace menu has larger illustrated icons. To open a merger compare, drop its PDF into Studio.

@@ -68,7 +68,7 @@ module.exports = async function checkFolderSave(browser, root) {
     // The two loan sheets are import files: pipe-delimited text with the column names on the first line.
     const textFiles = result.files.filter((file) => /\.txt$/.test(file.name));
     const linesOf = (sheet) => {
-      const file = textFiles.find((entry) => entry.name.endsWith(" - Test Plan - " + sheet + ".txt"));
+      const file = textFiles.find((entry) => entry.name === "CITS " + sheet + " AB12345_67890.txt");
       assert(file, sheet + " should be saved as text. Saved: " + result.files.map((entry) => entry.name).join(", "));
       const fileLines = file.text.split("\r\n");
       assert.equal(fileLines.pop(), "", "The " + sheet + " text file should end with a line break.");

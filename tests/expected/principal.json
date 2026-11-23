@@ -306,6 +306,7 @@
   "CIT Balances": [
    [
     "Case Number",
+    "Region",
     "SSN",
     "Source ID",
     "Fund ID",
@@ -313,6 +314,7 @@
    ],
    [
     "AB12345   67890",
+    "CORP",
     "111223333",
     "",
     "Investment A",
@@ -320,6 +322,7 @@
    ],
    [
     "AB12345   67890",
+    "CORP",
     "111223333",
     "",
     "Investment B",

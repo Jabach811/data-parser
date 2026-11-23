@@ -32590,12 +32590,11 @@ body.case-studio {
     rows = electionCode ? result.grouped[electionCode] : null;
 
     exportRows.push("<row r=\"1\">" +
-      textCell("A1", "Case Number", 6) +
-      textCell("B1", "SSN", 6) +
-      textCell("C1", "Source ID", 6) +
-      textCell("D1", "Fund ID", 6) +
-      textCell("E1", "Percent", 6) +
-      textCell("F1", "Default", 6) +
+      textCell("A1", "Social Security Number", 6) +
+      textCell("B1", "Fund", 6) +
+      textCell("C1", "Source", 6) +
+      textCell("D1", "Percentage", 6) +
+      textCell("E1", "Default Indicator", 6) +
       "</row>");
 
     if (layouts && rows && rows.length) {
@@ -32610,12 +32609,11 @@ body.case-studio {
           continue;
         }
         exportRows.push("<row r=\"" + rowNumber + "\">" +
-          textCell("A" + rowNumber, caseNumber, 1) +
-          textCell("B" + rowNumber, ssnValue, 1) +
+          textCell("A" + rowNumber, ssnValue, 1) +
+          textCell("B" + rowNumber, fundValue, 1) +
           textCell("C" + rowNumber, sourceValue, 1) +
-          textCell("D" + rowNumber, fundValue, 1) +
-          (percentValue ? numberCell("E" + rowNumber, String(parseAmountValue(percentValue)), 3) : textCell("E" + rowNumber, "", 1)) +
-          textCell("F" + rowNumber, "N", 1) +
+          (percentValue ? numberCell("D" + rowNumber, String(parseAmountValue(percentValue)), 3) : textCell("D" + rowNumber, "", 1)) +
+          textCell("E" + rowNumber, "N", 1) +
           "</row>");
       }
     }
@@ -32624,16 +32622,15 @@ body.case-studio {
       name: "CIT Elections",
       path: "xl/worksheets/sheet" + sheetNumber + ".xml",
       content: worksheetXml(exportRows, [
-        "<col min=\"1\" max=\"1\" width=\"18\" bestFit=\"1\" customWidth=\"1\"/>",
+        "<col min=\"1\" max=\"1\" width=\"24\" bestFit=\"1\" customWidth=\"1\"/>",
         "<col min=\"2\" max=\"2\" width=\"16\" bestFit=\"1\" customWidth=\"1\"/>",
         "<col min=\"3\" max=\"3\" width=\"16\" bestFit=\"1\" customWidth=\"1\"/>",
-        "<col min=\"4\" max=\"4\" width=\"16\" bestFit=\"1\" customWidth=\"1\"/>",
-        "<col min=\"5\" max=\"5\" width=\"12\" bestFit=\"1\" customWidth=\"1\"/>",
-        "<col min=\"6\" max=\"6\" width=\"12\" bestFit=\"1\" customWidth=\"1\"/>"
+        "<col min=\"4\" max=\"4\" width=\"12\" bestFit=\"1\" customWidth=\"1\"/>",
+        "<col min=\"5\" max=\"5\" width=\"18\" bestFit=\"1\" customWidth=\"1\"/>"
       ], {
         freezeTopRow: true,
-        autoFilterRef: worksheetRange(exportRows.length, 6),
-        dimensionRef: worksheetRange(exportRows.length, 6)
+        autoFilterRef: worksheetRange(exportRows.length, 5),
+        dimensionRef: worksheetRange(exportRows.length, 5)
       })
     };
   }
@@ -32657,12 +32654,14 @@ body.case-studio {
     layouts = balanceCode ? result.layoutsByReport[balanceCode] : null;
     rows = balanceCode ? result.grouped[balanceCode] : null;
 
+    var region = trimValue(caseNumber).charAt(0) === "T" ? "TDA" : "CORP";
     exportRows.push("<row r=\"1\">" +
       textCell("A1", "Case Number", 6) +
-      textCell("B1", "SSN", 6) +
-      textCell("C1", "Source ID", 6) +
-      textCell("D1", "Fund ID", 6) +
-      textCell("E1", "Amount", 6) +
+      textCell("B1", "Region", 6) +
+      textCell("C1", "SSN", 6) +
+      textCell("D1", "Source ID", 6) +
+      textCell("E1", "Fund ID", 6) +
+      textCell("F1", "Amount", 6) +
       "</row>");
 
     if (layouts && rows && rows.length) {
@@ -32678,10 +32677,11 @@ body.case-studio {
         }
         exportRows.push("<row r=\"" + rowNumber + "\">" +
           textCell("A" + rowNumber, caseNumber, 1) +
-          textCell("B" + rowNumber, ssnValue, 1) +
-          textCell("C" + rowNumber, sourceValue, 1) +
-          textCell("D" + rowNumber, fundValue, 1) +
-          (amountValue ? numberCell("E" + rowNumber, String(parseAmountValue(amountValue)), 3) : textCell("E" + rowNumber, "", 1)) +
+          textCell("B" + rowNumber, region, 1) +
+          textCell("C" + rowNumber, ssnValue, 1) +
+          textCell("D" + rowNumber, sourceValue, 1) +
+          textCell("E" + rowNumber, fundValue, 1) +
+          (amountValue ? numberCell("F" + rowNumber, String(parseAmountValue(amountValue)), 3) : textCell("F" + rowNumber, "", 1)) +
           "</row>");
       }
     }
@@ -32691,14 +32691,15 @@ body.case-studio {
       path: "xl/worksheets/sheet" + sheetNumber + ".xml",
       content: worksheetXml(exportRows, [
         "<col min=\"1\" max=\"1\" width=\"18\" bestFit=\"1\" customWidth=\"1\"/>",
-        "<col min=\"2\" max=\"2\" width=\"16\" bestFit=\"1\" customWidth=\"1\"/>",
+        "<col min=\"2\" max=\"2\" width=\"10\" bestFit=\"1\" customWidth=\"1\"/>",
         "<col min=\"3\" max=\"3\" width=\"16\" bestFit=\"1\" customWidth=\"1\"/>",
         "<col min=\"4\" max=\"4\" width=\"16\" bestFit=\"1\" customWidth=\"1\"/>",
-        "<col min=\"5\" max=\"5\" width=\"14\" bestFit=\"1\" customWidth=\"1\"/>"
+        "<col min=\"5\" max=\"5\" width=\"16\" bestFit=\"1\" customWidth=\"1\"/>",
+        "<col min=\"6\" max=\"6\" width=\"14\" bestFit=\"1\" customWidth=\"1\"/>"
       ], {
         freezeTopRow: true,
-        autoFilterRef: worksheetRange(exportRows.length, 5),
-        dimensionRef: worksheetRange(exportRows.length, 5)
+        autoFilterRef: worksheetRange(exportRows.length, 6),
+        dimensionRef: worksheetRange(exportRows.length, 6)
       })
     };
   }
@@ -35142,8 +35143,31 @@ body.case-studio {
     return request.manifest.filter(function (sheet) { return sheet.supporting && sheet.rowCount > 0; });
   }
 
-  // Sheets that get loaded as they are, so their own file is pipe-delimited text instead of a workbook.
-  var PIPE_TEXT_SHEETS = ["Loan Header", "Loan Source"];
+  // Sheets that get loaded as they are, so their own file is pipe-delimited text named the way the upload system expects.
+  function pipeTextFileName(sheetName, caseForUpload) {
+    if (sheetName === "Loan Header" || sheetName === "Loan Source") {
+      return "CITS " + sheetName + " " + caseForUpload + ".txt";
+    }
+    if (sheetName === "CIT Elections") {
+      return "TOELECTIONS - " + caseForUpload + ".txt";
+    }
+    if (/^CONV FILE/.test(sheetName)) {
+      var conversionType = sheetName.replace(/^CONV FILE( - )?/, "");
+      return "CONV_FILE_" + caseForUpload + (conversionType ? "_" + conversionType : "") + ".txt";
+    }
+    return "";
+  }
+
+  // CIT Balances loads by position, so each column is padded out to its set width instead of split by pipes.
+  var CIT_BALANCE_TEXT_WIDTHS = [15, 4, 11, 30, 30, 14];
+
+  function sheetAsFixedWidthText(xml, widths) {
+    return sheetAsPipeText(xml).split("\r\n").slice(0, -1).map(function (line) {
+      return line.split("|").map(function (value, column) {
+        return (value + Array(widths[column] + 1).join(" ")).substring(0, widths[column]);
+      }).join("") + "\r\n";
+    }).join("");
+  }
 
   // Writes each cell the way Excel shows it: amounts with two decimals, dates as m/d/yyyy.
   function sheetAsPipeText(xml) {
@@ -35177,9 +35201,16 @@ body.case-studio {
     if (exportSaveSeparate) {
       supportingSheets(request).forEach(function (sheet) {
         var name = exportFileBase(request) + " - " + safeFilePart(sheet.name, "Sheet");
-        if (PIPE_TEXT_SHEETS.indexOf(sheet.name) !== -1) {
+        // The upload system wants the case number as 670024_00001 in these names.
+        var caseForUpload = trimValue(request.caseNumber).replace(/\s+/g, "_");
+        if (sheet.name === "CIT Balances") {
           outputs.push({
-            name: name + ".txt",
+            name: "CIT_BALANCE_" + caseForUpload + "_Standard.txt",
+            text: sheetAsFixedWidthText(request.files.filter(function (file) { return file.path === sheet.path; })[0].content, CIT_BALANCE_TEXT_WIDTHS)
+          });
+        } else if (pipeTextFileName(sheet.name, caseForUpload)) {
+          outputs.push({
+            name: pipeTextFileName(sheet.name, caseForUpload),
             text: sheetAsPipeText(request.files.filter(function (file) { return file.path === sheet.path; })[0].content)
           });
         } else {
@@ -38025,6 +38056,13 @@ These are in the app now and haven't been given a version number yet.
 - **One America valuation summary.** Drop in One America's Participant Valuation Summary text file and you get balances by person, fund and source, plus elections. The activity codes beside each amount, such as D for dividend or X for transfer, come through exactly as One America wrote them, and so does each person's status code. The Plan Data and Plan Record Key files are accepted and kept for reference, but not read yet.
 
 ### Better
+- **Upload files come out named and shaped the way the upload system wants.** When you save each supporting sheet as its own file:
+  - CIT Balances is a text file named like CIT_BALANCE_670024_00001_Standard.txt. Every column keeps its set width, so it lines up for the upload.
+  - Loan Header and Loan Source are named like CITS Loan Header 670024_00001.txt.
+  - The CONV file is now a text file too, named like CONV_FILE_670024_00001.txt.
+  - Elections is a text file named like TOELECTIONS - 670024_00001.txt.
+- **CIT Balances shows the region.** A new Region column says TDA for case numbers that start with T, and CORP for everything else.
+- **Elections has a new layout.** It's now Social Security Number, Fund, Source, Percentage and Default Indicator, with N in the last column on every line.
 - **Good news no longer looks like a warning.** When a loan report reads cleanly, the app notes how many loans it read and that every payment schedule adds up. Those two notes used to turn the Discarded lines count red. They are still listed, but the count stays at zero unless something needs a look.
 - Studio uses one built-in font family across screens. Case numbers and codes have evenly spaced characters so they are easier to check.
 - The workspace menu has larger illustrated icons. To open a merger compare, drop its PDF into Studio.
@@ -38241,6 +38279,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - One America: the `<plan> PARTICIPANT VALUATION SUMMARY.txt` file is read. It is the RPT-957 printout, so `parseOneAmericaBalanceText` now runs it through `parseVoya957Text` and builds BALANCES from the main fund rows (rows with no end balance and no allocation are left off). New columns: Status Code (from the SSN line), Fund Code and Source Code (the 2-character fund and 1-character source of the 3-character row id), and Contribution Code, Earnings Code, Payments Code and Loans Code next to Other Activity Code, each listing the code letters printed beside that column's amounts, exactly as written. Elections are keyed by person + fund + source (`buildOneAmericaElections`) and percents on the same key are added together. Plan fund and source totals come from the plan-totals rows. `parseOneAmericaFolderSource` takes the new name (`oneAmericaReportNamePattern`) and holds `<plan> PLAN DATA.txt` and `<plan> PLAN RECORD KEY.txt` with a counted "Held for reference" note; neither is read yet. The vendor signature for One America knows all three names. New fictional sample `Test Samples/Vendor Files/oneamerica/100200 PARTICIPANT VALUATION SUMMARY.txt` and vendor check `oneamerica-summary`.
 
 ### Changed
+- Separate-file export names and formats now match the upload system. The case number is written with its spaces collapsed to one underscore (`670024    00001` becomes `670024_00001`).
+  - CIT Balances is saved as fixed-width text `CIT_BALANCE_<case>_Standard.txt` (`sheetAsFixedWidthText`, `CIT_BALANCE_TEXT_WIDTHS`). Columns are padded or cut to 15, 4, 11, 30, 30 and 14 characters, with no separator. Amounts are left-aligned with two decimals. The header line is kept and is cut to the same widths.
+  - Loan Header and Loan Source are saved as `CITS Loan Header <case>.txt` and `CITS Loan Source <case>.txt` (still pipe-delimited).
+  - CONV FILE is now saved as pipe-delimited text `CONV_FILE_<case>.txt` instead of a workbook. Split tabs keep their type: `CONV_FILE_<case>_Mapping.txt`, `CONV_FILE_<case>_TIK.txt`.
+  - CIT Elections is saved as pipe-delimited text `TOELECTIONS - <case>.txt`.
+  - `PIPE_TEXT_SHEETS` is replaced by `pipeTextFileName`, which returns the text file name for a sheet or nothing when it stays a workbook.
+- CIT Balances has a new Region column after Case Number: `TDA` when the case number starts with T, otherwise `CORP`. The sheet is now Case Number, Region, SSN, Source ID, Fund ID, Amount (`buildCITBalancesSheet`).
+- CIT Elections is restructured to Social Security Number, Fund, Source, Percentage, Default Indicator, with `N` in Default Indicator on every row. The Case Number column is dropped (`buildCITElectionsSheet`).
+- Vendor checks: `folder-save.js` looks for the new loan file names. Known-good copies re-recorded for every case with CIT Balances or CIT Elections, plus `oneamerica-final` and `oneamerica-summary` for the earlier One America change.
+- `Test Samples/Vendor Files/oneamerica/A12345PV.TXT` rewritten in the real RPT-957 layout (page and column headings, `yyyy/mm/dd` dates, totals, investments, sources, plan totals and participant counts) with the same participant and amounts. The six-line stand-in it replaced had none of the printout's structure, so once `parseOneAmericaBalanceText` moved to `parseVoya957Text` it read no fund rows and the `oneamerica` check lost every tab but the loan ones. `oneamerica` re-recorded: amounts are unchanged; the name now prints `DOE, JOHN` and the fund `TARGET FUND`, as the printout writes them.
 - Excel worksheets are read by scanning the sheet text with patterns (`parseWorksheetRows`, new helpers `decodeXmlText` and `readXmlAttribute`) instead of building a `DOMParser` document. Output is the same. A sheet formatted far below its data (200,000 styled empty rows in a 2.3 MB workbook) went from about 8 s to under 1 s per read. Applies to every vendor read through `readFirstSheetRows`, including the Milliman price file, which is read once to recognise it and again to parse it.
 - Milliman export reading pauses for the screen by elapsed time (every 200 ms) rather than every 500 lines, because a browser tab in the background stretches each pause to about a second.
 - Discarded lines count: a note marked `info: true` is still listed with the other notes but is no longer counted, so it cannot turn the count red by itself (`renderDiscardReasons`). `buildVoya985ReconMessages` now returns ready-made note objects and marks its two good-news notes that way ("N loan(s) read" and "check passed"); a missing TOTAL line or a schedule that does not add up still counts. Applies to the RPT-985 loan report under both Voya and Milliman.

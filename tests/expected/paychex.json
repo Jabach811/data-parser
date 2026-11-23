@@ -405,18 +405,16 @@
   ],
   "CIT Elections": [
    [
-    "Case Number",
-    "SSN",
-    "Source ID",
-    "Fund ID",
-    "Percent",
-    "Default"
+    "Social Security Number",
+    "Fund",
+    "Source",
+    "Percentage",
+    "Default Indicator"
    ],
    [
-    "AB12345   67890",
     "111-22-3333",
-    "E",
     "AA",
+    "E",
     50,
     "N"
    ]

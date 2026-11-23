@@ -1,6 +1,46 @@
-PLAN A-12345 ONEAMERICA TEST PLAN
-AS OF 01/31/2024
-PARTICIPANT VALUATION SUMMARY
-111-22-3333 STATUS: ACTIVE 01 LOCATION: TEST
-=>DOE JOHN
-Target Fund  AAE  50.00%  1000.00  100.00  25.00  0.00  0.00  0.00  1125.00
+PAGE     1      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2024/01/31        274E 06:15
+
+PLAN 1-12345       OneAmerica Test Plan       OneAmerica Test Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  111-22-3333              EE# 1001    STATUS: ACTIVE   01     LOCATION: TEST
+  =>DOE, JOHN
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2024/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2024/01/31
+  TARGET FUND        AAE  50.0%   1,000.00         100.00          25.00           .00           .00           .00      1,125.00
+  ** TOTAL                        1,000.00         100.00          25.00           .00           .00           .00      1,125.00
+  ***** INVESTMENTS
+  TARGET FUND        AA*          1,000.00         100.00          25.00           .00           .00           .00      1,125.00
+  ***** SOURCES
+  EE SOURCE          **E          1,000.00         100.00          25.00           .00           .00           .00      1,125.00
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     2      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2024/01/31        274E 06:15
+
+PLAN 1-12345       OneAmerica Test Plan       OneAmerica Test Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  =>PLAN TOTALS
+
+                                 BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID        2024/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2024/01/31
+  TARGET FUND        AAE          1,000.00         100.00          25.00           .00           .00           .00      1,125.00
+  ** TOTAL                        1,000.00         100.00          25.00           .00           .00           .00      1,125.00
+  ***** INVESTMENTS
+  TARGET FUND        AA*          1,000.00         100.00          25.00           .00           .00           .00      1,125.00
+  ***** SOURCES
+  EE SOURCE          **E          1,000.00         100.00          25.00           .00           .00           .00      1,125.00
+
+    PLAN  PARTICIPANT COUNTS:
+            ACTIVE, FULLY VESTED:       1        SEPARATED, RECEIVING BENEFITS:       0    TERMINATED, AWAITING FORFEITURE:       0
+        ACTIVE, PARTIALLY VESTED:       0  SEPARATED, ENTITLED TO FUTURE BENEFITS:    0         DECEASED WITH BENEFICIARIES:       0
+       TOTAL ACTIVE PARTICIPANTS:       1         TOTAL SEPARATED WITH BENEFITS:      0                     OTHERS ON FILE:       0
+                           TOTAL:       1
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER

@@ -709,98 +709,86 @@
   ],
   "CIT Elections": [
    [
-    "Case Number",
-    "SSN",
-    "Source ID",
-    "Fund ID",
-    "Percent",
-    "Default"
+    "Social Security Number",
+    "Fund",
+    "Source",
+    "Percentage",
+    "Default Indicator"
    ],
    [
-    "AB12345   67890",
     "900111111",
+    "Example Stock Index Fund – 999000101",
     "EE Pretax",
-    "Example Stock Index Fund – 999000101",
     80,
     "N"
    ],
    [
-    "AB12345   67890",
     "900111111",
+    "Example Bond Fund – 999000202",
     "EE Pretax",
-    "Example Bond Fund – 999000202",
     20,
     "N"
    ],
    [
-    "AB12345   67890",
     "900111111",
-    "Rollover",
     "Example Stock Index Fund – 999000101",
+    "Rollover",
     80,
     "N"
    ],
    [
-    "AB12345   67890",
     "900111111",
-    "Rollover",
     "Example Bond Fund – 999000202",
+    "Rollover",
     20,
     "N"
    ],
    [
-    "AB12345   67890",
     "900111111",
-    "Safe Harbr",
     "Example Stock Index Fund – 999000101",
+    "Safe Harbr",
     80,
     "N"
    ],
    [
-    "AB12345   67890",
     "900111111",
-    "Safe Harbr",
     "Example Bond Fund – 999000202",
+    "Safe Harbr",
     20,
     "N"
    ],
    [
-    "AB12345   67890",
     "900222222",
-    "EE Pretax",
     "Example Stock Index Fund – 999000101",
+    "EE Pretax",
     100,
     "N"
    ],
    [
-    "AB12345   67890",
     "900222222",
-    "ER Discret",
     "Example Stable Value Fund – 999000303",
+    "ER Discret",
     100,
     "N"
    ],
    [
-    "AB12345   67890",
     "900333333",
-    "EE Pretax",
     "Example Stock Index Fund – 999000101",
+    "EE Pretax",
     60,
     "N"
    ],
    [
-    "AB12345   67890",
     "900333333",
-    "EE Pretax",
     "Example Bond Fund – 999000202",
+    "EE Pretax",
     30,
     "N"
    ],
    [
-    "AB12345   67890",
     "900333333",
-    "EE Pretax",
     "Example Stable Value Fund – 999000303",
+    "EE Pretax",
     10,
     "N"
    ]
