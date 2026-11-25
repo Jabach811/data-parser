@@ -1,0 +1,407 @@
+{
+ "detected": "ALIGHT",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "CTEL",
+  "PRSN",
+  "DEFERRALS"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "ALIGHT",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "CTEL",
+    "Contribution Rate Elections",
+    6,
+    ""
+   ],
+   [
+    "",
+    "PRSN",
+    "Person",
+    3,
+    ""
+   ],
+   [
+    "",
+    "DEFERRALS",
+    "Deferrals",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "2 files selected",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "CTEL": [
+   [
+    "Person ID",
+    "Person Type",
+    "Employee Person ID",
+    "Source Code",
+    "Source Code Name",
+    "Contribution Amount",
+    "Contribution Rate",
+    "Begin Date",
+    "Esct Percent",
+    "Escl Amount",
+    "Trgt Percent",
+    "Trgt Amount"
+   ],
+   [
+    "000000000001001",
+    "E",
+    "000000000001001",
+    "1",
+    "",
+    0,
+    4,
+    44927,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "000000000001001",
+    "E",
+    "000000000001001",
+    "1",
+    "",
+    0,
+    6,
+    45658,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "000000000001001",
+    "E",
+    "000000000001001",
+    "2",
+    "",
+    0,
+    2,
+    45658,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "000000000001002",
+    "E",
+    "000000000001002",
+    "1",
+    "",
+    150,
+    0,
+    45474,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "000000000001003",
+    "E",
+    "000000000001003",
+    "2",
+    "",
+    0,
+    3.5,
+    45366,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "000000000001003",
+    "E",
+    "000000000001003",
+    "12",
+    "",
+    25,
+    1,
+    45366,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "PRSN": [
+   [
+    "Person ID",
+    "Person Type",
+    "Employee Person ID",
+    "Taxpayer ID",
+    "Salutation Title",
+    "First Name",
+    "Middle Name",
+    "Last Name",
+    "Last Name Suffix",
+    "Birth Date",
+    "Sex Code",
+    "Taxpayer ID Type",
+    "Employee ID",
+    "Relation Sequence",
+    "Non-RK Person ID",
+    "Non-RK Flag",
+    "Primary Language Code",
+    "Preferred Mail Address ID",
+    "Preferred Mail Address Name",
+    "Preferred Email Address ID",
+    "Preferred Email Address Name",
+    "Preferred Form Code",
+    "Non-Participant Death Date"
+   ],
+   [
+    "000000000001001",
+    "E",
+    "000000000001001",
+    "999000001",
+    "",
+    "Avery",
+    "",
+    "Sample",
+    "",
+    29342,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "000000000001002",
+    "E",
+    "000000000001002",
+    "999000002",
+    "",
+    "Jordan",
+    "",
+    "Example",
+    "",
+    29342,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "000000000001003",
+    "E",
+    "000000000001003",
+    "999000003",
+    "",
+    "Riley",
+    "",
+    "Testcase",
+    "",
+    29342,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "DEFERRALS": [
+   [
+    "Social Security Number",
+    "1 Amount",
+    "1 Percent",
+    "1 Begin Date",
+    "2 Amount",
+    "2 Percent",
+    "2 Begin Date",
+    "12 Amount",
+    "12 Percent",
+    "12 Begin Date"
+   ],
+   [
+    "999000001",
+    0,
+    6,
+    45658,
+    0,
+    2,
+    45658,
+    "",
+    "",
+    ""
+   ],
+   [
+    "999000002",
+    150,
+    0,
+    45474,
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "999000003",
+    "",
+    "",
+    "",
+    0,
+    3.5,
+    45366,
+    25,
+    1,
+    45366
+   ]
+  ]
+ }
+}

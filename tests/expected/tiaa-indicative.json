@@ -1,0 +1,473 @@
+{
+ "detected": "TIAA",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "CONV FILE",
+  "Roth Basis",
+  "ACCUM",
+  "INDIC"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "TIAA",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "ACCUM",
+    "TIAA Accumulations",
+    7,
+    ""
+   ],
+   [
+    "",
+    "INDIC",
+    "TIAA Indicative",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Roth Basis",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "2 files selected",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "Case Number",
+    "Type",
+    "Code",
+    "Total",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "A",
+    22094.87,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "CD",
+    20709.05
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "C",
+    999.01,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "AB",
+    2647.33
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "B",
+    262.5,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (2)",
+    23356.38
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Source Total (3)",
+    23356.38,
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "CD",
+    "",
+    20709.05,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "AB",
+    "",
+    2647.33,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Roth Basis": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Hardship Available",
+    "Roth Contribution",
+    "Roth Hardship",
+    "Roth Rollover",
+    "First Year Contributions"
+   ],
+   [
+    "AB12345   67890",
+    "999000001",
+    "",
+    1500,
+    1500,
+    "",
+    "2015"
+   ],
+   [
+    "AB12345   67890",
+    "999000003",
+    "",
+    325.4,
+    325.4,
+    "",
+    "2020"
+   ]
+  ],
+  "ACCUM": [
+   [
+    "PLAN",
+    "PARTICIPANT",
+    "SUBPLAN",
+    "SOURCE",
+    "FUND",
+    "FULL",
+    "FULLSHR",
+    "SCHG",
+    "XFER",
+    "TIAASHR"
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "A",
+    "AB",
+    1102.99,
+    41.2,
+    0,
+    0,
+    0
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "B",
+    "AB",
+    250.5,
+    9.4,
+    0,
+    0,
+    0
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "A",
+    "CD",
+    18250.75,
+    612.3,
+    0,
+    0,
+    0
+   ],
+   [
+    "999999",
+    "999000002",
+    "AB1234",
+    "A",
+    "AB",
+    1281.84,
+    47.9,
+    0,
+    0,
+    0
+   ],
+   [
+    "999999",
+    "999000002",
+    "AB1234",
+    "C",
+    "CD",
+    999.01,
+    33.5,
+    0,
+    0,
+    0
+   ],
+   [
+    "999999",
+    "999000003",
+    "AB1234",
+    "A",
+    "CD",
+    1459.29,
+    48.9,
+    0,
+    0,
+    0
+   ],
+   [
+    "999999",
+    "999000003",
+    "AB1234",
+    "B",
+    "AB",
+    12,
+    0.45,
+    0,
+    0,
+    0
+   ]
+  ],
+  "INDIC": [
+   [
+    "PLAN",
+    "PARTICIPANT",
+    "SUB PLAN",
+    "NAME",
+    "BIRTH DT",
+    "HIRE DT",
+    "LAST CNTRB DT",
+    "FIRST CNTRB DT",
+    "YRS SVC",
+    "ROTH BAL",
+    "ROTH DT"
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "SAMPLE, ALEX",
+    29265,
+    40238,
+    46339,
+    40252,
+    "16.00",
+    1500,
+    42009
+   ],
+   [
+    "999999",
+    "999000002",
+    "AB1234",
+    "TESTER, JORDAN",
+    33815,
+    "",
+    46325,
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "999999",
+    "999000003",
+    "AB1234",
+    "EXAMPLE, CASEY",
+    27701,
+    43263,
+    "",
+    43282,
+    "",
+    325.4,
+    43983
+   ]
+  ]
+ }
+}

@@ -1,0 +1,3 @@
+﻿Fund_Iv	Fund_Name	Price
+11	Sample Stable Value	1.000000
+1E	Sample Growth	99

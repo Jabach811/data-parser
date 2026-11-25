@@ -1,0 +1,607 @@
+{
+ "detected": "TIAA",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "CONV FILE",
+  "Loan Header",
+  "Loan Source",
+  "ACCUM",
+  "LOAN",
+  "LOANFUND"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "TIAA",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "ACCUM",
+    "TIAA Accumulations",
+    7,
+    ""
+   ],
+   [
+    "",
+    "LOAN",
+    "TIAA Loans",
+    3,
+    ""
+   ],
+   [
+    "",
+    "LOANFUND",
+    "TIAA Loan Fund",
+    5,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Header",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Source",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "3 files selected",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "Case Number",
+    "Type",
+    "Code",
+    "Total",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "A",
+    22094.87,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "CD",
+    20709.05
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "C",
+    999.01,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "AB",
+    2647.33
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "B",
+    262.5,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (2)",
+    23356.38
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Source Total (3)",
+    23356.38,
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "CD",
+    "",
+    20709.05,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "AB",
+    "",
+    2647.33,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Loan Header": [
+   [
+    "Social Security Number",
+    "Loan Index",
+    "Loan Amount",
+    "Loan Start Date",
+    "Loan Frequency",
+    "Payment",
+    "Outstanding Loan Balance",
+    "Default Date",
+    "Deemed Amount",
+    "Interest Rate",
+    "Final Payment Due Date"
+   ],
+   [
+    "999000001",
+    1,
+    5000,
+    45306,
+    "4",
+    120.5,
+    3200.45,
+    "",
+    0,
+    0.085,
+    47133
+   ],
+   [
+    "999000003",
+    2,
+    2500,
+    45087,
+    "4",
+    95,
+    1500,
+    46174,
+    1500,
+    0.08,
+    46914
+   ]
+  ],
+  "Loan Source": [
+   [
+    "Social Security Number",
+    "Loan Index",
+    "Source Code",
+    "Loan Balance"
+   ],
+   [
+    "999000001",
+    1,
+    "A",
+    2000
+   ],
+   [
+    "999000001",
+    1,
+    "B",
+    1200.45
+   ],
+   [
+    "999000003",
+    2,
+    "A",
+    1500
+   ]
+  ],
+  "ACCUM": [
+   [
+    "PLAN",
+    "PARTICIPANT",
+    "SUBPLAN",
+    "SOURCE",
+    "FUND",
+    "FULL",
+    "FULLSHR",
+    "SCHG",
+    "XFER",
+    "TIAASHR"
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "A",
+    "AB",
+    1102.99,
+    41.2,
+    0,
+    0,
+    0
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "B",
+    "AB",
+    250.5,
+    9.4,
+    0,
+    0,
+    0
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "A",
+    "CD",
+    18250.75,
+    612.3,
+    0,
+    0,
+    0
+   ],
+   [
+    "999999",
+    "999000002",
+    "AB1234",
+    "A",
+    "AB",
+    1281.84,
+    47.9,
+    0,
+    0,
+    0
+   ],
+   [
+    "999999",
+    "999000002",
+    "AB1234",
+    "C",
+    "CD",
+    999.01,
+    33.5,
+    0,
+    0,
+    0
+   ],
+   [
+    "999999",
+    "999000003",
+    "AB1234",
+    "A",
+    "CD",
+    1459.29,
+    48.9,
+    0,
+    0,
+    0
+   ],
+   [
+    "999999",
+    "999000003",
+    "AB1234",
+    "B",
+    "AB",
+    12,
+    0.45,
+    0,
+    0,
+    0
+   ]
+  ],
+  "LOAN": [
+   [
+    "PLAN",
+    "PART",
+    "SUB PLAN",
+    "NAME",
+    "LOAN NUM",
+    "ISSUE DT",
+    "NEXT PMT DT",
+    "PREV PMT DT",
+    "ORIG AMT",
+    "CURR BAL",
+    "INT RATE",
+    "PMT AMT",
+    "FREQ",
+    "PAYOFF DT",
+    "REPAY TYPE",
+    "STATUS",
+    "INACTIVE DT"
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "SAMPLE, ALEX",
+    "001",
+    45306,
+    46371,
+    46341,
+    5000,
+    3200.45,
+    "0.085000",
+    120.5,
+    "4",
+    47133,
+    "A",
+    "",
+    ""
+   ],
+   [
+    "999999",
+    "999000002",
+    "AB1234",
+    "TESTER, JORDAN",
+    "002",
+    45717,
+    "",
+    46327,
+    12000,
+    0,
+    "0.090000",
+    250,
+    "4",
+    47543,
+    "A",
+    "1",
+    46327
+   ],
+   [
+    "999999",
+    "999000003",
+    "AB1234",
+    "EXAMPLE, CASEY",
+    "001",
+    45087,
+    "",
+    46037,
+    2500,
+    1500,
+    "0.080000",
+    95,
+    "4",
+    46914,
+    "C",
+    "8",
+    46174
+   ]
+  ],
+  "LOANFUND": [
+   [
+    "PLAN",
+    "PART",
+    "SUB PLAN",
+    "NAME",
+    "LOAN NUM",
+    "SOURCE",
+    "BALANCE"
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "SAMPLE, ALEX",
+    "001",
+    "A",
+    2000
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "SAMPLE, ALEX",
+    "001",
+    "B",
+    1000
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "SAMPLE, ALEX",
+    "001",
+    "B",
+    200.45
+   ],
+   [
+    "999999",
+    "999000002",
+    "AB1234",
+    "TESTER, JORDAN",
+    "002",
+    "A",
+    0
+   ],
+   [
+    "999999",
+    "999000003",
+    "AB1234",
+    "EXAMPLE, CASEY",
+    "001",
+    "A",
+    1500
+   ]
+  ]
+ }
+}

@@ -1,0 +1,737 @@
+{
+ "detected": "PRINCIPAL",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "Balance Export",
+  "CONV FILE",
+  "Deferrals",
+  "CIT Balances",
+  "CIT Elections",
+  "ACCTVAL",
+  "BENE",
+  "CENSUS",
+  "ALLOC",
+  "DEFRL",
+  "DISTELECT"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "PRINCIPAL",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "ACCTVAL",
+    "Principal Balances",
+    4,
+    ""
+   ],
+   [
+    "",
+    "BENE",
+    "Principal Beneficiary Information",
+    1,
+    ""
+   ],
+   [
+    "",
+    "CENSUS",
+    "Principal NQ Census",
+    4,
+    ""
+   ],
+   [
+    "",
+    "ALLOC",
+    "Principal NQ Allocations",
+    4,
+    ""
+   ],
+   [
+    "",
+    "DEFRL",
+    "Principal NQ Deferral Elections",
+    13,
+    ""
+   ],
+   [
+    "",
+    "DISTELECT",
+    "Principal NQ Distribution Elections",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Balance Export",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    1,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Deferrals",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Balances",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Elections",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "Sample Resort NQ Plan Deconversion File 12.31.2026.xlsx",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "Case Number",
+    "Type",
+    "Code",
+    "Total",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "2026 Deferral",
+    53540.35,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "SMPLX",
+    53540.35
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Source Total (1)",
+    53540.35,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (1)",
+    53540.35
+   ]
+  ],
+  "Balance Export": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source",
+    "Fund",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000001",
+    "2026 Deferral",
+    "SMPLX",
+    12500.25
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000002",
+    "2026 Deferral",
+    "SMPLX",
+    830.1
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000003",
+    "2026 Deferral",
+    "SMPLX",
+    40210
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000004",
+    "2026 Deferral",
+    "SMPLX",
+    0
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "SMPLX",
+    "",
+    53540.35,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Deferrals": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Base Salary %",
+    "Base Salary $",
+    "401K Refunds %",
+    "Performance-Based Compensation %",
+    "Bonus Compensation $"
+   ],
+   [
+    "AB12345   67890",
+    "999000001",
+    6,
+    "",
+    0,
+    0,
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "999000002",
+    10,
+    "",
+    100,
+    15,
+    2500
+   ],
+   [
+    "AB12345   67890",
+    "999000003",
+    "",
+    1200,
+    0,
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "999000004",
+    4,
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "CIT Balances": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source ID",
+    "Fund ID",
+    "Amount"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000001",
+    "2026 Deferral",
+    "SMPLX",
+    12500.25
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000002",
+    "2026 Deferral",
+    "SMPLX",
+    830.1
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000003",
+    "2026 Deferral",
+    "SMPLX",
+    40210
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000004",
+    "2026 Deferral",
+    "SMPLX",
+    0
+   ]
+  ],
+  "CIT Elections": [
+   [
+    "Social Security Number",
+    "Fund",
+    "Source",
+    "Percentage",
+    "Default Indicator"
+   ],
+   [
+    "999000001",
+    "SMPLX",
+    "2026 Deferral",
+    100,
+    "N"
+   ],
+   [
+    "999000002",
+    "SMPLX",
+    "2026 Deferral",
+    100,
+    "N"
+   ],
+   [
+    "999000003",
+    "SMPLX",
+    "2026 Deferral",
+    100,
+    "N"
+   ],
+   [
+    "999000004",
+    "SMPLX",
+    "2026 Deferral",
+    100,
+    "N"
+   ]
+  ],
+  "ACCTVAL": [
+   [
+    "SSN",
+    "Bucket ID",
+    "Ticker",
+    "Balance"
+   ],
+   [
+    "999000001",
+    "2026 Deferral",
+    "SMPLX",
+    12500.25
+   ],
+   [
+    "999000002",
+    "2026 Deferral",
+    "SMPLX",
+    830.1
+   ],
+   [
+    "999000003",
+    "2026 Deferral",
+    "SMPLX",
+    40210
+   ],
+   [
+    "999000004",
+    "2026 Deferral",
+    "SMPLX",
+    0
+   ]
+  ],
+  "BENE": [
+   [
+    "first Name",
+    "last Name",
+    "SSN",
+    "Beneficiary Name",
+    "Relationship",
+    "Percent"
+   ],
+   [
+    "Alex",
+    "Sample",
+    "999000001",
+    "Pat Sample",
+    "Spouse",
+    100
+   ]
+  ],
+  "CENSUS": [
+   [
+    "first Name",
+    "last Name",
+    "SSN",
+    "Birth Date",
+    "Hire Date"
+   ],
+   [
+    "Alex",
+    "Sample",
+    "999000001",
+    29294,
+    42156
+   ],
+   [
+    "Jordan",
+    "Tester",
+    "999000002",
+    29659,
+    42522
+   ],
+   [
+    "Casey",
+    "Example",
+    "999000003",
+    30024,
+    42887
+   ],
+   [
+    "Riley",
+    "Placeholder",
+    "999000004",
+    30389,
+    43252
+   ]
+  ],
+  "ALLOC": [
+   [
+    "SSN",
+    "Bucket ID",
+    "Fund ID",
+    "Ticker",
+    "Fund Allocation"
+   ],
+   [
+    "999000001",
+    "2026 Deferral",
+    "F1",
+    "SMPLX",
+    100
+   ],
+   [
+    "999000002",
+    "2026 Deferral",
+    "F1",
+    "SMPLX",
+    100
+   ],
+   [
+    "999000003",
+    "2026 Deferral",
+    "F1",
+    "SMPLX",
+    100
+   ],
+   [
+    "999000004",
+    "2026 Deferral",
+    "F1",
+    "SMPLX",
+    100
+   ]
+  ],
+  "DEFRL": [
+   [
+    "SSN",
+    "Deferral Comp Name",
+    "Amount",
+    "Deferral Election Type"
+   ],
+   [
+    "999000001",
+    "Base Salary",
+    0,
+    "Percent"
+   ],
+   [
+    "999000001",
+    "401K Refunds",
+    0,
+    "Percent"
+   ],
+   [
+    "999000001",
+    "Performance-Based Compensation",
+    0,
+    "Percent"
+   ],
+   [
+    "999000001",
+    "Base Salary",
+    6,
+    "Percent"
+   ],
+   [
+    "999000002",
+    "Base Salary",
+    10,
+    "Percent"
+   ],
+   [
+    "999000002",
+    "401K Refunds",
+    100,
+    "Percent"
+   ],
+   [
+    "999000002",
+    "Performance-Based Compensation",
+    15,
+    "Percent"
+   ],
+   [
+    "999000002",
+    "Bonus Compensation",
+    2500,
+    "Dollar"
+   ],
+   [
+    "999000003",
+    "Base Salary",
+    5,
+    "Percent"
+   ],
+   [
+    "999000003",
+    "Base Salary",
+    1200,
+    "Dollar"
+   ],
+   [
+    "999000003",
+    "401K Refunds",
+    0,
+    "Percent"
+   ],
+   [
+    "999000004",
+    "Base Salary",
+    3,
+    "Percent"
+   ],
+   [
+    "999000004",
+    "Base Salary",
+    4,
+    "Percent"
+   ]
+  ],
+  "DISTELECT": [
+   [
+    "first Name",
+    "last Name",
+    "SSN",
+    "Bucket ID",
+    "Distribution Event",
+    "Form of Payment"
+   ],
+   [
+    "Alex",
+    "Sample",
+    "999000001",
+    "2026 Deferral",
+    "Separation",
+    "Lump Sum"
+   ],
+   [
+    "Jordan",
+    "Tester",
+    "999000002",
+    "2026 Deferral",
+    "Separation",
+    "Lump Sum"
+   ],
+   [
+    "Casey",
+    "Example",
+    "999000003",
+    "2026 Deferral",
+    "Separation",
+    "Lump Sum"
+   ],
+   [
+    "Riley",
+    "Placeholder",
+    "999000004",
+    "2026 Deferral",
+    "Separation",
+    "Lump Sum"
+   ]
+  ]
+ }
+}

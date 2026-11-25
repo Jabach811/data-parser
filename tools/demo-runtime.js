@@ -4,7 +4,7 @@
   const kind=document.body.dataset.concept;
   const skipKey='dpc-demo-skip-once-'+kind;
   const subtitle=$('.app-wordmark p');
-  subtitle.textContent+=' · Demo';
+  subtitle.textContent+=' \u00B7 Demo';
   subtitle.title='This copy opens with fictional sample data.';
   document.body.dataset.demoState='starting';
   // Allow the original New case and Replace actions to open an empty workspace.

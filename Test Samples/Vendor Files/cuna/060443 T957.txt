@@ -1,0 +1,150 @@
+PAGE     1      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2025/12/04        338E 09:41
+
+PLAN 060443     Sample Community Credit Union 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-00-0001              EE# 10421       STATUS: ACTIVE     00     LOCATION:
+  =>Practice, Avery
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2025/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2025/12/04
+  PROFIT VBTLX       CC1 100.0%  10,120.20       1,897.54         632.51            .00          .00           .00     12,650.25
+  PROFIT VFIAX       C61 100.0%   2,788.08         522.77         174.25            .00          .00           .00      3,485.10
+  EMPLOYE VBTLX      CCA 100.0%     647.68         121.44          40.48            .00          .00           .00        809.60
+  ** TOTAL                       13,555.96       2,541.74         847.25            .00          .00           .00     16,944.95
+  ***** INVESTMENTS
+  VBTLX              CC*         10,767.88       2,018.98         672.99            .00          .00           .00     13,459.85
+  VFIAX              C6*          2,788.08         522.77         174.25            .00          .00           .00      3,485.10
+  ***** SOURCES
+  Profit Sharing     **1         12,908.28       2,420.30         806.77            .00          .00           .00     16,135.35
+  Employee Deferral  **A            647.68         121.44          40.48            .00          .00           .00        809.60
+
+                           BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                             END BAL
+  DESCRIPTION             2025/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2025/12/04
+  PROFIT VBTLX       CC1 1000.0200      250.0050         .0000         .0000         .0000         .0000        1250.0250
+  PROFIT VFIAX       C61  272.0080       68.0020         .0000         .0000         .0000         .0000         340.0100
+  EMPLOYE VBTLX      CCA   64.0000       16.0000         .0000         .0000         .0000         .0000          80.0000
+
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     2      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2025/12/04        338E 09:41
+
+PLAN 060443     Sample Community Credit Union 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-00-0002              EE# 10428       STATUS: ACTIVE     00     LOCATION:
+  =>Dummy, Casey
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2025/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2025/12/04
+  PROFIT VBTLX       CC1 100.0%  36,602.64       6,863.00       2,287.66            .00          .00           .00     45,753.30
+  EMPLOYR VMFXX      ZZD 100.0%     160.00          30.00          10.00            .00          .00           .00        200.00
+  ** TOTAL                       36,762.64       6,893.00       2,297.66            .00          .00           .00     45,953.30
+  ***** INVESTMENTS
+  VBTLX              CC*         36,602.64       6,863.00       2,287.66            .00          .00           .00     45,753.30
+  VMFXX              ZZ*            160.00          30.00          10.00            .00          .00           .00        200.00
+  ***** SOURCES
+  Profit Sharing     **1         36,602.64       6,863.00       2,287.66            .00          .00           .00     45,753.30
+  Employer Match     **D            160.00          30.00          10.00            .00          .00           .00        200.00
+
+                           BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                             END BAL
+  DESCRIPTION             2025/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2025/12/04
+  PROFIT VBTLX       CC1 3616.8616      904.2154         .0000         .0000         .0000         .0000        4521.0770
+  EMPLOYR VMFXX      ZZD  159.9992       39.9998         .0000         .0000         .0000         .0000         199.9990
+
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     3      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2025/12/04        338E 09:41
+
+PLAN 060443     Sample Community Credit Union 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-00-0003              EE# 10435       STATUS: TERMINATED 00     LOCATION:
+  =>Placeholder, Quinn
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2025/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2025/12/04
+  EMPLOYE VFIAX      C6A 100.0%     205.00          38.44          12.81            .00          .00           .00        256.25
+  EMPLOYR VBTLX      CCD 100.0%   5,910.45       1,108.21         369.40            .00          .00           .00      7,388.06
+  ** TOTAL                        6,115.45       1,146.65         382.21            .00          .00           .00      7,644.31
+  ***** INVESTMENTS
+  VFIAX              C6*            205.00          38.44          12.81            .00          .00           .00        256.25
+  VBTLX              CC*          5,910.45       1,108.21         369.40            .00          .00           .00      7,388.06
+  ***** SOURCES
+  Employee Deferral  **A            205.00          38.44          12.81            .00          .00           .00        256.25
+  Employer Match     **D          5,910.45       1,108.21         369.40            .00          .00           .00      7,388.06
+
+                           BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                             END BAL
+  DESCRIPTION             2025/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2025/12/04
+  EMPLOYE VFIAX      C6A   20.0000        5.0000         .0000         .0000         .0000         .0000          25.0000
+  EMPLOYR VBTLX      CCD  584.0360      146.0090         .0000         .0000         .0000         .0000         730.0450
+
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     4      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2025/12/04        338E 09:41
+
+PLAN 060443     Sample Community Credit Union 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  900-00-0004              EE# 10442       STATUS: ACTIVE     00     LOCATION:
+  =>Fiction, Drew
+
+                      ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID  PCNT  2025/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2025/12/04
+  PROFIT VFIAX       C61 100.0%  80,360.00      15,067.50       5,022.50            .00          .00           .00    100,450.00
+  ** TOTAL                       80,360.00      15,067.50       5,022.50            .00          .00           .00    100,450.00
+  ***** INVESTMENTS
+  VFIAX              C6*         80,360.00      15,067.50       5,022.50            .00          .00           .00    100,450.00
+  ***** SOURCES
+  Profit Sharing     **1         80,360.00      15,067.50       5,022.50            .00          .00           .00    100,450.00
+
+                           BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                             END BAL
+  DESCRIPTION             2025/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2025/12/04
+  PROFIT VFIAX       C61 7840.0000     1960.0000         .0000         .0000         .0000         .0000        9800.0000
+
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+PAGE     5      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2025/12/04        338E 09:41
+
+PLAN 060443     Sample Community Credit Union 401(k) Plan
+
+                                         ACTIVITY FILTERED BY TRADE DATE RANGE
+
+  ______________________________________________________________________________________________________________________________
+  =>PLAN TOTALS
+
+                                 BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+  DESCRIPTION         ID        2025/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2025/12/04
+  PROFIT VFIAX       C61         83,148.08      15,590.27       5,196.75            .00          .00           .00    103,935.10
+  EMPLOYE VFIAX      C6A            205.00          38.44          12.81            .00          .00           .00        256.25
+  PROFIT VBTLX       CC1         46,722.84       8,760.53       2,920.18            .00          .00           .00     58,403.55
+  EMPLOYE VBTLX      CCA            647.68         121.44          40.48            .00          .00           .00        809.60
+  EMPLOYR VBTLX      CCD          5,910.45       1,108.21         369.40            .00          .00           .00      7,388.06
+  EMPLOYR VMFXX      ZZD            160.00          30.00          10.00            .00          .00           .00        200.00
+  ** TOTAL                      136,794.05      25,648.88       8,549.63            .00          .00           .00    170,992.56
+
+  ***** INVESTMENTS
+  VBTLX              CC*         53,280.97       9,990.18       3,330.06            .00          .00           .00     66,601.21
+  VFIAX              C6*         83,353.08      15,628.70       5,209.57            .00          .00           .00    104,191.35
+  VMFXX              ZZ*            160.00          30.00          10.00            .00          .00           .00        200.00
+  ***** SOURCES
+  Profit Sharing     **1        129,870.92      24,350.80       8,116.93            .00          .00           .00    162,338.65
+  Employee Deferral  **A            852.68         159.88          53.29            .00          .00           .00      1,065.85
+  Employer Match     **D          6,070.45       1,138.21         379.40            .00          .00           .00      7,588.06
+
+  F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+  Y-PLAN XFER
+
+  PLAN  PARTICIPANT COUNTS:   ACTIVE      3   TERMINATED      1   TOTAL      4

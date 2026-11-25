@@ -8,10 +8,12 @@
   "Balance Export",
   "CONV FILE",
   "Loan Header",
+  "Loan Source",
   "Deferrals",
   "Roth Basis",
   "YTD",
   "Prior Year",
+  "CIT Balances",
   "CIT Elections",
   "ID",
   "DP",
@@ -217,7 +219,7 @@
     "",
     "ADMIN",
     "John Hancock Administrative Report",
-    3,
+    8,
     ""
    ],
    [
@@ -286,6 +288,13 @@
    [
     "",
     "",
+    "Loan Source",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
     "Deferrals",
     3,
     ""
@@ -309,6 +318,13 @@
     "",
     "Prior Year",
     3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Balances",
+    6,
     ""
    ],
    [
@@ -516,7 +532,6 @@
     "Payment Frequency",
     "Payment Amount",
     "Outstanding Balance",
-    "Loan Status",
     "Default Date",
     "Deemed Amount",
     "Interest Rate",
@@ -531,7 +546,6 @@
     124.62,
     8604.55,
     "",
-    "",
     0,
     9.25,
     47248
@@ -544,11 +558,36 @@
     "12",
     151.88,
     5311.2,
-    "",
     46022,
     0,
     5.25,
     46614
+   ]
+  ],
+  "Loan Source": [
+   [
+    "Social Security Number",
+    "Index",
+    "Source Code",
+    "Outstanding Balance"
+   ],
+   [
+    "900111111",
+    1,
+    "EE Deferral",
+    4935.9
+   ],
+   [
+    "900111111",
+    1,
+    "ER Match",
+    3668.65
+   ],
+   [
+    "900222222",
+    2,
+    "EE Deferral",
+    5311.2
    ]
   ],
   "Deferrals": [
@@ -705,6 +744,64 @@
     "AB12345   67890",
     "900333333",
     21400.55
+   ]
+  ],
+  "CIT Balances": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source ID",
+    "Fund ID",
+    "Amount"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900111111",
+    "EE",
+    "999000101",
+    31877.42
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900111111",
+    "ER",
+    "999000202",
+    6702.88
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900111111",
+    "RO",
+    "999000101",
+    5480.82
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900222222",
+    "EE",
+    "999000101",
+    77445.19
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900222222",
+    "ER",
+    "999000303",
+    10250.5
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900333333",
+    "EE",
+    "999000101",
+    25410.07
    ]
   ],
   "CIT Elections": [
@@ -1624,6 +1721,111 @@
     0,
     0,
     25410.07
+   ],
+   [
+    "900111111",
+    "RIVERA, ANA M",
+    "Active",
+    "001",
+    "Loan Fund",
+    "EE Deferral",
+    6000,
+    0,
+    0,
+    0,
+    0,
+    -1064.1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4935.9
+   ],
+   [
+    "900111111",
+    "RIVERA, ANA M",
+    "Active",
+    "001",
+    "Loan Fund",
+    "ER Match",
+    4100,
+    0,
+    0,
+    0,
+    0,
+    -431.35,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3668.65
+   ],
+   [
+    "900111111",
+    "RIVERA, ANA M",
+    "Active",
+    "001",
+    "Stable Value Fund",
+    "EE Deferral",
+    5000,
+    800,
+    0,
+    120,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5920
+   ],
+   [
+    "900222222",
+    "CHEN, MARCUS",
+    "Terminated",
+    "001",
+    "Loan Fund",
+    "EE Deferral",
+    5311.2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5311.2
+   ],
+   [
+    "900222222",
+    "CHEN, MARCUS",
+    "Terminated",
+    "001",
+    "Loan Fund",
+    "ER Match",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
    ]
   ]
  }

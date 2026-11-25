@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 
-// Saving to a chosen folder: the files are written side by side, the dialog counts them off, and every file lands.
+// Saving to a chosen folder: the files are written one at a time, the dialog counts them off, and every file lands.
 module.exports = async function checkFolderSave(browser, root) {
   // The browser's stand-in folder only exists on a web address, so the app is served for this one check.
   const server = http.createServer((request, response) => {
@@ -82,7 +82,8 @@ module.exports = async function checkFolderSave(browser, root) {
     const headerLines = linesOf("Loan Header");
     assert.equal(headerLines[0], "Social Security Number|Index|Original Loan Amount|Loan Start Date|Loan Payment Frequency Code|Scheduled Payment Amount|Outstanding Principal Amount|Default Date|Deemed Amount|Annual Interest Rate|Loan Maturity Date");
     assert.deepEqual(headerLines.slice(1), ["111223333|1|1000.00|2/1/2023||50.00|950.00||0.00|5.25|"]);
-    assert.equal(result.mostOpenAtOnce, count, "The files should be written side by side, not one after another.");
+    // Writing them side by side froze the export on a network drive at work, so they go one at a time.
+    assert.equal(result.mostOpenAtOnce, 1, "The files should be written one after another, not side by side.");
     assert(result.messages.includes(count - 1 + " of " + count + " files saved so far..."), "The dialog should count the files off as they finish. It showed: " + result.messages.join(" | "));
   } finally {
     await page.close();
