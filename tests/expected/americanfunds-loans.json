@@ -1,0 +1,962 @@
+{
+ "detected": "AMERICAN FUNDS",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "CONV FILE",
+  "Loan Header",
+  "Loan Source",
+  "YTD",
+  "CIT Balances",
+  "CIT Elections",
+  "HD",
+  "LN",
+  "LD",
+  "VA"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "AMERICAN FUNDS",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "HD",
+    "Header",
+    1,
+    ""
+   ],
+   [
+    "",
+    "LN",
+    "Loan Set-Up",
+    4,
+    ""
+   ],
+   [
+    "",
+    "LD",
+    "Loan Detail",
+    6,
+    ""
+   ],
+   [
+    "",
+    "VA",
+    "Vehicle (Fund) Allocation",
+    6,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Header",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Source",
+    6,
+    ""
+   ],
+   [
+    "",
+    "",
+    "YTD",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Balances",
+    6,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Elections",
+    6,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "ZTR051_SAMPLE_LOANS_TEST.txt",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "Case Number",
+    "Type",
+    "Code",
+    "Total",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "EE",
+    33000,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "FUNDA",
+    33000
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "ER",
+    13500,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "FUNDB",
+    13500
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Source Total (2)",
+    46500,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (2)",
+    46500
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "FUNDA",
+    "",
+    33000,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "FUNDB",
+    "",
+    13500,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Loan Header": [
+   [
+    "Social Security Number",
+    "Index",
+    "Loan Amount",
+    "Loan Start Date",
+    "Loan Frequency",
+    "Payment",
+    "Outstanding Loan Balance",
+    "Default Date",
+    "Deemed Amount",
+    "Interest Rate",
+    "Final Payment Due Date"
+   ],
+   [
+    "999000201",
+    1,
+    3200.5,
+    45000,
+    "B",
+    98.41,
+    3200.5,
+    "",
+    0,
+    4.25,
+    46827
+   ],
+   [
+    "999000202",
+    2,
+    1500,
+    45444,
+    "M",
+    120,
+    1500,
+    45901,
+    1500,
+    8.75,
+    47270
+   ],
+   [
+    "999000203",
+    3,
+    800,
+    44571,
+    "B",
+    45.1,
+    800,
+    "",
+    0,
+    6,
+    46397
+   ],
+   [
+    "999000203",
+    4,
+    2400.75,
+    45708,
+    "M",
+    60,
+    2400.75,
+    "",
+    0,
+    7.5,
+    47534
+   ]
+  ],
+  "Loan Source": [
+   [
+    "Social Security Number",
+    "Index",
+    "Source Code",
+    "Loan Balance"
+   ],
+   [
+    "999000201",
+    1,
+    "EE",
+    2000.5
+   ],
+   [
+    "999000201",
+    1,
+    "ER",
+    1200
+   ],
+   [
+    "999000202",
+    2,
+    "EE",
+    1500
+   ],
+   [
+    "999000203",
+    3,
+    "EE",
+    800
+   ],
+   [
+    "999000203",
+    4,
+    "EE",
+    1400.75
+   ],
+   [
+    "999000203",
+    4,
+    "RTH",
+    1000
+   ]
+  ],
+  "YTD": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Plan YTD Salary Amount",
+    "Plan Year Salary Update Date",
+    "Plan YTD Salary Deduction Amount",
+    "Plan YTD Salary Deduction Date",
+    "Plan YTD Employer Match Amount",
+    "Plan YTD Employer Match Date",
+    "Plan YTD Voluntary Amount",
+    "Plan YTD Voluntary Date",
+    "Plan YTD Roth Elective Deferral Amount",
+    "Plan YTD Roth Elective Deferral Date",
+    "Calendar YTD Salary Deduction Amount",
+    "Year To Date Hours",
+    "YTD Principal Paid Amount",
+    "YTD Interest Paid Amount",
+    "YTD Money Type Total Contribution Amount",
+    "YTD Money Type Total Distribution Amount",
+    "YTD Money Type Total Earnings Amount"
+   ],
+   [
+    "AB12345   67890",
+    "999000201",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "999000202",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "999000203",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "CIT Balances": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source ID",
+    "Fund ID",
+    "Amount"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000201",
+    "EE",
+    "FUNDA",
+    10000
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000201",
+    "ER",
+    "FUNDB",
+    4000
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000202",
+    "EE",
+    "FUNDA",
+    11000
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000202",
+    "ER",
+    "FUNDB",
+    4500
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000203",
+    "EE",
+    "FUNDA",
+    12000
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000203",
+    "ER",
+    "FUNDB",
+    5000
+   ]
+  ],
+  "CIT Elections": [
+   [
+    "Social Security Number",
+    "Fund",
+    "Source",
+    "Percentage",
+    "Default Indicator"
+   ],
+   [
+    "999000201",
+    "FUNDA",
+    "EE",
+    100,
+    "N"
+   ],
+   [
+    "999000201",
+    "FUNDB",
+    "ER",
+    100,
+    "N"
+   ],
+   [
+    "999000202",
+    "FUNDA",
+    "EE",
+    100,
+    "N"
+   ],
+   [
+    "999000202",
+    "FUNDB",
+    "ER",
+    100,
+    "N"
+   ],
+   [
+    "999000203",
+    "FUNDA",
+    "EE",
+    100,
+    "N"
+   ],
+   [
+    "999000203",
+    "FUNDB",
+    "ER",
+    100,
+    "N"
+   ]
+  ],
+  "HD": [
+   [
+    "Record Code",
+    "Participant Tax ID",
+    "Plan Legal Name",
+    "Plan Year-End Date"
+   ],
+   [
+    "HD",
+    "000000000",
+    "SAMPLE TEST 401K PLAN",
+    46387
+   ]
+  ],
+  "LN": [
+   [
+    "Record Code",
+    "Participant Tax ID",
+    "Loan ID",
+    "Loan Outstanding Amount",
+    "Loan Start Date",
+    "Original Loan Amount",
+    "Scheduled Loan Repayment Amount",
+    "Loan Annual Interest Rate",
+    "Total Scheduled Payment Count",
+    "Loan First Payment Date",
+    "Loan Payment Frequency Code",
+    "Mortgage Loan Code",
+    "Loan Deemed Status Code",
+    "Loan Maturity Date",
+    "Total Payments To Date Count",
+    "Last Loan Payment Date",
+    "Monthly Highest Loan Balance 1",
+    "Monthly Highest Loan Balance 2",
+    "Monthly Highest Loan Balance 3",
+    "Monthly Highest Loan Balance 4",
+    "Monthly Highest Loan Balance 5",
+    "Monthly Highest Loan Balance 6",
+    "Monthly Highest Loan Balance 7",
+    "Monthly Highest Loan Balance 8",
+    "Monthly Highest Loan Balance 9",
+    "Monthly Highest Loan Balance 10",
+    "Monthly Highest Loan Balance 11",
+    "Monthly Highest Loan Balance 12",
+    "Roth Basis Loan Amount",
+    "After Tax Basis Loan Amount"
+   ],
+   [
+    "LN",
+    "999000201",
+    "00001",
+    3200.5,
+    45000,
+    5000,
+    98.41,
+    4.25,
+    "",
+    "",
+    "B",
+    "N",
+    "N",
+    46827,
+    "",
+    46340,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "LN",
+    "999000202",
+    "00001",
+    1500,
+    45444,
+    3000,
+    120,
+    8.75,
+    "",
+    "",
+    "M",
+    "N",
+    "Y",
+    47270,
+    "",
+    45901,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "LN",
+    "999000203",
+    "00001",
+    800,
+    44571,
+    2000,
+    45.1,
+    6,
+    "",
+    "",
+    "B",
+    "N",
+    "N",
+    46397,
+    "",
+    46340,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "LN",
+    "999000203",
+    "00002",
+    2400.75,
+    45708,
+    2500,
+    60,
+    7.5,
+    "",
+    "",
+    "M",
+    "N",
+    "N",
+    47534,
+    "",
+    46327,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "LD": [
+   [
+    "Record Code",
+    "Participant Tax ID",
+    "Loan ID",
+    "Money Type Code",
+    "Loan Outstanding Amount",
+    "Total Principal Paid Amount",
+    "Total Interest Paid Amount",
+    "YTD Principal Paid Amount",
+    "YTD Interest Paid Amount"
+   ],
+   [
+    "LD",
+    "999000201",
+    "00001",
+    "EE",
+    2000.5,
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "LD",
+    "999000201",
+    "00001",
+    "ER",
+    1200,
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "LD",
+    "999000202",
+    "00001",
+    "EE",
+    1500,
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "LD",
+    "999000203",
+    "00001",
+    "EE",
+    800,
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "LD",
+    "999000203",
+    "00002",
+    "EE",
+    1400.75,
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "LD",
+    "999000203",
+    "00002",
+    "RTH",
+    1000,
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "VA": [
+   [
+    "Record Code",
+    "Participant Tax ID",
+    "Money Type Code",
+    "Provider External Investment Vehicle ID",
+    "Participant Allocation Amount",
+    "Participant Investment Percent",
+    "Money Type Vehicle Conversion Amount",
+    "Participant Allocation Fee Amount"
+   ],
+   [
+    "VA",
+    "999000201",
+    "EE",
+    "FUNDA",
+    10000,
+    100,
+    10000,
+    ""
+   ],
+   [
+    "VA",
+    "999000201",
+    "ER",
+    "FUNDB",
+    4000,
+    100,
+    4000,
+    ""
+   ],
+   [
+    "VA",
+    "999000202",
+    "EE",
+    "FUNDA",
+    11000,
+    100,
+    11000,
+    ""
+   ],
+   [
+    "VA",
+    "999000202",
+    "ER",
+    "FUNDB",
+    4500,
+    100,
+    4500,
+    ""
+   ],
+   [
+    "VA",
+    "999000203",
+    "EE",
+    "FUNDA",
+    12000,
+    100,
+    12000,
+    ""
+   ],
+   [
+    "VA",
+    "999000203",
+    "ER",
+    "FUNDB",
+    5000,
+    100,
+    5000,
+    ""
+   ]
+  ]
+ }
+}

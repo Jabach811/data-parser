@@ -27,8 +27,10 @@ const CASES = [
   { name: "fidelity-special-rollover", files: ["fidelity/FIDELITY_special_rollover_mock.txt"] },
   { name: "newport", files: ["newport/PME_vendor_summary_test.txt"] },
   { name: "nationwide", files: ["nationwide/NWI_vendor_summary_test.txt"] },
+  { name: "nationwide-balances", files: ["nationwide/NWI_balances_test.txt"] },
   { name: "nationwide-loan-sources-off", files: [{ name: "NWI_vendor_summary_test.txt", buffer: nationwideLoanSourcesOff() }] },
-  { name: "adp", files: ["adp/123456_EXTRAC.txt", "adp/123456_REPORT.txt"] },
+  { name: "americanfunds-loans", files: ["americanfunds/ZTR051_SAMPLE_LOANS_TEST.txt"] },
+  { name: "adp", files: ["adp/123456_EXTRAC.txt", "adp/123456_REPORT.txt", "adp/123456_R957.txt"] },
   { name: "empower", files: ["empower/d123456_test.txt", "empower/s123456_summary.txt"] },
   { name: "empower-with-names", files: empowerWithNames() },
   { name: "empower-loan-splits-off", files: [{ name: "d123456_test.txt", buffer: empowerLoanSplitsOff() }, { name: "s123456_summary.txt", buffer: fs.readFileSync(path.join(VENDOR, "empower", "s123456_summary.txt")) }] },
@@ -58,6 +60,8 @@ const CASES = [
   { name: "voya-omni-renamed", files: [["PF", "PF.txt"], ["DR", "999999 DR 11132026.txt"], ["Price", "Price tabbed.txt"], ["PH", "999999_PH_11132026.txt"], ["LH", "LH-tabbed.txt"], ["LF", "Plan 999999 LF.txt"], ["Loan By Balance by Source", "Loan By Balance by Source.txt"], ["AUTO ENROLLMENT REPORT", "AUTO ENROLLMENT REPORT.txt"]].map(([r, name]) => ({ name, buffer: fs.readFileSync(path.join(VENDOR, "voya", `999999_${r}_11132026_tabbed.txt`)) })).concat(["999999_Summary_11132026.xlsx", "999999_Valsum.TXT"].map((name) => ({ name, buffer: fs.readFileSync(path.join(VENDOR, "voya", name)) }))) },
   { name: "voya-omni-renamed-tabbed-only", files: [["PF", "PF.txt"], ["DR", "999999 DR 11132026.txt"], ["Price", "Price tabbed.txt"]].map(([r, name]) => ({ name, buffer: fs.readFileSync(path.join(VENDOR, "voya", `999999_${r}_11132026_tabbed.txt`)) })) },
   { name: "principal", files: ["principal/1-12345 Principal Test.xlsx"] },
+  { name: "principal-ris-header-variants", files: ["principal/1-99999 Principal RIS Header Variants.xlsx"] },
+  { name: "principal-ris-no-ssn-tabs", files: ["principal/1-99999 Principal RIS No SSN Tabs.xlsx"] },
   // A full ePackage: extra tabs, in-kind transfers, Roth from Gross Contributions, forfeitures and loans.
   { name: "principal-ris", files: ["principal/1-99999 Principal RIS Test.xlsx"] },
   { name: "principal-nq", files: ["principal/Sample Resort NQ Plan Deconversion File 12.31.2026.xlsx"] },
@@ -68,17 +72,24 @@ const CASES = [
   { name: "alerus-summary-mismatch", files: [{ name: "SERVTRMBALALLOC.123456.20261115.PART1.csv", buffer: fs.readFileSync(path.join(VENDOR, "alerus", "SERVTRMBALALLOC.123456.20261115.PART1.csv")) }, { name: "SERVTRMBALALLOC.123456.20261115.PART2.csv", buffer: fs.readFileSync(path.join(VENDOR, "alerus", "SERVTRMBALALLOC.123456.20261115.PART2.csv")) }, { name: "Participant Valuation Summary.txt", buffer: Buffer.from(fs.readFileSync(path.join(VENDOR, "alerus", "Participant Valuation Summary.txt"), "utf8").replace("     12,000.00\r\n", "     12,000.10\r\n")) }] },
   // Amounts the way TIAA sends them: padded, quoted, with thousands commas. The fund totals arrive as a .CSV.
   { name: "tiaa", files: ["tiaa/DCNV.ACCUM.CSV", "tiaa/DCNV.SRCE1231.CSV", "tiaa/FUND_TOT_RPT_20261116.CSV"] },
+  // KEY has no header row: A type, B code, C description, D ticker, E plan (funds). Sources get names, funds tickers.
+  { name: "tiaa-key", files: ["tiaa/DCNV.ACCUM.CSV", "tiaa/DCNV.SRCE1231.CSV", "tiaa/DCNV.LOANFUND.CSV", "tiaa/DCNV.KEY.CSV"] },
   // TIAA's loan file has a row of field codes (LH300...) under its headers.
   // LOAN builds the Loan Header (one defaulted loan); LOANFUND builds the Loan Source.
   { name: "tiaa-loans", files: ["tiaa/DCNV.ACCUM.CSV", "tiaa/DCNV.LOAN.CSV", "tiaa/DCNV.LOANFUND.CSV"] },
   // INDIC has two header rows, dates written as numbers (20261113.00) and zeros for "nothing"; its ROTH BAL builds Roth Basis.
   { name: "tiaa-indicative", files: ["tiaa/DCNV.ACCUM.CSV", "tiaa/DCNV.INDIC.CSV"] },
+  // Made-up ALLOC sample: allocations come as fractions of 1, so CIT Elections shows them times 100.
+  { name: "tiaa-alloc", files: ["tiaa/DCNV.ACCUM.CSV", "tiaa/DCNV.ALLOC.CSV"] },
   { name: "alight-deferrals",files: ["alight/999999_PRSN.txt", "alight/999999_CTEL.txt"] },
-  { name: "ameritas", files: ["ameritas/Participant_Valuation.txt", "ameritas/Participant_Allocation_Base_Report.txt", "ameritas/Disbursement_Report.txt", "ameritas/Loan_Report.csv"] },
+  { name: "ameritas", files: ["ameritas/Participant_Valuation.txt", "ameritas/Participant_Allocation_Base_Report.txt", "ameritas/Disbursement_Report.txt", "ameritas/Loan_Report.csv", "ameritas/Roth_Report.txt"] },
   { name: "voyaadp", files: ["voyaadp/123456_654321_20250714_064551_dcfile.txt", "voyaadp/ADPCONRPT.PART.123456.20250714.065713.csv"] },
   { name: "voyaadp-dcfile-only", files: ["voyaadp/123456_654321_20250714_064551_dcfile.txt"] },
   { name: "bpas", files: ["ParticipantHeader", "ParticipantSource", "ParticipantFund", "ParticipantAnnualFinancial", "LoanHeader", "LoanFund", "HistoryBaseRecord", "Disbursement", "AssociatedIndividual"].map(function (type) { return "bpas/123456.20260115.093000." + type + ".xlsx"; }) },
   { name: "bpas-no-loans", files: ["ParticipantHeader", "ParticipantFund", "ParticipantAnnualFinancial"].map(function (type) { return "bpas/123456.20260115.093000." + type + ".xlsx"; }) },
+  { name: "americantrust", files: ["TRANSFEROUT", "YTD CONTRIBUTIONS", "SOURCE VESTING", "ROTHTAXYEAR", "PARTICIPANT INVESTMENT ELECTIONS WUNDERLYING FUND DEF", "LOANEXTRACT", "CENSUS"].map(function (report) { return "americantrust/" + report + "_SAMPLEPLAN_20251126_101500_001.xlsx"; }) },
+  { name: "insperity", files: ["insperity/DECON_999999_123456.xlsx", "insperity/4821 Final Part Val.txt", "insperity/Final Loan Report.txt"] },
+  { name: "lincoln", files: ["SAMPLE PLAN ALLOCATION REPORT 1.xlsx", "SAMPLE PLAN YEAR TO DATES.xlsx", "SAMPLE PLAN Current Balance and Census.xlsx", "SAMPLE PLAN FUND ELECTION.xlsx", "SAMPLE PLAN Election File.txt", "SAMPLE PLAN Loan File - DIFF PLAN.txt", "SAMPLE PLAN Loan Lookback File - DIFF PLAN.txt", "SAMPLE PLAN Bucket File.txt", "SOURCE KEYCODE.xlsx", "Layout - Bucket File Layout.xlsx"].map(function (f) { return "lincoln/" + f; }) },
   { name: "milliman", files: ["milliman/EXPORT.20240131.123456", "milliman/123ABC-RPT.QACCT_013124.csv"] },
   { name: "milliman-export-only", files: ["milliman/EXPORT.20240131.123456"] },
   { name: "milliman-with-prices", files: ["milliman/EXPORT.20240131.123456", "milliman/123ABC-PRICES_013124.xlsx", "milliman/123ABC-RPT.QACCT_013124.csv"] },
@@ -339,7 +350,7 @@ async function runCase(browser, test) {
     if (!(await page.$(".anomaly-foot a[download='file-outline.txt']"))) problems.push("Save file outline left no link on screen.");
   }
   if (result.exportAllowed) {
-    await page.click("#exportWorkbookBtn");
+    await page.$eval("#exportWorkbookBtn", (b) => b.click());
     await page.waitForTimeout(500);
     if (await page.$("#dpcConvDialog[open]")) {
       await page.click("#dpcConvDialog [data-cv=skip]");

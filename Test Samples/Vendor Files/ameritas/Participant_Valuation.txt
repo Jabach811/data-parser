@@ -75,6 +75,41 @@ PLAN 3-99999     SAMPLE ASSOCIATES INC          401(K) PLAN
 
 
     ______________________________________________________________________________________________________________________________________
+  900-11-0003                              STATUS: ACTIVE    00     LOCATION:          YRS-SVC:     5
+  =>SAMPLE, CHARLIE
+                                                       401K EE:        1,800.00                          NET ROTH:        .00
+  BIRTH: 1985/03/14          HIRE: 2019/06/03          ENTRY: 2019/07/01        VEST: 2019/06/03        CNTB: 2019/07/12
+
+     * * * * * * * * * * * * *   V E S T I N G   I N F O R M A T I O N   * * * * * * * * * * * * *
+  SOURCE          VESTED %    VESTED AMT   SOURCE          VESTED %   VESTED AMT   SOURCE          VESTED %   VESTED AMT
+  EMPLOYEE SAL    **A 100.00    15554.31 /  EMPLOYER SAF    **V 100.00     5898.29 /
+  TOTAL VESTED BALANCE        21452.60
+
+                           ALLOC       BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                            END BAL
+    DESCRIPTION        ID   PCNT    2026/01/01       CONTRIB          EARNINGS         PAYMENTS           LOANS           OTHER     2026/11/03
+    LOAN EE SAL        90A   0.0%     3,000.00           .00             60.00              .00               .00        400.00-X     2,660.00
+    LOAN ER SAFE HARB  90V   0.0%     1,000.00           .00             20.00              .00               .00        140.00-X       880.00
+    HAND EE SAL        BUA  50.0%    10,000.00      1,800.00            700.00              .00          360.00 P        189.86 X    12,894.31
+                                                                                                          40.00 I        189.86-X
+                                                                                                                           5.69-A
+    HAND ER SAFE HARB  BUV  50.0%     4,000.00        600.00            280.00              .00          126.00 P          1.71-A     5,018.29
+                                                                                                          14.00 I
+    ** TOTAL                         18,000.00      2,400.00          1,060.00              .00          486.00 P        540.00-X    21,452.60
+                                                                                                          54.00 I          7.40-A
+
+    ***** INVESTMENTS
+    LOAN FUND          90*   0.0%     4,000.00           .00             80.00              .00               .00        540.00-X     3,540.00
+    HAND BEN TR        BU* 100.0%    14,000.00      2,400.00            980.00              .00          486.00 P          7.40-A    17,912.60
+                                                                                                          54.00 I
+
+    ***** SOURCES
+    EMPLOYEE SALARY    **A           13,000.00      1,800.00            760.00              .00          360.00 P        400.00-X    15,554.31
+                                                                                                          40.00 I          5.69-A
+    EMPLOYER SAFE HAR  **V            5,000.00        600.00            300.00              .00          126.00 P        140.00-X     5,898.29
+                                                                                                          14.00 I          1.71-A
+
+
+    ______________________________________________________________________________________________________________________________________
   =>PLAN TOTALS
 
                            ALLOC       BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                            END BAL

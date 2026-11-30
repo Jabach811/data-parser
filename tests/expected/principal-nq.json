@@ -5,7 +5,6 @@
  "sheetOrder": [
   "Title Page",
   "Fund and Source Breakdown",
-  "Balance Export",
   "CONV FILE",
   "Deferrals",
   "CIT Balances",
@@ -190,13 +189,6 @@
    [
     "",
     "",
-    "Balance Export",
-    4,
-    ""
-   ],
-   [
-    "",
-    "",
     "CONV FILE",
     1,
     ""
@@ -291,48 +283,6 @@
     "Fund",
     "Fund Total (1)",
     53540.35
-   ]
-  ],
-  "Balance Export": [
-   [
-    "Case Number",
-    "Region",
-    "SSN",
-    "Source",
-    "Fund",
-    "Total"
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000001",
-    "2026 Deferral",
-    "SMPLX",
-    12500.25
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000002",
-    "2026 Deferral",
-    "SMPLX",
-    830.1
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000003",
-    "2026 Deferral",
-    "SMPLX",
-    40210
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000004",
-    "2026 Deferral",
-    "SMPLX",
-    0
    ]
   ],
   "CONV FILE": [

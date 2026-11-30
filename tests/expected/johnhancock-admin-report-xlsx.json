@@ -5,7 +5,6 @@
  "sheetOrder": [
   "Title Page",
   "Fund and Source Breakdown",
-  "Balance Export",
   "CONV FILE",
   "Loan Source",
   "Prior Year",
@@ -150,13 +149,6 @@
    [
     "",
     "",
-    "Balance Export",
-    3,
-    ""
-   ],
-   [
-    "",
-    "",
     "CONV FILE",
     2,
     ""
@@ -262,40 +254,6 @@
     "Fund",
     "Fund Total (2)",
     58060.64
-   ]
-  ],
-  "Balance Export": [
-   [
-    "Case Number",
-    "Region",
-    "SSN",
-    "Source",
-    "Fund",
-    "Total"
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900111111",
-    "EE Deferral",
-    "Stable Value Fund",
-    21639.1
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900111111",
-    "ER Match",
-    "Stable Value Fund",
-    11011.47
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900333333",
-    "EE Deferral",
-    "Growth Index Fund",
-    25410.07
    ]
   ],
   "CONV FILE": [

@@ -37,7 +37,7 @@ module.exports = async function checkFolderSave(browser, root) {
     await page.fill("#planNameInput", "Test Plan");
     await page.setInputFiles("#fileInput", path.join(root, "Test Samples/Vendor Files/nationwide/NWI_vendor_summary_test.txt"));
     await page.waitForFunction(() => document.getElementById("loadingBox").getAttribute("data-loading-state") === "complete");
-    await page.click("#exportWorkbookBtn");
+    await page.$eval("#exportWorkbookBtn", (b) => b.click());
     await page.waitForTimeout(300);
     if (await page.$("#dpcConvDialog[open]")) {
       await page.click("#dpcConvDialog [data-cv=skip]");

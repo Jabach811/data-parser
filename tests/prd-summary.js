@@ -13,7 +13,7 @@ module.exports = async function checkPrdSummary(browser, root) {
     await page.fill("#planNameInput", "Test Plan");
     await page.setInputFiles("#fileInput", path.join(root, "Test Samples/Plan Review Documents/Practice PRD.docx"));
     await page.waitForFunction(() => document.getElementById("loadingBox").getAttribute("data-loading-state") === "complete");
-    await page.click("#exportWorkbookBtn");
+    await page.$eval("#exportWorkbookBtn", (b) => b.click());
     await page.waitForTimeout(300);
     if (await page.$("#dpcConvDialog[open]")) {
       await page.click("#dpcConvDialog [data-cv=skip]");

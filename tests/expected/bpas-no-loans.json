@@ -5,8 +5,9 @@
  "sheetOrder": [
   "Title Page",
   "Fund and Source Breakdown",
-  "Balance Export",
   "CONV FILE",
+  "Roth Basis",
+  "Prior Year",
   "PH",
   "BAL",
   "YTD",
@@ -179,15 +180,22 @@
    [
     "",
     "",
-    "Balance Export",
-    5,
+    "CONV FILE",
+    4,
     ""
    ],
    [
     "",
     "",
-    "CONV FILE",
-    4,
+    "Roth Basis",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Prior Year",
+    3,
     ""
    ],
    [
@@ -294,56 +302,6 @@
     151686.06
    ]
   ],
-  "Balance Export": [
-   [
-    "Case Number",
-    "Region",
-    "SSN",
-    "Source",
-    "Fund",
-    "Total"
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900111111",
-    "",
-    "SP500",
-    31877.42
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900111111",
-    "",
-    "BOND1",
-    6702.88
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900222222",
-    "",
-    "SP500",
-    77445.19
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900222222",
-    "",
-    "STBL1",
-    10250.5
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900333333",
-    "",
-    "TDF45",
-    25410.07
-   ]
-  ],
   "CONV FILE": [
    [
     "Case Number",
@@ -391,6 +349,55 @@
     ""
    ]
   ],
+  "Roth Basis": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Roth Contribution",
+    "Roth Rollover",
+    "First Year Contributions"
+   ],
+   [
+    "AB12345   67890",
+    "900111111",
+    1250,
+    0,
+    "2019"
+   ],
+   [
+    "AB12345   67890",
+    "900333333",
+    315.38,
+    2500,
+    "2021"
+   ]
+  ],
+  "Prior Year": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Prior Year Hours",
+    "Prior Year Compensation"
+   ],
+   [
+    "AB12345   67890",
+    "900111111",
+    2080,
+    66250
+   ],
+   [
+    "AB12345   67890",
+    "900222222",
+    1560,
+    51000
+   ],
+   [
+    "AB12345   67890",
+    "900333333",
+    1040,
+    104500
+   ]
+  ],
   "PH": [
    [
     "Plan Num",
@@ -421,7 +428,9 @@
     "First Cntrb Date",
     "Last Cntrb Date",
     "Roth Cntrb",
-    "Roth First Cntrb Date"
+    "Roth First Cntrb Date",
+    "Prior Year Hours",
+    "Prior Year Comp"
    ],
    [
     "123456",
@@ -452,7 +461,9 @@
     42200,
     46031,
     "Y",
-    43469
+    43469,
+    "2080",
+    "66250"
    ],
    [
     "123456",
@@ -483,7 +494,9 @@
     39553,
     45926,
     "N",
-    ""
+    "",
+    "1560",
+    "51000"
    ],
    [
     "123456",
@@ -514,7 +527,9 @@
     44301,
     46031,
     "Y",
-    44301
+    44301,
+    "1040",
+    "104500"
    ]
   ],
   "BAL": [
@@ -712,7 +727,10 @@
     "Source Id (9)",
     "Plan Year Contribution (9)",
     "Source Id (10)",
-    "Plan Year Contribution (10)"
+    "Plan Year Contribution (10)",
+    "Roth Contribution",
+    "Roth IRA Contribution",
+    "Roth Roll IRA Contribution"
    ],
    [
     "123456",
@@ -740,6 +758,9 @@
     "",
     0,
     "",
+    0,
+    1200,
+    0,
     0
    ],
    [
@@ -768,6 +789,9 @@
     "",
     0,
     "",
+    0,
+    50,
+    0,
     0
    ],
    [
@@ -796,6 +820,9 @@
     "",
     0,
     "",
+    0,
+    0,
+    0,
     0
    ],
    [
@@ -824,7 +851,10 @@
     "",
     0,
     "",
-    0
+    0,
+    215.38,
+    100,
+    2500
    ]
   ]
  }

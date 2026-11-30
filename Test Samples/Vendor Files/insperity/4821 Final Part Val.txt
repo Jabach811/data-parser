@@ -1,0 +1,339 @@
+PAGE       1      RPT-957               PARTICIPANT VALUATION SUMMARY                      AS OF 2025/02/26        058 00:08
+
+PLAN 9-99999     SAMPLE WIDGETS 401(K) PLAN
+
+                                                 ACTIVITY FILTERED BY TRADE DATE RANGE
+
+________________________________________________________________________________________________________________________
+XXX-XX-0001          EE# 8800101      STATUS: ACTIVE  00      LOCATION:
+=>PRACTICE, AVERY
+
+                                                        401K EE:       3,322.22
+SAMPLE WIDGETS, INC.                          842.17
+
+                     ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+DESCRIPTION          ID  PCNT  2025/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2025/02/26
+SMP GLB IDX EE PR    6DA  15.0%   2,310.44         182.65          41.08            .00          .00    2,531.07-C          .00
+                                                                                                            3.10-A
+SMP TGT 2050 EE PR   6FA  85.0%  13,092.18       1,035.02         88.40-            .00          .00   14,021.20-C          .00
+                                                                                                           17.60-A
+SMP GLB IDX ER       6DC 100.0%   4,410.90         610.25          22.13            .00          .00    5,038.23-C          .00
+                                                                                                            5.05-A
+SMP BOND IDX RTH     06R 100.0%   1,205.37         240.00           6.71            .00          .00    1,450.63-C          .00
+                                                                                                            1.45-A
+** TOTAL                         21,018.89       2,067.92         18.48-            .00          .00   23,041.13-C          .00
+                                                                                                           27.20-A
+***** INVESTMENTS
+SMP GLB IDX          6D*  15.0%   6,721.34         792.90          63.21            .00          .00    7,569.30-C          .00
+                                                                                                            8.15-A
+SMP TGT 2050         6F*  85.0%  13,092.18       1,035.02         88.40-            .00          .00   14,021.20-C          .00
+                                                                                                           17.60-A
+SMP BOND IDX         06*          1,205.37         240.00           6.71            .00          .00    1,450.63-C          .00
+                                                                                                            1.45-A
+***** SOURCES
+EMPLOYEE PRE-TAX     **A         15,402.62       1,217.67         47.32-            .00          .00   16,552.27-C          .00
+                                                                                                           20.70-A
+EMPLOYER MATCH       **C          4,410.90         610.25          22.13            .00          .00    5,038.23-C          .00
+                                                                                                            5.05-A
+ROTH DEFERRAL        **R          1,205.37         240.00           6.71            .00          .00    1,450.63-C          .00
+                                                                                                            1.45-A
+
+                                BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                         END BAL
+DESCRIPTION                    2025/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2025/02/26
+SMP GLB IDX EE PR 6DA            44.0840        4.2688       48.3528         .0000         .0000         .0000            .0000
+SMP TGT 2050 EE PR 6FA          419.3523       30.3209      449.6733         .0000         .0000         .0000            .0000
+SMP GLB IDX ER 6DC               84.1614       12.0660       96.2274         .0000         .0000         .0000            .0000
+SMP BOND IDX RTH 06R            120.5370       24.6710      145.2080         .0000         .0000         .0000            .0000
+
+                                   * * * * *  COST/UNIV/RESERVED/PENDED CASH  * * * * *
+DESCRIPTION                     COST          UNIV      RESERVED   PEND CREDIT    PEND DEBIT
+SMP GLB IDX EE PR 6DA            .00           .00           .00           .00           .00
+SMP TGT 2050 EE PR 6FA           .00           .00           .00           .00           .00
+SMP GLB IDX ER 6DC               .00           .00           .00           .00           .00
+SMP BOND IDX RTH 06R             .00           .00           .00           .00           .00
+
+
+
+
+F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+Y-PLAN XFER
+PAGE       2      RPT-957               PARTICIPANT VALUATION SUMMARY                      AS OF 2025/02/26        058 00:08
+
+PLAN 9-99999     SAMPLE WIDGETS 401(K) PLAN
+
+                                                 ACTIVITY FILTERED BY TRADE DATE RANGE
+
+________________________________________________________________________________________________________________________
+XXX-XX-0002          EE# 8800102      STATUS: ACTIVE  00      LOCATION:
+=>DUMMY, CASEY
+
+                                                        401K EE:       1,065.85
+SAMPLE WIDGETS, INC.                          842.17
+
+                     ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+DESCRIPTION          ID  PCNT  2025/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2025/02/26
+SMP TGT 2050 EE PR   6FA 100.0%   3,874.29         455.10         12.84-            .00          .00    4,312.15-C          .00
+                                                                                                            4.40-A
+
+                                BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                         END BAL
+DESCRIPTION                    2025/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2025/02/26
+SMP TGT 2050 EE PR 6FA          124.0964       14.1659      138.2623         .0000         .0000         .0000            .0000
+
+                                   * * * * *  COST/UNIV/RESERVED/PENDED CASH  * * * * *
+DESCRIPTION                     COST          UNIV      RESERVED   PEND CREDIT    PEND DEBIT
+SMP TGT 2050 EE PR 6FA           .00           .00           .00           .00           .00
+
+
+
+
+F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+Y-PLAN XFER
+PAGE       3      RPT-957               PARTICIPANT VALUATION SUMMARY                      AS OF 2025/02/26        058 00:08
+
+PLAN 9-99999     SAMPLE WIDGETS 401(K) PLAN
+
+                                                 ACTIVITY FILTERED BY TRADE DATE RANGE
+
+________________________________________________________________________________________________________________________
+XXX-XX-0003          EE# 8800103      STATUS: TERM    30      LOCATION:
+=>PLACEHOLDER, QUINN
+
+                                                        401K EE:       3,105.40
+SAMPLE WIDGETS, INC.                          842.17
+
+                     ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+DESCRIPTION          ID  PCNT  2025/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2025/02/26
+SMP STBL VAL EE PR   XPA  50.0%   6,021.55            .00          14.02            .00          .00    6,029.57-C          .00
+                                                                                                            6.00-A
+SMP REAL EST EE PR   CRA  50.0%   5,880.12            .00         40.66-            .00          .00    5,833.46-C          .00
+                                                                                                            6.00-A
+SMP STBL VAL RO      XP3 100.0%   9,450.00            .00          21.88            .00          .00    9,462.63-C          .00
+                                                                                                            9.25-A
+** TOTAL                         21,351.67            .00          4.76-            .00          .00   21,325.66-C          .00
+                                                                                                           21.25-A
+***** INVESTMENTS
+SMP STBL VAL         XP*  50.0%  15,471.55            .00          35.90            .00          .00   15,492.20-C          .00
+                                                                                                           15.25-A
+SMP REAL EST         CR*  50.0%   5,880.12            .00         40.66-            .00          .00    5,833.46-C          .00
+                                                                                                            6.00-A
+***** SOURCES
+ROLLOVER             **3          9,450.00            .00          21.88            .00          .00    9,462.63-C          .00
+                                                                                                            9.25-A
+EMPLOYEE PRE-TAX     **A         11,901.67            .00         26.64-            .00          .00   11,863.03-C          .00
+                                                                                                           12.00-A
+
+                                BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                         END BAL
+DESCRIPTION                    2025/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2025/02/26
+SMP STBL VAL EE PR XPA         6021.5500       14.0200     6035.5700         .0000         .0000         .0000            .0000
+SMP REAL EST EE PR CRA          313.6064         .3200      313.9264         .0000         .0000         .0000            .0000
+SMP STBL VAL RO XP3            9450.0000       21.8800     9471.8800         .0000         .0000         .0000            .0000
+
+                                   * * * * *  COST/UNIV/RESERVED/PENDED CASH  * * * * *
+DESCRIPTION                     COST          UNIV      RESERVED   PEND CREDIT    PEND DEBIT
+SMP STBL VAL EE PR XPA           .00           .00           .00           .00           .00
+SMP REAL EST EE PR CRA           .00           .00           .00           .00           .00
+SMP STBL VAL RO XP3              .00           .00           .00           .00           .00
+
+
+
+
+F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+Y-PLAN XFER
+PAGE       4      RPT-957               PARTICIPANT VALUATION SUMMARY                      AS OF 2025/02/26        058 00:08
+
+PLAN 9-99999     SAMPLE WIDGETS 401(K) PLAN
+
+                                                 ACTIVITY FILTERED BY TRADE DATE RANGE
+
+________________________________________________________________________________________________________________________
+XXX-XX-0004          EE# 8800104      STATUS: ACTIVE  00      LOCATION:
+=>FICTION, DREW
+
+                                                        401K EE:       3,852.95
+SAMPLE WIDGETS, INC.                          842.17
+
+                     ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+DESCRIPTION          ID  PCNT  2025/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2025/02/26
+SMP GLB IDX EE PR    6DA  65.0%   7,712.09         845.50         102.37            .00          .00    8,651.16-C          .00
+                                                                                                            8.80-A
+SMP BOND IDX EE PR   06A  35.0%   4,153.66         455.27          18.93            .00          .00    4,623.11-C          .00
+                                                                                                            4.75-A
+SMP GLB IDX RTH      6DR 100.0%   2,066.48         312.00          27.55            .00          .00    2,403.73-C          .00
+                                                                                                            2.30-A
+** TOTAL                         13,932.23       1,612.77         148.85            .00          .00   15,678.00-C          .00
+                                                                                                           15.85-A
+***** INVESTMENTS
+SMP GLB IDX          6D*  65.0%   9,778.57       1,157.50         129.92            .00          .00   11,054.89-C          .00
+                                                                                                           11.10-A
+SMP BOND IDX         06*  35.0%   4,153.66         455.27          18.93            .00          .00    4,623.11-C          .00
+                                                                                                            4.75-A
+***** SOURCES
+EMPLOYEE PRE-TAX     **A         11,865.75       1,300.77         121.30            .00          .00   13,274.27-C          .00
+                                                                                                           13.55-A
+ROTH DEFERRAL        **R          2,066.48         312.00          27.55            .00          .00    2,403.73-C          .00
+                                                                                                            2.30-A
+
+                                BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                         END BAL
+DESCRIPTION                    2025/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2025/02/26
+SMP GLB IDX EE PR 6DA           147.1492       18.0857      165.2349         .0000         .0000         .0000            .0000
+SMP BOND IDX EE PR 06A          415.3660       47.4200      462.7860         .0000         .0000         .0000            .0000
+SMP GLB IDX RTH 6DR              39.4291        6.4787       45.9078         .0000         .0000         .0000            .0000
+
+                                   * * * * *  COST/UNIV/RESERVED/PENDED CASH  * * * * *
+DESCRIPTION                     COST          UNIV      RESERVED   PEND CREDIT    PEND DEBIT
+SMP GLB IDX EE PR 6DA            .00           .00           .00           .00           .00
+SMP BOND IDX EE PR 06A           .00           .00           .00           .00           .00
+SMP GLB IDX RTH 6DR              .00           .00           .00           .00           .00
+
+
+
+
+F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+Y-PLAN XFER
+PAGE       5      RPT-957               PARTICIPANT VALUATION SUMMARY                      AS OF 2025/02/26        058 00:08
+
+PLAN 9-99999     SAMPLE WIDGETS 401(K) PLAN
+
+                                                 ACTIVITY FILTERED BY TRADE DATE RANGE
+
+________________________________________________________________________________________________________________________
+XXX-XX-0005          EE# 8800105      STATUS: ACTIVE  00      LOCATION:
+=>EXAMPLE, ROWAN
+
+                                                        401K EE:            .00
+SAMPLE WIDGETS, INC.                          842.17
+
+                     ALLOC      BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+DESCRIPTION          ID  PCNT  2025/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2025/02/26
+SMP TGT 2050 EE PR   6FA  95.0%     912.40            .00           8.15            .00          .00      919.35-C          .00
+                                                                                                            1.20-A
+
+                                BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                         END BAL
+DESCRIPTION                    2025/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2025/02/26
+SMP TGT 2050 EE PR 6FA           29.2249         .2611       29.4859         .0000         .0000         .0000            .0000
+
+                                   * * * * *  COST/UNIV/RESERVED/PENDED CASH  * * * * *
+DESCRIPTION                     COST          UNIV      RESERVED   PEND CREDIT    PEND DEBIT
+SMP TGT 2050 EE PR 6FA           .00           .00           .00           .00           .00
+
+
+
+
+F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+Y-PLAN XFER
+PAGE       6      RPT-957               PARTICIPANT VALUATION SUMMARY                      AS OF 2025/02/26        058 00:08
+
+PLAN 9-99999     SAMPLE WIDGETS 401(K) PLAN
+
+                                                 ACTIVITY FILTERED BY TRADE DATE RANGE
+
+________________________________________________________________________________________________________________________
+=>PLAN TOTALS
+
+SAMPLE WIDGETS, INC.                        4,210.85         0        0.00
+
+                                BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+DESCRIPTION          ID        2025/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2025/02/26
+SMP BOND IDX EE PR   06A          4,153.66         455.27          18.93            .00          .00    4,623.11-C          .00
+                                                                                                            4.75-A
+SMP BOND IDX RTH     06R          1,205.37         240.00           6.71            .00          .00    1,450.63-C          .00
+                                                                                                            1.45-A
+SMP MNY MKT ER       07C               .00            .00            .00            .00          .00           .00          .00
+SMP GLB IDX EE PR    6DA         10,022.53       1,028.15         143.45            .00          .00   11,182.23-C          .00
+                                                                                                           11.90-A
+SMP GLB IDX ER       6DC          4,410.90         610.25          22.13            .00          .00    5,038.23-C          .00
+                                                                                                            5.05-A
+SMP GLB IDX RTH      6DR          2,066.48         312.00          27.55            .00          .00    2,403.73-C          .00
+                                                                                                            2.30-A
+
+
+F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+Y-PLAN XFER
+PAGE       7      RPT-957               PARTICIPANT VALUATION SUMMARY                      AS OF 2025/02/26        058 00:08
+
+PLAN 9-99999     SAMPLE WIDGETS 401(K) PLAN
+
+                                                 ACTIVITY FILTERED BY TRADE DATE RANGE
+
+**** CONTINUATION OF PLAN TOTALS
+
+                                BEG BAL      * * * * * * * * *   A C T I V I T Y   * * * * * * * * *                    END BAL
+DESCRIPTION          ID        2025/01/01        CONTRIB       EARNINGS       PAYMENTS        LOANS         OTHER    2025/02/26
+SMP TGT 2050 EE PR   6FA         17,878.87       1,490.12         93.09-            .00          .00   19,252.70-C          .00
+                                                                                                           23.20-A
+SMP TGT 2050 ER      6FC               .00            .00            .00            .00          .00           .00          .00
+SMP REAL EST EE PR   CRA          5,880.12            .00         40.66-            .00          .00    5,833.46-C          .00
+                                                                                                            6.00-A
+SMP STBL VAL RO      XP3          9,450.00            .00          21.88            .00          .00    9,462.63-C          .00
+                                                                                                            9.25-A
+SMP STBL VAL EE PR   XPA          6,021.55            .00          14.02            .00          .00    6,029.57-C          .00
+                                                                                                            6.00-A
+** TOTAL                         61,089.48       4,135.79         120.92            .00          .00   65,276.29-C          .00
+                                                                                                           69.90-A
+***** INVESTMENTS
+SMP GLB IDX          6D*         16,499.91       1,950.40         193.13            .00          .00   18,624.19-C          .00
+                                                                                                           19.25-A
+SMP TGT 2050         6F*         17,878.87       1,490.12         93.09-            .00          .00   19,252.70-C          .00
+                                                                                                           23.20-A
+SMP BOND IDX         06*          5,359.03         695.27          25.64            .00          .00    6,073.74-C          .00
+                                                                                                            6.20-A
+SMP STBL VAL         XP*         15,471.55            .00          35.90            .00          .00   15,492.20-C          .00
+                                                                                                           15.25-A
+SMP REAL EST         CR*          5,880.12            .00         40.66-            .00          .00    5,833.46-C          .00
+                                                                                                            6.00-A
+LOAN FUND            LD*               .00            .00            .00            .00          .00           .00          .00
+LOAN FUND NEW        LN*               .00            .00            .00            .00          .00           .00          .00
+***** SOURCES
+ROLLOVER             **3          9,450.00            .00          21.88            .00          .00    9,462.63-C          .00
+                                                                                                            9.25-A
+EMPLOYEE PRE-TAX     **A         43,956.73       2,973.54          42.65            .00          .00   46,921.07-C          .00
+                                                                                                           51.85-A
+EMPLOYER MATCH       **C          4,410.90         610.25          22.13            .00          .00    5,038.23-C          .00
+                                                                                                            5.05-A
+ROTH DEFERRAL        **R          3,271.85         552.00          34.26            .00          .00    3,854.36-C          .00
+                                                                                                            3.75-A
+
+                                BEG BAL       * * * * *   UNIT/SHARE   * * * * *                                         END BAL
+DESCRIPTION                    2025/01/01     PURCHASED          SOLD      RESERVED   DISTRIBUTED     FORFEITED       2025/02/26
+SMP BOND IDX EE PR 06A          415.3660       47.4200      462.7860         .0000         .0000         .0000            .0000
+SMP BOND IDX RTH 06R            120.5370       24.6710      145.2080         .0000         .0000         .0000            .0000
+SMP MNY MKT ER 07C                 .0000         .0000         .0000         .0000         .0000         .0000            .0000
+SMP GLB IDX EE PR 6DA           191.2332       22.3545      213.5877         .0000         .0000         .0000            .0000
+SMP GLB IDX ER 6DC               84.1614       12.0660       96.2274         .0000         .0000         .0000            .0000
+SMP GLB IDX RTH 6DR              39.4291        6.4787       45.9078         .0000         .0000         .0000            .0000
+SMP TGT 2050 EE PR 6FA          572.6736       44.7479      617.4215         .0000         .0000         .0000            .0000
+SMP TGT 2050 ER 6FC                .0000         .0000         .0000         .0000         .0000         .0000            .0000
+SMP REAL EST EE PR CRA          313.6064         .3200      313.9264         .0000         .0000         .0000            .0000
+SMP STBL VAL RO XP3            9450.0000       21.8800     9471.8800         .0000         .0000         .0000            .0000
+SMP STBL VAL EE PR XPA         6021.5500       14.0200     6035.5700         .0000         .0000         .0000            .0000
+
+                                   * * * * *  COST/UNIV/RESERVED/PENDED CASH  * * * * *
+DESCRIPTION                     COST          UNIV      RESERVED   PEND CREDIT    PEND DEBIT
+SMP BOND IDX EE PR 06A           .00           .00           .00           .00           .00
+SMP BOND IDX RTH 06R             .00           .00           .00           .00           .00
+SMP MNY MKT ER 07C               .00           .00           .00           .00           .00
+SMP GLB IDX EE PR 6DA            .00           .00           .00           .00           .00
+SMP GLB IDX ER 6DC               .00           .00           .00           .00           .00
+SMP GLB IDX RTH 6DR              .00           .00           .00           .00           .00
+SMP TGT 2050 EE PR 6FA           .00           .00           .00           .00           .00
+SMP TGT 2050 ER 6FC              .00           .00           .00           .00           .00
+SMP REAL EST EE PR CRA           .00           .00           .00           .00           .00
+SMP STBL VAL RO XP3              .00           .00           .00           .00           .00
+SMP STBL VAL EE PR XPA           .00           .00           .00           .00           .00
+
+PLAN  PARTICIPANT COUNTS:
+      ACTIVE, FULLY VESTED:                          3
+      SEPARATED, RECEIVING BENEFITS:                 0
+      TERMINATED, AWAITING FORFEITURE:               0
+      ACTIVE, PARTIALLY VESTED:                 
+      SEPARATED, ENTITLED TO FUTURE BENEFITS:        1
+      DECEASED WITH BENEFICIARIES:              
+      ACTIVE, NON VESTED:                       
+      TOTAL SEPARATED WITH BENEFITS:                 1
+      ELIGIBLE, NOT PARTICIPATING:                   1
+      TOTAL ACTIVE PARTICIPANTS:                     4
+      OTHERS ON FILE:                                0
+      TOTAL:                                         5
+
+F-FORF D-DIVIDEND U-UNREALIZED W-WDRL T-TERM PMT L-LOAN ISSUE P-PRINC PMT I-INT PMT X-XFER M-MISC C-CONV A-FEE ASSESSED N-INSURANCE
+Y-PLAN XFER

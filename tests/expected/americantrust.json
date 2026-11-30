@@ -1,0 +1,2079 @@
+{
+ "detected": "American Trust",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "CONV FILE",
+  "Roth Basis",
+  "YTD",
+  "Vesting",
+  "Loan Header",
+  "Loan Source",
+  "CIT Balances",
+  "CIT Elections",
+  "BAL",
+  "DIVIDEND",
+  "LOAN_HEADER",
+  "LOAN_SOURCE",
+  "CENSUS",
+  "XFER",
+  "CONTRIB",
+  "VEST",
+  "ROTH",
+  "ELECT",
+  "LOAN"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "American Trust",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "BAL",
+    "Fund Balance",
+    14,
+    ""
+   ],
+   [
+    "",
+    "DIVIDEND",
+    "Dividend",
+    3,
+    ""
+   ],
+   [
+    "",
+    "LOAN_HEADER",
+    "Loan Header",
+    3,
+    ""
+   ],
+   [
+    "",
+    "LOAN_SOURCE",
+    "Loan Source",
+    7,
+    ""
+   ],
+   [
+    "",
+    "CENSUS",
+    "Census",
+    5,
+    ""
+   ],
+   [
+    "",
+    "XFER",
+    "Transfer Out",
+    16,
+    ""
+   ],
+   [
+    "",
+    "CONTRIB",
+    "YTD Contributions",
+    14,
+    ""
+   ],
+   [
+    "",
+    "VEST",
+    "Source Vesting",
+    13,
+    ""
+   ],
+   [
+    "",
+    "ROTH",
+    "Roth Tax Year",
+    4,
+    ""
+   ],
+   [
+    "",
+    "ELECT",
+    "Investment Elections",
+    9,
+    ""
+   ],
+   [
+    "",
+    "LOAN",
+    "Loan Extract",
+    11,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    5,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Roth Basis",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "YTD",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Vesting",
+    5,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Header",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Source",
+    7,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Balances",
+    14,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Elections",
+    9,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "7 files selected",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "Case Number",
+    "Type",
+    "Code",
+    "Total",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "2",
+    28397.17,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "FNDBX",
+    21433.6
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "4",
+    4433.28,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "FNDCX",
+    6260.09
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "5",
+    1574.85,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "FNDDX",
+    3969.95
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "8",
+    42.08,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "FNDAX",
+    2783.74
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Source Total (4)",
+    34447.38,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (4)",
+    34447.38
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "FNDBX",
+    "",
+    21433.6,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "FNDCX",
+    "",
+    6260.09,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "FNDDX",
+    "",
+    3969.95,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "FNDAX",
+    "",
+    2783.74,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Roth Basis": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Roth Basis Amount",
+    "Initial Roth Tax Year"
+   ],
+   [
+    "AB12345   67890",
+    "900000001",
+    10534.34,
+    "2021"
+   ],
+   [
+    "AB12345   67890",
+    "900000002",
+    0,
+    "2018"
+   ],
+   [
+    "AB12345   67890",
+    "900000004",
+    -433.54,
+    "2015"
+   ],
+   [
+    "AB12345   67890",
+    "900000005",
+    1460.94,
+    "2024"
+   ]
+  ],
+  "YTD": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "EMPLOYEE DEFERRAL",
+    "ROTH DEFERRAL",
+    "MATCH",
+    "QNEC"
+   ],
+   [
+    "AB12345   67890",
+    "900000001",
+    1552.63,
+    110.88,
+    59.99,
+    0
+   ],
+   [
+    "AB12345   67890",
+    "900000002",
+    150,
+    "",
+    45,
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "900000003",
+    999.18,
+    "",
+    299.77,
+    0
+   ],
+   [
+    "AB12345   67890",
+    "900000004",
+    81.61,
+    504.2,
+    24.49,
+    ""
+   ]
+  ],
+  "Vesting": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "EMPLOYEE DEFERRAL",
+    "ROTH DEFERRAL",
+    "MATCH",
+    "QNEC"
+   ],
+   [
+    "AB12345   67890",
+    "900000001",
+    100,
+    100,
+    100,
+    100
+   ],
+   [
+    "AB12345   67890",
+    "900000002",
+    100,
+    "",
+    40,
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "900000003",
+    100,
+    "",
+    0,
+    100
+   ],
+   [
+    "AB12345   67890",
+    "900000004",
+    100,
+    100,
+    60,
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "900000005",
+    100,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Loan Header": [
+   [
+    "Social Security Number",
+    "Loan Index",
+    "Loan Amount",
+    "Loan Start Date",
+    "Loan Frequency",
+    "Payment",
+    "Outstanding Loan Balance",
+    "Status",
+    "Default Date",
+    "Deemed Amount",
+    "Interest Rate",
+    "Final Payoff Date"
+   ],
+   [
+    "900000001",
+    1,
+    11500,
+    45879,
+    "B",
+    215.49,
+    10686.91,
+    "",
+    "",
+    0,
+    9.5,
+    ""
+   ],
+   [
+    "900000001",
+    2,
+    2000,
+    45358,
+    "B",
+    40,
+    1750,
+    "",
+    "",
+    0,
+    8.25,
+    ""
+   ],
+   [
+    "900000003",
+    3,
+    9800,
+    44420,
+    "B",
+    92.37,
+    894.44,
+    "",
+    "",
+    0,
+    5.25,
+    ""
+   ]
+  ],
+  "Loan Source": [
+   [
+    "Social Security Number",
+    "Loan Index",
+    "Source Code",
+    "Loan Balance"
+   ],
+   [
+    "900000001",
+    1,
+    "2",
+    5767.01
+   ],
+   [
+    "900000001",
+    1,
+    "4",
+    3819.2
+   ],
+   [
+    "900000001",
+    1,
+    "5",
+    1100.7
+   ],
+   [
+    "900000001",
+    2,
+    "2",
+    1500
+   ],
+   [
+    "900000001",
+    2,
+    "5",
+    250
+   ],
+   [
+    "900000003",
+    3,
+    "2",
+    725.09
+   ],
+   [
+    "900000003",
+    3,
+    "5",
+    169.35
+   ]
+  ],
+  "CIT Balances": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source ID",
+    "Fund ID",
+    "Amount"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000001",
+    "2",
+    "FNDAX",
+    2115
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000001",
+    "2",
+    "FNDBX",
+    5942.43
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000001",
+    "4",
+    "FNDAX",
+    571.58
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000001",
+    "5",
+    "FNDAX",
+    97.16
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000001",
+    "5",
+    "FNDBX",
+    278.88
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000002",
+    "2",
+    "FNDCX",
+    788.97
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000002",
+    "5",
+    "FNDCX",
+    236.63
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000003",
+    "2",
+    "FNDCX",
+    4255.21
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000003",
+    "5",
+    "FNDCX",
+    937.2
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000003",
+    "8",
+    "FNDCX",
+    42.08
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000004",
+    "2",
+    "FNDDX",
+    83.27
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000004",
+    "4",
+    "FNDDX",
+    3861.7
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000004",
+    "5",
+    "FNDDX",
+    24.98
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000005",
+    "2",
+    "FNDBX",
+    15212.29
+   ]
+  ],
+  "CIT Elections": [
+   [
+    "Social Security Number",
+    "Fund",
+    "Source",
+    "Percentage",
+    "Default Indicator"
+   ],
+   [
+    "900000001",
+    "FNDAX",
+    "EE Pre Tax",
+    25,
+    "N"
+   ],
+   [
+    "900000001",
+    "FNDBX",
+    "EE Pre Tax",
+    75,
+    "N"
+   ],
+   [
+    "900000001",
+    "FNDAX",
+    "Roth",
+    100,
+    "N"
+   ],
+   [
+    "900000002",
+    "FNDCX",
+    "EE Pre Tax",
+    100,
+    "N"
+   ],
+   [
+    "900000003",
+    "FNDCX",
+    "EE Pre Tax",
+    60,
+    "N"
+   ],
+   [
+    "900000003",
+    "FNDDX",
+    "EE Pre Tax",
+    40,
+    "N"
+   ],
+   [
+    "900000004",
+    "FNDDX",
+    "EE Pre Tax",
+    50,
+    "N"
+   ],
+   [
+    "900000004",
+    "FNDAX",
+    "EE Pre Tax",
+    50,
+    "N"
+   ],
+   [
+    "900000005",
+    "FNDBX",
+    "EE Pre Tax",
+    100,
+    "N"
+   ]
+  ],
+  "BAL": [
+   [
+    "SSN",
+    "Name",
+    "Fund",
+    "Source",
+    "Balance"
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "FNDAX",
+    "2",
+    2115
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "FNDBX",
+    "2",
+    5942.43
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "FNDAX",
+    "4",
+    571.58
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "FNDAX",
+    "5",
+    97.16
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "FNDBX",
+    "5",
+    278.88
+   ],
+   [
+    "900000002",
+    "SAMPLE, JORDAN",
+    "FNDCX",
+    "2",
+    788.97
+   ],
+   [
+    "900000002",
+    "SAMPLE, JORDAN",
+    "FNDCX",
+    "5",
+    236.63
+   ],
+   [
+    "900000003",
+    "EXAMPLE, CASEY",
+    "FNDCX",
+    "2",
+    4255.21
+   ],
+   [
+    "900000003",
+    "EXAMPLE, CASEY",
+    "FNDCX",
+    "5",
+    937.2
+   ],
+   [
+    "900000003",
+    "EXAMPLE, CASEY",
+    "FNDCX",
+    "8",
+    42.08
+   ],
+   [
+    "900000004",
+    "TESTER, MORGAN",
+    "FNDDX",
+    "2",
+    83.27
+   ],
+   [
+    "900000004",
+    "TESTER, MORGAN",
+    "FNDDX",
+    "4",
+    3861.7
+   ],
+   [
+    "900000004",
+    "TESTER, MORGAN",
+    "FNDDX",
+    "5",
+    24.98
+   ],
+   [
+    "900000005",
+    "DEMO, RILEY",
+    "FNDBX",
+    "2",
+    15212.29
+   ]
+  ],
+  "DIVIDEND": [
+   [
+    "SSN",
+    "Name",
+    "Fund",
+    "Source",
+    "Balance Before Dividend",
+    "Dividend Share",
+    "Balance After Dividend"
+   ],
+   [
+    "900000004",
+    "TESTER, MORGAN",
+    "FNDDX",
+    "2",
+    83.01,
+    0.26,
+    83.27
+   ],
+   [
+    "900000004",
+    "TESTER, MORGAN",
+    "FNDDX",
+    "4",
+    3849.7,
+    12,
+    3861.7
+   ],
+   [
+    "900000004",
+    "TESTER, MORGAN",
+    "FNDDX",
+    "5",
+    24.9,
+    0.08,
+    24.98
+   ]
+  ],
+  "LOAN_HEADER": [
+   [
+    "Social Security Number",
+    "Participant Name",
+    "Loan Number",
+    "Loan Amount",
+    "Loan Start Date",
+    "Loan Frequency",
+    "Payment",
+    "Outstanding Loan Balance",
+    "Status",
+    "Default Date",
+    "Deemed Amount",
+    "Interest Rate",
+    "Final Payoff Date"
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "2",
+    11500,
+    45879,
+    "B",
+    215.49,
+    10686.91,
+    "",
+    "",
+    0,
+    9.5,
+    ""
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "3",
+    2000,
+    45358,
+    "B",
+    40,
+    1750,
+    "",
+    "",
+    0,
+    8.25,
+    ""
+   ],
+   [
+    "900000003",
+    "EXAMPLE, CASEY",
+    "1",
+    9800,
+    44420,
+    "B",
+    92.37,
+    894.44,
+    "",
+    "",
+    0,
+    5.25,
+    ""
+   ]
+  ],
+  "LOAN_SOURCE": [
+   [
+    "Social Security Number",
+    "Participant Name",
+    "Loan Number",
+    "Source Code",
+    "Loan Balance",
+    "Note"
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "2",
+    "2",
+    5767.01,
+    ""
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "2",
+    "4",
+    3819.2,
+    ""
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "2",
+    "5",
+    1100.7,
+    ""
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "3",
+    "2",
+    1500,
+    ""
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "3",
+    "5",
+    250,
+    ""
+   ],
+   [
+    "900000003",
+    "EXAMPLE, CASEY",
+    "1",
+    "2",
+    725.09,
+    ""
+   ],
+   [
+    "900000003",
+    "EXAMPLE, CASEY",
+    "1",
+    "5",
+    169.35,
+    ""
+   ]
+  ],
+  "CENSUS": [
+   [
+    "SSN",
+    "Name - First",
+    "Name - Middle",
+    "Name - Last",
+    "Address - Street 1",
+    "Address - Street 2",
+    "Address - City",
+    "Address - State",
+    "Address - ZIP",
+    "Date of Birth",
+    "Date of Hire",
+    "Date of Rehire",
+    "Plan Entry Date",
+    "Termination Date",
+    "Years of Service-Vesting",
+    "Division ID"
+   ],
+   [
+    "900000001",
+    "AVERY",
+    "J",
+    "PRACTICE",
+    "100 Sample St",
+    "",
+    "Springfield",
+    "MA",
+    "01104",
+    29583,
+    43348,
+    "",
+    43374,
+    "",
+    7,
+    ""
+   ],
+   [
+    "900000002",
+    "JORDAN",
+    "",
+    "SAMPLE",
+    "200 Example Ave",
+    "Apt 1",
+    "Riverton",
+    "CA",
+    "90001",
+    34030,
+    42018,
+    "",
+    42095,
+    45858,
+    10,
+    "SPI"
+   ],
+   [
+    "900000003",
+    "CASEY",
+    "",
+    "EXAMPLE",
+    "300 Test Rd",
+    "",
+    "Lakeside",
+    "TX",
+    "75001",
+    26785,
+    40589,
+    44824,
+    44824,
+    "",
+    3,
+    ""
+   ],
+   [
+    "900000004",
+    "MORGAN",
+    "",
+    "TESTER",
+    "400 Demo Ln",
+    "",
+    "Hillview",
+    "AZ",
+    "85001",
+    35109,
+    45572,
+    "",
+    45748,
+    "",
+    1,
+    ""
+   ],
+   [
+    "900000005",
+    "RILEY",
+    "",
+    "DEMO",
+    "500 Mock Ct",
+    "",
+    "Bayport",
+    "WA",
+    "98001",
+    28280,
+    41162,
+    "",
+    41183,
+    "",
+    13,
+    "SPI"
+   ]
+  ],
+  "XFER": [
+   [
+    "SSN",
+    "Fund",
+    "Name",
+    "INVPRODID",
+    "Product Name",
+    "Source",
+    "Transfer (-)",
+    "Transfer Share",
+    "From Date",
+    "To Date"
+   ],
+   [
+    "900000001",
+    "FNDAX",
+    "PRACTICE, AVERY",
+    "0",
+    "",
+    "Employee Deferral",
+    -2015,
+    -192.088,
+    45986,
+    45986
+   ],
+   [
+    "900000001",
+    "FNDBX",
+    "PRACTICE, AVERY",
+    "0",
+    "",
+    "Employee Deferral",
+    -5942.43,
+    -603.292,
+    45986,
+    45986
+   ],
+   [
+    "900000001",
+    "FNDAX",
+    "PRACTICE, AVERY",
+    "0",
+    "",
+    "Employee Deferral",
+    -100,
+    -9.532,
+    45986,
+    45986
+   ],
+   [
+    "900000001",
+    "FNDAX",
+    "PRACTICE, AVERY",
+    "0",
+    "",
+    "Roth Deferral",
+    -571.58,
+    -54.488,
+    45986,
+    45986
+   ],
+   [
+    "900000001",
+    "FNDAX",
+    "PRACTICE, AVERY",
+    "0",
+    "",
+    "Match",
+    -97.16,
+    -9.262,
+    45986,
+    45986
+   ],
+   [
+    "900000001",
+    "FNDBX",
+    "PRACTICE, AVERY",
+    "0",
+    "",
+    "Match",
+    -278.88,
+    -28.313,
+    45986,
+    45986
+   ],
+   [
+    "900000001",
+    "FNDAX",
+    "PRACTICE, AVERY",
+    "0",
+    "",
+    "QNEC",
+    0,
+    0,
+    45986,
+    45986
+   ],
+   [
+    "900000002",
+    "FNDCX",
+    "SAMPLE, JORDAN",
+    "0",
+    "",
+    "Employee Deferral",
+    -788.97,
+    -19.592,
+    45986,
+    45986
+   ],
+   [
+    "900000002",
+    "FNDCX",
+    "SAMPLE, JORDAN",
+    "0",
+    "",
+    "Match",
+    -236.63,
+    -5.876,
+    45986,
+    45986
+   ],
+   [
+    "900000003",
+    "FNDCX",
+    "EXAMPLE, CASEY",
+    "0",
+    "",
+    "Employee Deferral",
+    -4255.21,
+    -105.667,
+    45986,
+    45986
+   ],
+   [
+    "900000003",
+    "FNDCX",
+    "EXAMPLE, CASEY",
+    "0",
+    "",
+    "Match",
+    -937.2,
+    -23.273,
+    45986,
+    45986
+   ],
+   [
+    "900000003",
+    "FNDCX",
+    "EXAMPLE, CASEY",
+    "0",
+    "",
+    "QNEC",
+    -42.08,
+    -1.045,
+    45986,
+    45986
+   ],
+   [
+    "900000004",
+    "FNDDX",
+    "TESTER, MORGAN",
+    "0",
+    "",
+    "Employee Deferral",
+    -83.01,
+    -1.9,
+    45986,
+    45986
+   ],
+   [
+    "900000004",
+    "FNDDX",
+    "TESTER, MORGAN",
+    "0",
+    "",
+    "Roth Deferral",
+    -3849.7,
+    -88.114,
+    45986,
+    45986
+   ],
+   [
+    "900000004",
+    "FNDDX",
+    "TESTER, MORGAN",
+    "0",
+    "",
+    "Match",
+    -24.9,
+    -0.57,
+    45986,
+    45986
+   ],
+   [
+    "900000005",
+    "FNDBX",
+    "DEMO, RILEY",
+    "0",
+    "",
+    "Employee Deferral",
+    -15212.29,
+    -432.536,
+    45986,
+    45986
+   ]
+  ],
+  "CONTRIB": [
+   [
+    "SSN",
+    "Name",
+    "Fund ID",
+    "Source Name",
+    "Contributions",
+    "From Date",
+    "To Date"
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "FNDAX",
+    "Employee Deferral",
+    388.1,
+    45658,
+    45987
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "FNDBX",
+    "Employee Deferral",
+    1164.53,
+    45658,
+    45987
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "FNDAX",
+    "Roth Deferral",
+    110.88,
+    45658,
+    45987
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "FNDAX",
+    "Match",
+    14.99,
+    45658,
+    45987
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "FNDBX",
+    "Match",
+    45,
+    45658,
+    45987
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "FNDAX",
+    "QNEC",
+    0,
+    45658,
+    45987
+   ],
+   [
+    "900000002",
+    "SAMPLE, JORDAN",
+    "FNDCX",
+    "Employee Deferral",
+    150,
+    45658,
+    45987
+   ],
+   [
+    "900000002",
+    "SAMPLE, JORDAN",
+    "FNDCX",
+    "Match",
+    45,
+    45658,
+    45987
+   ],
+   [
+    "900000003",
+    "EXAMPLE, CASEY",
+    "FNDCX",
+    "Employee Deferral",
+    999.18,
+    45658,
+    45987
+   ],
+   [
+    "900000003",
+    "EXAMPLE, CASEY",
+    "FNDCX",
+    "Match",
+    299.77,
+    45658,
+    45987
+   ],
+   [
+    "900000003",
+    "EXAMPLE, CASEY",
+    "FNDCX",
+    "QNEC",
+    0,
+    45658,
+    45987
+   ],
+   [
+    "900000004",
+    "TESTER, MORGAN",
+    "FNDDX",
+    "Employee Deferral",
+    81.61,
+    45658,
+    45987
+   ],
+   [
+    "900000004",
+    "TESTER, MORGAN",
+    "FNDDX",
+    "Roth Deferral",
+    504.2,
+    45658,
+    45987
+   ],
+   [
+    "900000004",
+    "TESTER, MORGAN",
+    "FNDDX",
+    "Match",
+    24.49,
+    45658,
+    45987
+   ]
+  ],
+  "VEST": [
+   [
+    "PlanID",
+    "SSN",
+    "First Name",
+    "Last Name",
+    "Source #",
+    "Source Name",
+    "Vesting %"
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000001",
+    "AVERY",
+    "PRACTICE",
+    "2",
+    "Employee Deferral",
+    100
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000001",
+    "AVERY",
+    "PRACTICE",
+    "4",
+    "Roth Deferral",
+    100
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000001",
+    "AVERY",
+    "PRACTICE",
+    "5",
+    "Match",
+    100
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000001",
+    "AVERY",
+    "PRACTICE",
+    "8",
+    "QNEC",
+    100
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000002",
+    "JORDAN",
+    "SAMPLE",
+    "2",
+    "Employee Deferral",
+    100
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000002",
+    "JORDAN",
+    "SAMPLE",
+    "5",
+    "Match",
+    40
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000003",
+    "CASEY",
+    "EXAMPLE",
+    "2",
+    "Employee Deferral",
+    100
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000003",
+    "CASEY",
+    "EXAMPLE",
+    "5",
+    "Match",
+    0
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000003",
+    "CASEY",
+    "EXAMPLE",
+    "8",
+    "QNEC",
+    100
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000004",
+    "MORGAN",
+    "TESTER",
+    "2",
+    "Employee Deferral",
+    100
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000004",
+    "MORGAN",
+    "TESTER",
+    "4",
+    "Roth Deferral",
+    100
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000004",
+    "MORGAN",
+    "TESTER",
+    "5",
+    "Match",
+    60
+   ],
+   [
+    "SAMPLEPLAN",
+    "900000005",
+    "RILEY",
+    "DEMO",
+    "2",
+    "Employee Deferral",
+    100
+   ]
+  ],
+  "ROTH": [
+   [
+    "SSN",
+    "Name",
+    "Initial Roth Tax Year",
+    "Roth Basis Amount"
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY J.",
+    "2021",
+    10534.34
+   ],
+   [
+    "900000002",
+    "SAMPLE, JORDAN",
+    "2018",
+    0
+   ],
+   [
+    "900000004",
+    "TESTER, MORGAN",
+    "2015",
+    -433.54
+   ],
+   [
+    "900000005",
+    "DEMO, RILEY",
+    "2024",
+    1460.94
+   ]
+  ],
+  "ELECT": [
+   [
+    "SSN",
+    "Last Name",
+    "Source",
+    "Fund ID",
+    "Allocation %"
+   ],
+   [
+    "900000001",
+    "PRACTICE",
+    "EE Pre Tax",
+    "FNDAX",
+    25
+   ],
+   [
+    "900000001",
+    "PRACTICE",
+    "EE Pre Tax",
+    "FNDBX",
+    75
+   ],
+   [
+    "900000001",
+    "PRACTICE",
+    "Roth",
+    "FNDAX",
+    100
+   ],
+   [
+    "900000002",
+    "SAMPLE",
+    "EE Pre Tax",
+    "FNDCX",
+    100
+   ],
+   [
+    "900000003",
+    "EXAMPLE",
+    "EE Pre Tax",
+    "FNDCX",
+    60
+   ],
+   [
+    "900000003",
+    "EXAMPLE",
+    "EE Pre Tax",
+    "FNDDX",
+    40
+   ],
+   [
+    "900000004",
+    "TESTER",
+    "EE Pre Tax",
+    "FNDDX",
+    50
+   ],
+   [
+    "900000004",
+    "TESTER",
+    "EE Pre Tax",
+    "FNDAX",
+    50
+   ],
+   [
+    "900000005",
+    "DEMO",
+    "EE Pre Tax",
+    "FNDBX",
+    100
+   ]
+  ],
+  "LOAN": [
+   [
+    "Last Name",
+    "First Name",
+    "SSN",
+    "Original Loan Amt",
+    "Source #",
+    "Source Name",
+    "Source W/D",
+    "Payment Amount",
+    "Interest Rate",
+    "Date of Loan",
+    "Payment Frequency",
+    "Next Pmt Date",
+    "Last Pmt Made",
+    "Total # of Pmts",
+    "Current Balance",
+    "Loan ID",
+    "First Pmt Date",
+    "# of Remaining Pmts",
+    "Loan Type"
+   ],
+   [
+    "PRACTICE",
+    "AVERY",
+    "900000001",
+    11500,
+    "2",
+    "Employee Deferral",
+    5767.01,
+    215.49,
+    9.5,
+    45879,
+    "B",
+    45984,
+    45970,
+    "60",
+    10686.91,
+    "2",
+    45913,
+    "55",
+    "Personal Loan"
+   ],
+   [
+    "PRACTICE",
+    "AVERY",
+    "900000001",
+    11500,
+    "4",
+    "Roth Deferral",
+    3819.2,
+    215.49,
+    9.5,
+    45879,
+    "B",
+    45984,
+    45970,
+    "60",
+    10686.91,
+    "2",
+    45913,
+    "55",
+    "Personal Loan"
+   ],
+   [
+    "PRACTICE",
+    "AVERY",
+    "900000001",
+    11500,
+    "5",
+    "Match",
+    1100.7,
+    215.49,
+    9.5,
+    45879,
+    "B",
+    45984,
+    45970,
+    "60",
+    10686.91,
+    "2",
+    45913,
+    "55",
+    "Personal Loan"
+   ],
+   [
+    "PRACTICE",
+    "AVERY",
+    "900000001",
+    11500,
+    "6",
+    "Profit Sharing",
+    0,
+    215.49,
+    9.5,
+    45879,
+    "B",
+    45984,
+    45970,
+    "60",
+    10686.91,
+    "2",
+    45913,
+    "55",
+    "Personal Loan"
+   ],
+   [
+    "PRACTICE",
+    "AVERY",
+    "900000001",
+    2000,
+    "2",
+    "Employee Deferral",
+    1500,
+    40,
+    8.25,
+    45358,
+    "B",
+    45984,
+    45970,
+    "60",
+    1750,
+    "3",
+    45913,
+    "55",
+    "Personal Loan"
+   ],
+   [
+    "PRACTICE",
+    "AVERY",
+    "900000001",
+    2000,
+    "5",
+    "Match",
+    250,
+    40,
+    8.25,
+    45358,
+    "B",
+    45984,
+    45970,
+    "60",
+    1750,
+    "3",
+    45913,
+    "55",
+    "Personal Loan"
+   ],
+   [
+    "EXAMPLE",
+    "CASEY",
+    "900000003",
+    9800,
+    "2",
+    "Employee Deferral",
+    725.09,
+    92.37,
+    5.25,
+    44420,
+    "B",
+    45984,
+    45970,
+    "60",
+    894.44,
+    "1",
+    45913,
+    "55",
+    "Principal Residence Loan"
+   ],
+   [
+    "EXAMPLE",
+    "CASEY",
+    "900000003",
+    9800,
+    "4",
+    "Roth Deferral",
+    0,
+    92.37,
+    5.25,
+    44420,
+    "B",
+    45984,
+    45970,
+    "60",
+    894.44,
+    "1",
+    45913,
+    "55",
+    "Principal Residence Loan"
+   ],
+   [
+    "EXAMPLE",
+    "CASEY",
+    "900000003",
+    9800,
+    "5",
+    "Match",
+    169.35,
+    92.37,
+    5.25,
+    44420,
+    "B",
+    45984,
+    45970,
+    "60",
+    894.44,
+    "1",
+    45913,
+    "55",
+    "Principal Residence Loan"
+   ],
+   [
+    "TESTER",
+    "MORGAN",
+    "900000004",
+    5000,
+    "2",
+    "Employee Deferral",
+    0,
+    57.55,
+    10.5,
+    43852,
+    "B",
+    45984,
+    45970,
+    "60",
+    0,
+    "1",
+    45913,
+    "55",
+    "Personal Loan"
+   ],
+   [
+    "TESTER",
+    "MORGAN",
+    "900000004",
+    5000,
+    "5",
+    "Match",
+    0,
+    57.55,
+    10.5,
+    43852,
+    "B",
+    45984,
+    45970,
+    "60",
+    0,
+    "1",
+    45913,
+    "55",
+    "Personal Loan"
+   ]
+  ]
+ }
+}

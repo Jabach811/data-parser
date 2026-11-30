@@ -5,7 +5,6 @@
  "sheetOrder": [
   "Title Page",
   "Fund and Source Breakdown",
-  "Balance Export",
   "CONV FILE",
   "Roth Basis",
   "Loan Header",
@@ -203,13 +202,6 @@
     "",
     "Fund and Source Breakdown",
     5,
-    ""
-   ],
-   [
-    "",
-    "",
-    "Balance Export",
-    16,
     ""
    ],
    [
@@ -424,144 +416,6 @@
     ""
    ]
   ],
-  "Balance Export": [
-   [
-    "Case Number",
-    "Region",
-    "SSN",
-    "Source",
-    "Fund",
-    "Total"
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000101",
-    "EE ELECT DEF",
-    "LGCAP",
-    5000.25
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000101",
-    "ER MATCH",
-    "BOND1",
-    1200.1
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000102",
-    "EE ELECT DEF",
-    "LGCAP",
-    6000.25
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000102",
-    "ER MATCH",
-    "BOND1",
-    1300.1
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000103",
-    "EE ELECT DEF",
-    "LGCAP",
-    7000.25
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000103",
-    "ER MATCH",
-    "BOND1",
-    1400.1
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000104",
-    "EE ELECT DEF",
-    "LGCAP",
-    8000.25
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000104",
-    "ER MATCH",
-    "BOND1",
-    1500.1
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000101",
-    "ROTH ELECT DEF",
-    "LGCAP",
-    2500
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000102",
-    "ROLLOVER ROTH",
-    "BOND1",
-    800
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "0",
-    "ER MATCH",
-    "MMKT",
-    431.17
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "0",
-    "EE ELECT DEF",
-    "MMKT",
-    12.03
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "0",
-    "ER MATCH",
-    "MMKT",
-    250
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "0",
-    "EE ELECT DEF",
-    "MMKT",
-    75.5
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000101",
-    "EE ELECT DEF",
-    "SDBA",
-    3200
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "999000103",
-    "ER MATCH",
-    "SDBA",
-    1800.4
-   ]
-  ],
   "CONV FILE": [
    [
     "Case Number",
@@ -650,7 +504,8 @@
     "Outstanding Loan Balance",
     "Default Date",
     "Deemed Amount",
-    "Interest Rate"
+    "Interest Rate",
+    "Final Payment Due Date"
    ],
    [
     "999000101",
@@ -662,7 +517,8 @@
     1000,
     "",
     0,
-    4.25
+    4.25,
+    ""
    ],
    [
     "999000102",
@@ -674,7 +530,8 @@
     2345.67,
     "",
     0,
-    8.75
+    8.75,
+    ""
    ],
    [
     "999000103",
@@ -686,7 +543,8 @@
     1500,
     45550,
     1500,
-    7.5
+    7.5,
+    ""
    ]
   ],
   "Loan Source": [

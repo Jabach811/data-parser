@@ -5,7 +5,6 @@
  "sheetOrder": [
   "Title Page",
   "Fund and Source Breakdown",
-  "Balance Export",
   "CONV FILE",
   "Roth Basis",
   "Special Rollover Breakout",
@@ -307,13 +306,6 @@
    [
     "",
     "",
-    "Balance Export",
-    6,
-    ""
-   ],
-   [
-    "",
-    "",
     "CONV FILE",
     4,
     ""
@@ -434,64 +426,6 @@
     "Fund",
     "Fund Total (4)",
     27560.85
-   ]
-  ],
-  "Balance Export": [
-   [
-    "Case Number",
-    "Region",
-    "SSN",
-    "Source",
-    "Fund",
-    "Total"
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "310000001",
-    "01",
-    "FX3K",
-    12500.25
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "310000001",
-    "01",
-    "7412",
-    3200
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "310000001",
-    "05",
-    "FX3K",
-    1800.5
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "310000002",
-    "01",
-    "0Q7B",
-    9000
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "310000002",
-    "12",
-    "MM2A",
-    650.1
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "310000004",
-    "05",
-    "7412",
-    410
    ]
   ],
   "CONV FILE": [

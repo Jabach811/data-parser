@@ -7,6 +7,21 @@ A plain-language history of the app, newest first. Each update has a version num
 These are in the app now and haven't been given a version number yet.
 
 ### New
+- **Three simple steps.** The app is now laid out as Files, Review and Export. Files is where you load everything and fix anything the app needs from you. Review shows the totals and lets you flip through each sheet. Export gives you a short checklist, then saves the workbook. Settings, What's new and the vendor guide slide in from the side.
+- **TIAA CIT Elections.** Load TIAA's allocation file (ALLOC) and you get a CIT Elections sheet: each person's fund and source, with the allocation as a percent (0.6 shows as 60).
+- **TIAA key file.** The key file now comes through in full: type, code, description and ticker. Source names and fund tickers from it show next to their codes on the Fund and Source Breakdown and on the TIAA tabs.
+- **American Funds loans.** American Funds files now get a Loan Header and a Loan Source sheet. Each loan gets an index, and its money by source is matched to the right loan. A loan marked as deemed gets its last payment date as the default date.
+- **Fidelity Census.** A Census sheet with one row per person: name, dates, employee number, address lines, city, state, zip (with the extra four digits when the file has them) and email.
+- **Fidelity YTD.** YTD now has a column for each source's year-to-date contributions, instead of all the amounts squeezed into one cell.
+- **BPAS Roth Basis.** Roth money now comes from the annual financial file, added up over all years. Roth rollover gets its own column. The first year comes from the Roth first contribution date when the file has one.
+- **BPAS Prior Year.** A Prior Year sheet with last year's hours and pay for each person, wherever the BPAS files have them.
+- **Ameritas Loan Source.** Ameritas now gets a Loan Source sheet, with each loan's money by source and its loan index from the Loan Header. When someone has two open loans, each source is shared between them by the size of each loan.
+- **Ameritas YTD.** A YTD sheet with one row per person and a column for each source's contributions this year. The loan fund is left out.
+- **Alerus YTD.** Alerus now gets a YTD sheet, built from the contributions file. One row per person, with a calendar year and a plan year column for each money type.
+- **ADP Roth rollover without the mapping file.** Load the ADP R957 report with the extract. The app reads the source names from it, so it knows which source is Roth rollover and fills the Roth Rollover column on Roth Basis. A mapping file, if loaded, still wins.
+- **Lincoln Financial.** Lincoln is now a data source. Drop its reports and fixed-width files together and the app picks it up on its own. You get the standard conversion sheets, both loan sheets, Roth Basis and YTD. If the plan gets one dividend for a whole fund, it is shared out by balance and shown on a Dividend sheet.
+- **Insperity.** Insperity is now a data source. Drop the DECON workbook, the valuation summary (RPT-957) and the loan report (RPT-985) together, and the app picks it up on its own. Balances, elections and census come from the DECON workbook, and the app checks them against the valuation summary's conversion amounts. You also get both loan sheets, Prior Year, the loan reports and CIT sheets. The loan sheets come from the DECON workbook's loan lines and its LOAN INVESTMENT fund lines, and the app checks them against the loan report. The census includes the rehire date.
+- **American Trust.** American Trust is now a data source. Drop its report files together (transfer out, YTD contributions, source vesting, Roth tax year, investment elections, loan extract and census) and the app picks it up on its own. Balances come from the transfer-out file, with the amounts turned positive. The app checks them against the wire total and tells you if they don't match. You also get Roth Basis, YTD, Vesting, both loan sheets and CIT Elections. Paid-off loans are left out. Money types show by their number, not their name. If the transfer file has one dividend for a whole fund, it is shared out to everyone in that fund by the size of their balance, added to their balance, and shown on a Dividend sheet.
 - **CUNA.** CUNA is now a data source. Drop the EXPORT file and the T957 report, then pick CUNA as the source. Its files look just like Milliman's, so the app can't tell them apart on its own. Each fund balance is taken straight from the T957. If a person's fund isn't on the T957, the app tells you which ones.
 - **Principal RIS extra tabs.** Some Principal files have tabs set up like Account Value Data but named after the plan's own options. The app now finds them by their columns, whatever they're called. Each one gets its own sheet, named after the tab, with just the SSN, source, fund and balance.
 - **Principal RIS Roth Basis.** Roth money comes from the Gross Contributions tab, "Since Issue" lines only. Roth and Roth rollover go in separate columns, and the first year comes from the Basic Data tab. Everyone with a Roth first contribution date is listed, even with no Roth money yet.
@@ -46,10 +61,24 @@ These are in the app now and haven't been given a version number yet.
 - **Ascensus Deferrals, one row per person.** Each person gets one row, with a column for each money type showing their contribution rate. With a mapping file, the columns use the source names.
 
 ### Better
+- **One balance sheet, not two.** The Balance Export sheet is gone for every vendor. CIT Balances has the same numbers, so it was a repeat.
+- **Loan fund left off CIT Balances.** For every vendor, the loan fund no longer shows up on CIT Balances. Loan money stays on Loan Source.
+- **TIAA loan interest rates as percents.** The Loan Header now shows 8.5 instead of 0.085.
+- **Fidelity Loan Header.** Final Payment Due Date is now filled in from the loan's final payment date.
+- **Fidelity Prior Year removed.** Fidelity no longer gets a Prior Year sheet.
+- **BPAS YTD.** YTD now has a column for each source. When the source file has year-to-date contributions, they come from there.
+- **BPAS loans.** The Loan Header no longer has a Status column. For a defaulted or deemed loan that still has a balance, the default date is the loan inactive date and the deemed amount is the balance. Loan Source now reads the source from the last character of the fund id and splits each loan's balance across its sources so the pieces add up exactly.
+- **Ameritas Roth Basis** shows the first Roth year only, not the full date.
+- **Ameritas CIT Elections** leave out funds with a 0% election.
+- **Alerus loans.** Paid-off loans are left off the Loan Header, and the interest rate reads as a percent (5.25, not 0.05). Loan Source now has the loan index, and each loan's Loan Fund money is split by source, using each loan's share of what the person owes.
+- **Nationwide and American Funds Prior Year.** Each person now gets one Prior Year amount: their money types added together.
+- **Nationwide and American Funds deferrals.** Deferral percents now read as percents. A 5.5% deferral shows 5.5, not 0.055.
+- **Nationwide and American Funds first contribution date.** Roth Basis now shows just the year.
+- **American Funds Deferrals sheet.** American Funds now gets a Deferrals sheet, like Nationwide.
 - **John Hancock Deferrals, trimmed.** When the file has the deferral supplement, the Deferrals sheet shows just the Social Security Number, the deferral and Roth percents, the flat-dollar deferral and the Roth amount. Nothing else.
-- **John Hancock positive totals.** On a discontinuance file the Fund and Source Breakdown, Balance Export and CONV FILE now show balances as positive numbers.
+- **John Hancock positive totals.** On a discontinuance file the Fund and Source Breakdown and CONV FILE now show balances as positive numbers.
 - **John Hancock Loan Header.** The Loan Status column is gone.
-- **Principal in-kind transfers.** Funds moving over in kind now show up in the balance export, the conversion file and the CIT balances. They are marked as in-kind and kept out of the wire amount.
+- **Principal in-kind transfers.** Funds moving over in kind now show up in the conversion file and the CIT balances. They are marked as in-kind and kept out of the wire amount.
 - **Principal dates and interest rates.** Every date now comes out as a real date, including ones written like 1/15/2024. Interest rates are rounded to two decimals.
 - **Principal non-qual deferrals.** The Deferrals sheet is now one line per person. Each kind of pay (base salary, bonus and so on) gets its own column with the person's latest election. If anyone elects a dollar amount instead of a percent, that pay type gets a separate dollar column.
 - **Source hierarchy can go as high as you need.** Column M on the mapping takes any whole number, and two sources can share a number.
@@ -94,9 +123,26 @@ These are in the app now and haven't been given a version number yet.
 - **A shorter DC Summary from the Plan Review Document.** About thirty fields the team doesn't need are left off, such as Plan Number, Plan Year, the compensation details, catch-up contributions and Minimum Loan Amount. What's left is the part you use.
 
 ### Fixed
+- **TIAA CIT Balances.** This sheet came out empty. It now fills from the ACCUM file's transfer amount, by fund code and source.
+- **TIAA SSNs on Prior Year.** Prior Year (and the other automatic TIAA sheets) now fill in the Social Security Number.
+- **Principal SSNs on every sheet.** Some Principal files name the SSN column differently on each tab, leave its header blank, or leave it off and only give an ID number. The app now finds the SSN anyway, and fills it in through the ID number or name when a tab doesn't have one. Loan Source, Prior Year, CIT Balances, CIT Elections and Roth Basis all get SSNs again. The load notes say how each tab's SSNs were found, or list the tab's column names if they couldn't be.
+- **Principal loan dates.** Loan Start Date is found under more names (issue, disbursement, effective, and short forms like "Dt"). The Loan Header now ends with Final Payment Due Date, from the maturity or payoff date. When the loan tabs spell their column names a little differently, the Loan Header is still filled in past the index.
+- **Principal Loan Source.** Each source's amount is the loan balance times that source's split. Source codes and loan index now fill in even when the loan split tab numbers loans differently.
+- **Principal Roth Basis.** Roth Basis shows the amounts, not just the year. Roth money is also found when Gross Contributions has a column per money type instead of a type column. If no Roth is found, the notes list that tab's column names.
+- **BPAS default date.** It was picking up the last payment date. It now uses the loan inactive date.
+- **BPAS loan index.** Loan Source now shows the same loan index as the Loan Header.
+- **Ameritas census, missing address.** When a person has no address on file, their contribution line no longer ends up in the City column. City, state and zip are left blank.
+- **Ameritas Other column.** It now shows one plain number per row, with minuses where the report shows them, instead of amounts with code letters strung together.
+- **Alerus dates.** Dates on every Alerus tab now read MM/DD/YYYY instead of showing as numbers.
+- **CIT Balances for Nationwide and American Funds.** CIT Balances now shows each person's balance. Before, American Funds' came out empty and Nationwide had none.
+- **ADP amounts and percents.** Amounts and percents on the participant, loan and highest-loan-balance records were 100 times too big. They now read right: a deferral of 0600 is 6%. Fund balances were already right and haven't changed.
+- **ADP highest-loan-balance date.** The trade date (for example 2409) now reads as month and year: 09/2024.
+- **ADP Loan Source.** Each line now shows one amount: the original loan amount, less the principal and interest repaid.
+- **ADP Deferrals.** The sheet is now one clean row per person: Before-Tax, After-Tax and Roth deferral percent.
+- **ADP R957 stays ADP.** Loading the ADP R957 report no longer switches the source to Milliman.
 - **John Hancock CIT Balances.** This sheet was switched on but never came out for John Hancock. It now does.
 - **John Hancock Social Security Numbers and loan payments.** Roth Basis and YTD now show each person's Social Security Number, and the Loan Header picks up the last payment from the Loan Summary tab, even when John Hancock words those columns differently.
-- **Principal non-qual Social Security Numbers.** The Deferrals, Balance Export and CIT sheets showed blank Social Security Numbers for the non-qual Principal file. They now come through.
+- **Principal non-qual Social Security Numbers.** The Deferrals and CIT sheets showed blank Social Security Numbers for the non-qual Principal file. They now come through.
 - **Drag and drop after the first files.** You can now drop more files, or a mapping, anywhere on the page after the first set is loaded.
 - **TIAA Indicative dates and zeros.** Contribution dates that showed as numbers like 20261113.00 now show as dates. Values that are all zeros, like no years of service, are left blank.
 - **Dates show as dates.** Dates on the Loan Header and the other sheets showed as long numbers on screen. They now show as normal dates, like 1/15/2024. TIAA dates also come out as real dates in the export, and its empty dates are left blank.
@@ -127,7 +173,7 @@ These are in the app now and haven't been given a version number yet.
 - **The One America summary is recognized as One America.** Its file name looked like an Ameritas file too, so the app couldn't decide and read it the wrong way. It now goes straight to One America.
 - **An Alerus summary added later stays with Alerus.** Adding the Valuation Summary after the other Alerus files used to start a different vendor. It now joins the files already loaded.
 - **The app tells you when it couldn't use your folder.** If the browser won't let the app save into the folder you chose, the files go to Downloads. The export window now says so, where before it didn't mention it.
-- **Ascensus is now checked on a practice file.** A made-up Ascensus conversion file, built from the screens you shared, now runs through the app with every check. It turned up three problems, now fixed. The SSN was blank on Balance Export and both CIT tabs. Deferrals showed after-tax amounts instead of each person's contribution rate. Prior Year had balances run together with semicolons. Deferrals now lists each person's rate by money type. Prior Year now holds only the prior-year columns from the Indicative tab.
+- **Ascensus is now checked on a practice file.** A made-up Ascensus conversion file, built from the screens you shared, now runs through the app with every check. It turned up three problems, now fixed. The SSN was blank on both CIT tabs. Deferrals showed after-tax amounts instead of each person's contribution rate. Prior Year had balances run together with semicolons. Deferrals now lists each person's rate by money type. Prior Year now holds only the prior-year columns from the Indicative tab.
 
 ## Version 1.0 — November 16, 2026
 **Workbook Studio becomes the official team app.**

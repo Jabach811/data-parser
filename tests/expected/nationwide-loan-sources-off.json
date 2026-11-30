@@ -1,6 +1,6 @@
 {
  "detected": "NATIONWIDE",
- "message": "5 parse anomalies — values were not changed, but this file may not be clean.5 × Record shorter than its layout (fields truncated)PR line length 121 < 184 row 1 = \"PR111223333          5.50            0.00            100.00 \"PT line length 595 < 702 row 2 = \"PT111223333                                                 \"LN line length 140 < 378 row 3 = \"LN111223333L0001950.00           2023-02-011000.00          \"Short records by report: PR (1), PT (1), LN (1), LD (2)Save file outlineA text file showing the shape of what you loaded. Every letter is written as A and every digit as 9, so it holds no real names or numbers.",
+ "message": "5 parse anomalies — values were not changed, but this file may not be clean.5 × Record shorter than its layout (fields truncated)PR line length 121 < 184 row 1 = \"PR111223333          0.055           0.00            100.00 \"PT line length 595 < 702 row 2 = \"PT111223333                                                 \"LN line length 140 < 378 row 3 = \"LN111223333L0001950.00           2023-02-011000.00          \"Short records by report: PR (1), PT (1), LN (1), LD (2)Save file outlineA text file showing the shape of what you loaded. Every letter is written as A and every digit as 9, so it holds no real names or numbers.",
  "exportAllowed": true,
  "sheetOrder": [
   "Title Page",
@@ -10,7 +10,6 @@
   "Loan Source",
   "Loan Source Check",
   "YTD",
-  "Prior Year",
   "PT",
   "LN",
   "LD",
@@ -210,13 +209,6 @@
    [
     "",
     "",
-    "Prior Year",
-    1,
-    ""
-   ],
-   [
-    "",
-    "",
     "",
     "",
     ""
@@ -289,7 +281,7 @@
     "AB12345   67890",
     "111223333",
     "",
-    44927,
+    "2023",
     180,
     "",
     "",
@@ -407,20 +399,6 @@
     "",
     "",
     "",
-    "",
-    ""
-   ]
-  ],
-  "Prior Year": [
-   [
-    "Case Number",
-    "Social Security Number",
-    "Prior Year-to-Date Voluntary Money Date Value",
-    "Previous Year-End Balance Amount"
-   ],
-   [
-    "AB12345   67890",
-    "111223333",
     "",
     ""
    ]

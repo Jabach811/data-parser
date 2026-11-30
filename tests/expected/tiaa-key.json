@@ -1,0 +1,732 @@
+{
+ "detected": "TIAA",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "CONV FILE",
+  "Loan Source",
+  "CIT Balances",
+  "ACCUM",
+  "KEY",
+  "LOANFUND",
+  "SRCE1231"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "TIAA",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "ACCUM",
+    "TIAA Accumulations",
+    7,
+    ""
+   ],
+   [
+    "",
+    "KEY",
+    "TIAA Key",
+    12,
+    ""
+   ],
+   [
+    "",
+    "LOANFUND",
+    "TIAA Loan Fund",
+    5,
+    ""
+   ],
+   [
+    "",
+    "SRCE1231",
+    "TIAA Source 12/31",
+    6,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Source",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Balances",
+    7,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "4 files selected",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "Case Number",
+    "Type",
+    "Code",
+    "Name",
+    "Total",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Ticker",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    22094.87,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "CD",
+    "SMPSX",
+    20709.05
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "C",
+    "ROLLOVER",
+    999.01,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "AB",
+    "SMPBX",
+    2647.33
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "B",
+    "EMPLOYER MATCH",
+    262.5,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (2)",
+    "",
+    23356.38
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Source Total (3)",
+    "",
+    23356.38,
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "CD",
+    "",
+    20709.05,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "AB",
+    "",
+    2647.33,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Loan Source": [
+   [
+    "Social Security Number",
+    "Loan Index",
+    "Source Code",
+    "Loan Balance"
+   ],
+   [
+    "999000001",
+    "",
+    "A",
+    2000
+   ],
+   [
+    "999000001",
+    "",
+    "B",
+    1200.45
+   ],
+   [
+    "999000003",
+    "",
+    "A",
+    1500
+   ]
+  ],
+  "CIT Balances": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source ID",
+    "Fund ID",
+    "Amount"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000001",
+    "A",
+    "AB",
+    1102.99
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000001",
+    "B",
+    "AB",
+    250.5
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000001",
+    "A",
+    "CD",
+    18250.75
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000002",
+    "A",
+    "AB",
+    1281.84
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000002",
+    "C",
+    "CD",
+    999.01
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000003",
+    "A",
+    "CD",
+    1459.29
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000003",
+    "B",
+    "AB",
+    12
+   ]
+  ],
+  "ACCUM": [
+   [
+    "PLAN",
+    "PARTICIPANT",
+    "SUBPLAN",
+    "SOURCE",
+    "SOURCE NAME",
+    "FUND",
+    "TICKER",
+    "FULL",
+    "FULLSHR",
+    "SCHG",
+    "XFER",
+    "TIAASHR"
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    "AB",
+    "SMPBX",
+    1102.99,
+    41.2,
+    0,
+    1102.99,
+    0
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "B",
+    "EMPLOYER MATCH",
+    "AB",
+    "SMPBX",
+    250.5,
+    9.4,
+    0,
+    250.5,
+    0
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    "CD",
+    "SMPSX",
+    18250.75,
+    612.3,
+    0,
+    18250.75,
+    0
+   ],
+   [
+    "999999",
+    "999000002",
+    "AB1234",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    "AB",
+    "SMPBX",
+    1281.84,
+    47.9,
+    0,
+    1281.84,
+    0
+   ],
+   [
+    "999999",
+    "999000002",
+    "AB1234",
+    "C",
+    "ROLLOVER",
+    "CD",
+    "SMPSX",
+    999.01,
+    33.5,
+    0,
+    999.01,
+    0
+   ],
+   [
+    "999999",
+    "999000003",
+    "AB1234",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    "CD",
+    "SMPSX",
+    1459.29,
+    48.9,
+    0,
+    1459.29,
+    0
+   ],
+   [
+    "999999",
+    "999000003",
+    "AB1234",
+    "B",
+    "EMPLOYER MATCH",
+    "AB",
+    "SMPBX",
+    12,
+    0.45,
+    0,
+    12,
+    0
+   ]
+  ],
+  "KEY": [
+   [
+    "TYPE",
+    "CODE",
+    "DESCRIPTION",
+    "TICKER"
+   ],
+   [
+    "EMPSTAT",
+    "A",
+    "ACTIVE",
+    ""
+   ],
+   [
+    "EMPSTAT",
+    "T",
+    "TERMINATED",
+    ""
+   ],
+   [
+    "GENDER",
+    "0",
+    "UNKNOWN",
+    ""
+   ],
+   [
+    "PAYFREQ",
+    "4",
+    "MONTHLY",
+    ""
+   ],
+   [
+    "SOURCE",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    ""
+   ],
+   [
+    "SOURCE",
+    "B",
+    "EMPLOYER MATCH",
+    ""
+   ],
+   [
+    "SOURCE",
+    "C",
+    "ROLLOVER",
+    ""
+   ],
+   [
+    "SOURCE",
+    "1",
+    "SAMPLE 457B EMPLOYER",
+    ""
+   ],
+   [
+    "STATUS",
+    "00",
+    "ACTIVE AND ELIGIBLE",
+    ""
+   ],
+   [
+    "STATUS",
+    "02",
+    "REHIRE; PRIOR TERMINATION",
+    ""
+   ],
+   [
+    "FUND",
+    "AB",
+    "SAMPLE BALANCED FUND",
+    "SMPBX"
+   ],
+   [
+    "FUND",
+    "CD*",
+    "SAMPLE STABLE VALUE FUND",
+    "SMPSX"
+   ]
+  ],
+  "LOANFUND": [
+   [
+    "PLAN",
+    "PART",
+    "SUB PLAN",
+    "NAME",
+    "LOAN NUM",
+    "SOURCE",
+    "SOURCE NAME",
+    "BALANCE"
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "SAMPLE, ALEX",
+    "001",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    2000
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "SAMPLE, ALEX",
+    "001",
+    "B",
+    "EMPLOYER MATCH",
+    1000
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "SAMPLE, ALEX",
+    "001",
+    "B",
+    "EMPLOYER MATCH",
+    200.45
+   ],
+   [
+    "999999",
+    "999000002",
+    "AB1234",
+    "TESTER, JORDAN",
+    "002",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    0
+   ],
+   [
+    "999999",
+    "999000003",
+    "AB1234",
+    "EXAMPLE, CASEY",
+    "001",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    1500
+   ]
+  ],
+  "SRCE1231": [
+   [
+    "PLAN",
+    "PARTICIPANT",
+    "SUB PLAN",
+    "SOURCE",
+    "SOURCE NAME",
+    "BALANCE"
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    19353.74
+   ],
+   [
+    "999999",
+    "999000001",
+    "AB1234",
+    "B",
+    "EMPLOYER MATCH",
+    250.5
+   ],
+   [
+    "999999",
+    "999000002",
+    "AB1234",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    1281.84
+   ],
+   [
+    "999999",
+    "999000002",
+    "AB1234",
+    "C",
+    "ROLLOVER",
+    999.01
+   ],
+   [
+    "999999",
+    "999000003",
+    "AB1234",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    1459.29
+   ],
+   [
+    "999999",
+    "999000003",
+    "AB1234",
+    "B",
+    "EMPLOYER MATCH",
+    12
+   ]
+  ]
+ }
+}

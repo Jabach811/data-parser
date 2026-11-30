@@ -5,7 +5,6 @@
  "sheetOrder": [
   "Title Page",
   "Fund and Source Breakdown",
-  "Balance Export",
   "CONV FILE",
   "Deferrals",
   "Roth Basis",
@@ -207,13 +206,6 @@
    [
     "",
     "",
-    "Balance Export",
-    2,
-    ""
-   ],
-   [
-    "",
-    "",
     "CONV FILE",
     2,
     ""
@@ -382,32 +374,6 @@
     "Fund",
     "Fund Total (2)",
     950
-   ]
-  ],
-  "Balance Export": [
-   [
-    "Case Number",
-    "Region",
-    "SSN",
-    "Source",
-    "Fund",
-    "Total"
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "111223333",
-    "ER",
-    "FND01",
-    600
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "111223333",
-    "EE",
-    "FND02",
-    350
    ]
   ],
   "CONV FILE": [

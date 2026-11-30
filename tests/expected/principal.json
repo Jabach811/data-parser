@@ -5,7 +5,6 @@
  "sheetOrder": [
   "Title Page",
   "Fund and Source Breakdown",
-  "Balance Export",
   "CONV FILE",
   "CIT Balances",
   "ACCTVAL"
@@ -148,13 +147,6 @@
    [
     "",
     "",
-    "Balance Export",
-    2,
-    ""
-   ],
-   [
-    "",
-    "",
     "CONV FILE",
     2,
     ""
@@ -246,32 +238,6 @@
     "Fund",
     "Fund Total (2)",
     2000
-   ]
-  ],
-  "Balance Export": [
-   [
-    "Case Number",
-    "Region",
-    "SSN",
-    "Source",
-    "Fund",
-    "Total"
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "111223333",
-    "",
-    "Investment A",
-    1250
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "111223333",
-    "",
-    "Investment B",
-    750
    ]
   ],
   "CONV FILE": [

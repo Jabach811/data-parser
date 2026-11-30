@@ -26,7 +26,7 @@ const M = (p) => path.join(ROOT, "Test Samples", "Mapping Files", p);
   console.log("comparisonStatus:", await page.getAttribute("#comparisonStatus", "class"), (await page.textContent("#comparisonStatus")).trim().slice(0, 200));
   console.log("vpHold hidden:", await page.$eval("#vpHold", (e) => e.hidden), (await page.textContent("#vpHold")).trim().slice(0, 200));
   console.log("export disabled:", await page.$eval("#exportWorkbookBtn", (e) => e.disabled));
-  await page.click("#exportWorkbookBtn");
+  await page.$eval("#exportWorkbookBtn", (b) => b.click());
   await page.waitForTimeout(800);
   const conv = await page.$("#dpcConvDialog[open]");
   console.log("conv open:", !!conv);

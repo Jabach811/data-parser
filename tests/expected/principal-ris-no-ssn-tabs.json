@@ -1,0 +1,1024 @@
+{
+ "detected": "PRINCIPAL",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "CONV FILE",
+  "Roth Basis",
+  "Loan Header",
+  "Loan Source",
+  "Prior Year",
+  "CIT Balances",
+  "CIT Elections",
+  "ACCTVAL",
+  "BASIC",
+  "ACTIVE",
+  "LOAN",
+  "LOANSPLIT",
+  "ELECT",
+  "GROSS"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "PRINCIPAL",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "ACCTVAL",
+    "Principal Balances",
+    8,
+    ""
+   ],
+   [
+    "",
+    "BASIC",
+    "Principal Basic Data",
+    4,
+    ""
+   ],
+   [
+    "",
+    "ACTIVE",
+    "Principal Active Member Data",
+    4,
+    ""
+   ],
+   [
+    "",
+    "LOAN",
+    "Principal Loan Data",
+    3,
+    ""
+   ],
+   [
+    "",
+    "LOANSPLIT",
+    "Principal Loan Split",
+    4,
+    ""
+   ],
+   [
+    "",
+    "ELECT",
+    "Principal Investment Election",
+    8,
+    ""
+   ],
+   [
+    "",
+    "GROSS",
+    "Principal Gross Contributions",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Roth Basis",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Header",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Source",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Prior Year",
+    4,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Balances",
+    8,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Elections",
+    8,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "1-99999 Principal RIS No SSN Tabs.xlsx",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "Case Number",
+    "Type",
+    "Code",
+    "Total",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "EE ELECT DEF",
+    26001,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "LGCAP",
+    26001
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "ROTH ELECT DEF",
+    5400.4,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "BOND1",
+    5400.4
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Source Total (2)",
+    31401.4,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (2)",
+    31401.4
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "LGCAP",
+    "",
+    26001,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "BOND1",
+    "",
+    5400.4,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Roth Basis": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Roth Contribution",
+    "Roth Rollover",
+    "First Year Contributions"
+   ],
+   [
+    "AB12345   67890",
+    "999000101",
+    2210.55,
+    "",
+    "2021"
+   ],
+   [
+    "AB12345   67890",
+    "999000102",
+    120.4,
+    750,
+    "2021"
+   ],
+   [
+    "AB12345   67890",
+    "999000103",
+    "",
+    "",
+    "2021"
+   ],
+   [
+    "AB12345   67890",
+    "012345678",
+    "",
+    "",
+    "2021"
+   ]
+  ],
+  "Loan Header": [
+   [
+    "Social Security Number",
+    "Index",
+    "Loan Amount",
+    "Loan Start Date",
+    "Loan Frequency",
+    "Payment",
+    "Outstanding Loan Balance",
+    "Default Date",
+    "Deemed Amount",
+    "Interest Rate",
+    "Final Payment Due Date"
+   ],
+   [
+    "999000101",
+    1,
+    5000,
+    45000,
+    "Bi-Weekly",
+    98.41,
+    1000,
+    "",
+    0,
+    4.25,
+    46827
+   ],
+   [
+    "999000102",
+    2,
+    3000,
+    45444,
+    "Monthly",
+    120,
+    2345.67,
+    "",
+    0,
+    8.75,
+    47270
+   ],
+   [
+    "012345678",
+    3,
+    4000,
+    45667,
+    "Bi-Weekly",
+    80,
+    3210.55,
+    "",
+    0,
+    6,
+    47493
+   ]
+  ],
+  "Loan Source": [
+   [
+    "Social Security Number",
+    "Index",
+    "Source Code",
+    "Loan Balance"
+   ],
+   [
+    "999000101",
+    1,
+    "EE ELECT DEF",
+    500
+   ],
+   [
+    "999000101",
+    1,
+    "ROTH ELECT DEF",
+    500
+   ],
+   [
+    "999000102",
+    2,
+    "EE ELECT DEF",
+    2345.67
+   ],
+   [
+    "012345678",
+    3,
+    "EE ELECT DEF",
+    3210.55
+   ]
+  ],
+  "Prior Year": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Prior Year Compensation"
+   ],
+   [
+    "AB12345   67890",
+    "999000101",
+    "52000"
+   ],
+   [
+    "AB12345   67890",
+    "999000102",
+    "54500"
+   ],
+   [
+    "AB12345   67890",
+    "999000103",
+    "57000"
+   ],
+   [
+    "AB12345   67890",
+    "012345678",
+    "59500"
+   ]
+  ],
+  "CIT Balances": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source ID",
+    "Fund ID",
+    "Amount"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000101",
+    "EE ELECT DEF",
+    "LGCAP",
+    5000.25
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000101",
+    "ROTH ELECT DEF",
+    "BOND1",
+    1200.1
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000102",
+    "EE ELECT DEF",
+    "LGCAP",
+    6000.25
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000102",
+    "ROTH ELECT DEF",
+    "BOND1",
+    1300.1
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000103",
+    "EE ELECT DEF",
+    "LGCAP",
+    7000.25
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "999000103",
+    "ROTH ELECT DEF",
+    "BOND1",
+    1400.1
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "012345678",
+    "EE ELECT DEF",
+    "LGCAP",
+    8000.25
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "012345678",
+    "ROTH ELECT DEF",
+    "BOND1",
+    1500.1
+   ]
+  ],
+  "CIT Elections": [
+   [
+    "Social Security Number",
+    "Fund",
+    "Source",
+    "Percentage",
+    "Default Indicator"
+   ],
+   [
+    "999000101",
+    "LGCAP",
+    "EE ELECT DEF",
+    60,
+    "N"
+   ],
+   [
+    "999000101",
+    "BOND1",
+    "EE ELECT DEF",
+    40,
+    "N"
+   ],
+   [
+    "999000102",
+    "LGCAP",
+    "EE ELECT DEF",
+    60,
+    "N"
+   ],
+   [
+    "999000102",
+    "BOND1",
+    "EE ELECT DEF",
+    40,
+    "N"
+   ],
+   [
+    "999000103",
+    "LGCAP",
+    "EE ELECT DEF",
+    60,
+    "N"
+   ],
+   [
+    "999000103",
+    "BOND1",
+    "EE ELECT DEF",
+    40,
+    "N"
+   ],
+   [
+    "012345678",
+    "LGCAP",
+    "EE ELECT DEF",
+    60,
+    "N"
+   ],
+   [
+    "012345678",
+    "BOND1",
+    "EE ELECT DEF",
+    40,
+    "N"
+   ]
+  ],
+  "ACCTVAL": [
+   [
+    "SSN",
+    "ID Number",
+    "Name",
+    "Contribution ID",
+    "Investment",
+    "Units",
+    "End Balance"
+   ],
+   [
+    "999000101",
+    "1001",
+    "Sample, Alex",
+    "EE ELECT DEF",
+    "LGCAP",
+    10,
+    5000.25
+   ],
+   [
+    "999000101",
+    "1001",
+    "Sample, Alex",
+    "ROTH ELECT DEF",
+    "BOND1",
+    5,
+    1200.1
+   ],
+   [
+    "999000102",
+    "1002",
+    "Tester, Jordan",
+    "EE ELECT DEF",
+    "LGCAP",
+    11,
+    6000.25
+   ],
+   [
+    "999000102",
+    "1002",
+    "Tester, Jordan",
+    "ROTH ELECT DEF",
+    "BOND1",
+    6,
+    1300.1
+   ],
+   [
+    "999000103",
+    "1003",
+    "Example, Casey",
+    "EE ELECT DEF",
+    "LGCAP",
+    12,
+    7000.25
+   ],
+   [
+    "999000103",
+    "1003",
+    "Example, Casey",
+    "ROTH ELECT DEF",
+    "BOND1",
+    7,
+    1400.1
+   ],
+   [
+    "012345678",
+    "1004",
+    "Placeholder, Riley",
+    "EE ELECT DEF",
+    "LGCAP",
+    13,
+    8000.25
+   ],
+   [
+    "012345678",
+    "1004",
+    "Placeholder, Riley",
+    "ROTH ELECT DEF",
+    "BOND1",
+    8,
+    1500.1
+   ]
+  ],
+  "BASIC": [
+   [
+    "ID Number",
+    "Name",
+    "SSN",
+    "Birth Date",
+    "Roth 1st Contribution Date"
+   ],
+   [
+    "1001",
+    "Sample, Alex",
+    "999000101",
+    29294,
+    44197
+   ],
+   [
+    "1002",
+    "Tester, Jordan",
+    "999000102",
+    29794,
+    44297
+   ],
+   [
+    "1003",
+    "Example, Casey",
+    "999000103",
+    30294,
+    44397
+   ],
+   [
+    "1004",
+    "Placeholder, Riley",
+    "012345678",
+    30794,
+    44497
+   ]
+  ],
+  "ACTIVE": [
+   [
+    "SSN",
+    "ID Number",
+    "Name",
+    "Hire Date",
+    "Status",
+    "Prior Year Compensation"
+   ],
+   [
+    "999000101",
+    "1001",
+    "Sample, Alex",
+    40000,
+    "Active",
+    "52000"
+   ],
+   [
+    "999000102",
+    "1002",
+    "Tester, Jordan",
+    40300,
+    "Active",
+    "54500"
+   ],
+   [
+    "999000103",
+    "1003",
+    "Example, Casey",
+    40600,
+    "Active",
+    "57000"
+   ],
+   [
+    "012345678",
+    "1004",
+    "Placeholder, Riley",
+    40900,
+    "Active",
+    "59500"
+   ]
+  ],
+  "LOAN": [
+   [
+    "ID Number",
+    "Name",
+    "SSN",
+    "Loan ID",
+    "Loan Amount",
+    "Loan Start Date",
+    "Loan Frequency",
+    "Payment",
+    "Outstanding Loan Balance",
+    "Interest Rate",
+    "Final Payment Due Date"
+   ],
+   [
+    "1001",
+    "Sample, Alex",
+    "999000101",
+    "1",
+    5000,
+    45000,
+    "Bi-Weekly",
+    98.41,
+    1000,
+    4.25,
+    46827
+   ],
+   [
+    "1002",
+    "Tester, Jordan",
+    "999000102",
+    "1",
+    3000,
+    45444,
+    "Monthly",
+    120,
+    2345.67,
+    8.75,
+    47270
+   ],
+   [
+    "1004",
+    "Placeholder, Riley",
+    "012345678",
+    "1",
+    4000,
+    45667,
+    "Bi-Weekly",
+    80,
+    3210.55,
+    6,
+    47493
+   ]
+  ],
+  "LOANSPLIT": [
+   [
+    "SSN",
+    "ID Number",
+    "Loan ID",
+    "Contribution Code",
+    "Loan Contribution Percent"
+   ],
+   [
+    "999000101",
+    "1001",
+    "0001",
+    "EE ELECT DEF",
+    50
+   ],
+   [
+    "999000101",
+    "1001",
+    "0001",
+    "ROTH ELECT DEF",
+    50
+   ],
+   [
+    "999000102",
+    "1002",
+    "0001",
+    "EE ELECT DEF",
+    100
+   ],
+   [
+    "012345678",
+    "1004",
+    "0001",
+    "EE ELECT DEF",
+    100
+   ]
+  ],
+  "ELECT": [
+   [
+    "ID Number",
+    "Name",
+    "SSN",
+    "Money Type",
+    "Investment",
+    "Investment Percent"
+   ],
+   [
+    "1001",
+    "Sample, Alex",
+    "999000101",
+    "EE ELECT DEF",
+    "LGCAP",
+    60
+   ],
+   [
+    "1001",
+    "Sample, Alex",
+    "999000101",
+    "EE ELECT DEF",
+    "BOND1",
+    40
+   ],
+   [
+    "1002",
+    "Tester, Jordan",
+    "999000102",
+    "EE ELECT DEF",
+    "LGCAP",
+    60
+   ],
+   [
+    "1002",
+    "Tester, Jordan",
+    "999000102",
+    "EE ELECT DEF",
+    "BOND1",
+    40
+   ],
+   [
+    "1003",
+    "Example, Casey",
+    "999000103",
+    "EE ELECT DEF",
+    "LGCAP",
+    60
+   ],
+   [
+    "1003",
+    "Example, Casey",
+    "999000103",
+    "EE ELECT DEF",
+    "BOND1",
+    40
+   ],
+   [
+    "1004",
+    "Placeholder, Riley",
+    "012345678",
+    "EE ELECT DEF",
+    "LGCAP",
+    60
+   ],
+   [
+    "1004",
+    "Placeholder, Riley",
+    "012345678",
+    "EE ELECT DEF",
+    "BOND1",
+    40
+   ]
+  ],
+  "GROSS": [
+   [
+    "SSN",
+    "ID Number",
+    "Name",
+    "Period",
+    "EE Elect Def",
+    "Roth Elect Def",
+    "Roth Rollover"
+   ],
+   [
+    "999000101",
+    "1001",
+    "Sample, Alex",
+    "Since Issue",
+    "9000",
+    "2210.55",
+    "0"
+   ],
+   [
+    "999000101",
+    "1001",
+    "Sample, Alex",
+    "Plan Year",
+    "600",
+    "300",
+    "0"
+   ],
+   [
+    "999000102",
+    "1002",
+    "Tester, Jordan",
+    "Since Issue",
+    "4000",
+    "120.4",
+    "750"
+   ],
+   [
+    "999000103",
+    "1003",
+    "Example, Casey",
+    "Since Issue",
+    "4000",
+    "0",
+    "0"
+   ]
+  ]
+ }
+}

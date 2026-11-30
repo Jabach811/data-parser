@@ -7,19 +7,15 @@ module.exports = async function checkCaseOverview(browser, root) {
   const page = await browser.newPage({ acceptDownloads: true });
   try {
     await page.goto(pathToFileURL(path.join(root, "Workbook Studio.html")).href);
-    const saveSummary = page.locator("#case-save-summary");
-    assert(await saveSummary.isHidden());
     await page.fill("#planNameInput", "Practice handoff");
     await page.setInputFiles("#fileInput", path.join(root, "Test Samples/Vendor Files/fidelity/FIDELITY_special_rollover_mock.txt"));
-    await saveSummary.waitFor({ state: "visible" });
-    await page.locator(".case-nav [data-ms-target=mapping]").click();
+    await page.waitForSelector('#loadingBox[data-loading-state="complete"]', { state: "attached" });
     // Supply a corrupt workbook in memory so this test does not rely on a local mapping-file collection.
     await page.setInputFiles("#mappingFileInput", { name: "broken.xlsx", mimeType: "application/octet-stream", buffer: Buffer.from("invalid workbook") });
-    await page.locator("#mappingValidationPanel .mp-header-status", { hasText: "Not Validated" }).waitFor();
-    await page.locator(".case-nav [data-ms-target=overview]").click();
-    assert.equal(await page.locator("#case-overview-title").innerText(), "Practice handoff");
-    const decision = page.locator(".case-review-item", { hasText: "Mapping review" });
-    assert.match(await decision.innerText(), /mapping invalid/i);
+    await page.locator("#mappingValidationPanel .mp-header-status", { hasText: "Not Validated" }).waitFor({ state: "attached" });
+    await page.locator("[data-ts-step=export]").click();
+    assert.match(await page.locator(".ts-checklist [data-ck=mapping]").innerText(), /not validated|invalid/i);
+    const saveSummary = page.locator(".ts-checklist .ts-save-summary");
     const [download] = await Promise.all([page.waitForEvent("download"), saveSummary.click()]);
     const text = await fs.readFile(await download.path(), "utf8");
     assert.match(text, /Plan: Practice handoff/);

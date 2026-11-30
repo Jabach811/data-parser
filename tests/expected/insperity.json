@@ -1,0 +1,2328 @@
+{
+ "detected": "Insperity",
+ "message": "",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "CONV FILE",
+  "Loan Header",
+  "Loan Source",
+  "CIT Balances",
+  "CIT Elections",
+  "BAL",
+  "ELECT",
+  "LOAN_HEADER",
+  "LOAN_SOURCE",
+  "CENSUS",
+  "PF",
+  "LN",
+  "FUNDS",
+  "SOURCES",
+  "PRIORYR",
+  "R985",
+  "R985AMORT"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "Insperity",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "BAL",
+    "Fund Balance",
+    12,
+    ""
+   ],
+   [
+    "",
+    "ELECT",
+    "Investment Elections",
+    14,
+    ""
+   ],
+   [
+    "",
+    "LOAN_HEADER",
+    "Loan Header",
+    2,
+    ""
+   ],
+   [
+    "",
+    "LOAN_SOURCE",
+    "Loan Source",
+    3,
+    ""
+   ],
+   [
+    "",
+    "CENSUS",
+    "Census",
+    5,
+    ""
+   ],
+   [
+    "",
+    "PF",
+    "DECON Fund Lines",
+    17,
+    ""
+   ],
+   [
+    "",
+    "LN",
+    "DECON Loan Lines",
+    3,
+    ""
+   ],
+   [
+    "",
+    "FUNDS",
+    "Funds",
+    6,
+    ""
+   ],
+   [
+    "",
+    "SOURCES",
+    "Sources",
+    6,
+    ""
+   ],
+   [
+    "",
+    "PRIORYR",
+    "957 Prior Year Balances",
+    5,
+    ""
+   ],
+   [
+    "",
+    "R985",
+    "985 Loan Detail",
+    2,
+    ""
+   ],
+   [
+    "",
+    "R985AMORT",
+    "985 Amortization Schedule",
+    46,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    6,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    5,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Header",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Source",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Balances",
+    12,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Elections",
+    14,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "3 files selected",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "Case Number",
+    "Type",
+    "Code",
+    "Total",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "A",
+    46921.07,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "6F",
+    19252.7
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "3",
+    9462.63,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "6D",
+    18624.19
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "C",
+    5038.23,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "XP",
+    15492.2
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "R",
+    3854.36,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "06",
+    6073.74
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Source Total (4)",
+    65276.29,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "CR",
+    5833.46
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (5)",
+    65276.29
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "6F",
+    "",
+    19252.7,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "6D",
+    "",
+    18624.19,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "XP",
+    "",
+    15492.2,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "06",
+    "",
+    6073.74,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "CR",
+    "",
+    5833.46,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Loan Header": [
+   [
+    "Social Security Number",
+    "Loan Index",
+    "Loan Amount",
+    "Loan Start Date",
+    "Loan Frequency",
+    "Payment",
+    "Outstanding Loan Balance",
+    "Status",
+    "Default Date",
+    "Deemed Amount",
+    "Interest Rate",
+    "Final Payoff Date"
+   ],
+   [
+    "900000001",
+    1,
+    2400,
+    45457,
+    "Bi-Weekly",
+    61.2,
+    1187.62,
+    "Active",
+    "",
+    0,
+    8.25,
+    45919
+   ],
+   [
+    "900000002",
+    2,
+    1500,
+    45702,
+    "Bi-Weekly",
+    62.9,
+    1500,
+    "Active",
+    "",
+    0,
+    8.5,
+    46066
+   ]
+  ],
+  "Loan Source": [
+   [
+    "Social Security Number",
+    "Loan Index",
+    "Source Code",
+    "Loan Balance"
+   ],
+   [
+    "900000001",
+    1,
+    "A",
+    987.62
+   ],
+   [
+    "900000001",
+    1,
+    "R",
+    200
+   ],
+   [
+    "900000002",
+    2,
+    "A",
+    1500
+   ]
+  ],
+  "CIT Balances": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source ID",
+    "Fund ID",
+    "Amount"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000001",
+    "A",
+    "6D",
+    2531.07
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000001",
+    "A",
+    "6F",
+    14021.2
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000001",
+    "C",
+    "6D",
+    5038.23
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000001",
+    "R",
+    "06",
+    1450.63
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000002",
+    "A",
+    "6F",
+    4312.15
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000003",
+    "A",
+    "XP",
+    6029.57
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000003",
+    "A",
+    "CR",
+    5833.46
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000003",
+    "3",
+    "XP",
+    9462.63
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000004",
+    "A",
+    "6D",
+    8651.16
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000004",
+    "A",
+    "06",
+    4623.11
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000004",
+    "R",
+    "6D",
+    2403.73
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "900000005",
+    "A",
+    "6F",
+    919.35
+   ]
+  ],
+  "CIT Elections": [
+   [
+    "Social Security Number",
+    "Fund",
+    "Source",
+    "Percentage",
+    "Default Indicator"
+   ],
+   [
+    "900000001",
+    "6D",
+    "A",
+    15,
+    "N"
+   ],
+   [
+    "900000001",
+    "6F",
+    "A",
+    85,
+    "N"
+   ],
+   [
+    "900000001",
+    "6D",
+    "C",
+    100,
+    "N"
+   ],
+   [
+    "900000001",
+    "06",
+    "R",
+    100,
+    "N"
+   ],
+   [
+    "900000002",
+    "6F",
+    "A",
+    100,
+    "N"
+   ],
+   [
+    "900000003",
+    "XP",
+    "A",
+    50,
+    "N"
+   ],
+   [
+    "900000003",
+    "CR",
+    "A",
+    50,
+    "N"
+   ],
+   [
+    "900000003",
+    "XP",
+    "3",
+    100,
+    "N"
+   ],
+   [
+    "900000004",
+    "6D",
+    "A",
+    65,
+    "N"
+   ],
+   [
+    "900000004",
+    "06",
+    "A",
+    35,
+    "N"
+   ],
+   [
+    "900000004",
+    "6D",
+    "R",
+    100,
+    "N"
+   ],
+   [
+    "900000004",
+    "07",
+    "C",
+    100,
+    "N"
+   ],
+   [
+    "900000005",
+    "6F",
+    "A",
+    95,
+    "N"
+   ],
+   [
+    "900000005",
+    "06",
+    "A",
+    5,
+    "N"
+   ]
+  ],
+  "BAL": [
+   [
+    "SSN",
+    "Name",
+    "Fund",
+    "Fund Name",
+    "Ticker",
+    "Source",
+    "Source Name",
+    "Units",
+    "Balance"
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "6D",
+    "SAMPLE GLOBAL INDEX FUND",
+    "SMPGX",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    48.2936,
+    2531.07
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "6F",
+    "SAMPLE TARGET RETIRE 2050 FUND",
+    "SMPTX",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    449.1095,
+    14021.2
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "6D",
+    "SAMPLE GLOBAL INDEX FUND",
+    "SMPGX",
+    "C",
+    "EMPLOYER MATCH",
+    96.1311,
+    5038.23
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "06",
+    "SAMPLE BOND INDEX FUND",
+    "NONO1",
+    "R",
+    "ROTH DEFERRAL",
+    145.063,
+    1450.63
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "6F",
+    "SAMPLE TARGET RETIRE 2050 FUND",
+    "SMPTX",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    138.1214,
+    4312.15
+   ],
+   [
+    "900000003",
+    "PLACEHOLDER, QUINN",
+    "XP",
+    "SAMPLE STABLE VALUE FUND",
+    "SMPSX",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    6029.57,
+    6029.57
+   ],
+   [
+    "900000003",
+    "PLACEHOLDER, QUINN",
+    "CR",
+    "SAMPLE REAL ESTATE FUND",
+    "NONO2",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    311.1179,
+    5833.46
+   ],
+   [
+    "900000003",
+    "PLACEHOLDER, QUINN",
+    "XP",
+    "SAMPLE STABLE VALUE FUND",
+    "SMPSX",
+    "3",
+    "ROLLOVER",
+    9462.63,
+    9462.63
+   ],
+   [
+    "900000004",
+    "FICTION, DREW",
+    "6D",
+    "SAMPLE GLOBAL INDEX FUND",
+    "SMPGX",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    165.067,
+    8651.16
+   ],
+   [
+    "900000004",
+    "FICTION, DREW",
+    "06",
+    "SAMPLE BOND INDEX FUND",
+    "NONO1",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    462.311,
+    4623.11
+   ],
+   [
+    "900000004",
+    "FICTION, DREW",
+    "6D",
+    "SAMPLE GLOBAL INDEX FUND",
+    "SMPGX",
+    "R",
+    "ROTH DEFERRAL",
+    45.864,
+    2403.73
+   ],
+   [
+    "900000005",
+    "EXAMPLE, ROWAN",
+    "6F",
+    "SAMPLE TARGET RETIRE 2050 FUND",
+    "SMPTX",
+    "A",
+    "EMPLOYEE PRE-TAX",
+    29.4475,
+    919.35
+   ]
+  ],
+  "ELECT": [
+   [
+    "SSN",
+    "Name",
+    "Source",
+    "Fund ID",
+    "Allocation %"
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "A",
+    "6D",
+    15
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "A",
+    "6F",
+    85
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "C",
+    "6D",
+    100
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "R",
+    "06",
+    100
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "A",
+    "6F",
+    100
+   ],
+   [
+    "900000003",
+    "PLACEHOLDER, QUINN",
+    "A",
+    "XP",
+    50
+   ],
+   [
+    "900000003",
+    "PLACEHOLDER, QUINN",
+    "A",
+    "CR",
+    50
+   ],
+   [
+    "900000003",
+    "PLACEHOLDER, QUINN",
+    "3",
+    "XP",
+    100
+   ],
+   [
+    "900000004",
+    "FICTION, DREW",
+    "A",
+    "6D",
+    65
+   ],
+   [
+    "900000004",
+    "FICTION, DREW",
+    "A",
+    "06",
+    35
+   ],
+   [
+    "900000004",
+    "FICTION, DREW",
+    "R",
+    "6D",
+    100
+   ],
+   [
+    "900000004",
+    "FICTION, DREW",
+    "C",
+    "07",
+    100
+   ],
+   [
+    "900000005",
+    "EXAMPLE, ROWAN",
+    "A",
+    "6F",
+    95
+   ],
+   [
+    "900000005",
+    "EXAMPLE, ROWAN",
+    "A",
+    "06",
+    5
+   ]
+  ],
+  "LOAN_HEADER": [
+   [
+    "Social Security Number",
+    "Participant Name",
+    "Loan Number",
+    "Loan Amount",
+    "Loan Start Date",
+    "Loan Frequency",
+    "Payment",
+    "Outstanding Loan Balance",
+    "Status",
+    "Default Date",
+    "Deemed Amount",
+    "Interest Rate",
+    "Final Payoff Date"
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "001",
+    2400,
+    45457,
+    "Bi-Weekly",
+    61.2,
+    1187.62,
+    "Active",
+    "",
+    0,
+    8.25,
+    45919
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    1500,
+    45702,
+    "Bi-Weekly",
+    62.9,
+    1500,
+    "Active",
+    "",
+    0,
+    8.5,
+    46066
+   ]
+  ],
+  "LOAN_SOURCE": [
+   [
+    "Social Security Number",
+    "Participant Name",
+    "Loan Number",
+    "Source Code",
+    "Loan Balance",
+    "Note"
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "001",
+    "A",
+    987.62,
+    ""
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "001",
+    "R",
+    200,
+    ""
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "A",
+    1500,
+    ""
+   ]
+  ],
+  "CENSUS": [
+   [
+    "SSN",
+    "Name",
+    "Address 1",
+    "Address 2",
+    "Address 3",
+    "City",
+    "State",
+    "ZIP",
+    "Birth Date",
+    "Hire Date",
+    "Term Date",
+    "Rehire Date",
+    "Status",
+    "Pay Frequency",
+    "401K EE",
+    "Column Q",
+    "Column R",
+    "Column S",
+    "Column T",
+    "Column U",
+    "Column V",
+    "Column W",
+    "Column X",
+    "Column Y",
+    "Column Z",
+    "Column AA",
+    "Column AB",
+    "Column AC",
+    "Column AD",
+    "Column AE",
+    "Column AF",
+    "Column AG",
+    "Column AH"
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "100 SAMPLE ST",
+    "",
+    "",
+    "ANYTOWN",
+    "NJ",
+    "07001",
+    29326,
+    42156,
+    "",
+    "",
+    "Active And Participating",
+    "Twice A Month",
+    3322.22,
+    "2067.92",
+    "1254.3",
+    "",
+    "0",
+    "0",
+    "0",
+    "2500",
+    45667,
+    "5 %",
+    "",
+    "0 %",
+    "NA",
+    "",
+    "NA",
+    "",
+    "NA",
+    "",
+    "NA"
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "22 EXAMPLE AVE APT 4",
+    "",
+    "",
+    "SAMPLETON",
+    "OH",
+    "43215-1234",
+    33855,
+    44270,
+    "",
+    "",
+    "Active And Participating",
+    "Twice A Month",
+    1065.85,
+    "455.1",
+    "610.75",
+    "",
+    "0",
+    "0",
+    "0",
+    "0",
+    "",
+    "0 %",
+    "",
+    "0 %",
+    "NA",
+    "",
+    "NA",
+    "",
+    "NA",
+    "",
+    "NA"
+   ],
+   [
+    "900000003",
+    "PLACEHOLDER, QUINN",
+    "9 MOCK RD",
+    "",
+    "",
+    "FAKEVILLE",
+    "TX",
+    "75001",
+    27720,
+    40182,
+    45611,
+    45627,
+    "Term & Participating",
+    "Twice A Month",
+    3105.4,
+    "0",
+    "3105.4",
+    "",
+    "0",
+    "0",
+    "0",
+    "0",
+    "",
+    "0 %",
+    "",
+    "0 %",
+    "NA",
+    "",
+    "NA",
+    "",
+    "NA",
+    "",
+    "NA"
+   ],
+   [
+    "900000004",
+    "FICTION, DREW",
+    "450 TEST BLVD",
+    "",
+    "",
+    "DEMO CITY",
+    "CA",
+    "90001",
+    32176,
+    43332,
+    "",
+    "",
+    "Active And Participating",
+    "Twice A Month",
+    3852.95,
+    "1612.77",
+    "2240.18",
+    "",
+    "0",
+    "0",
+    "0",
+    "0",
+    "",
+    "5 %",
+    "",
+    "0 %",
+    "NA",
+    "",
+    "NA",
+    "",
+    "NA",
+    "",
+    "NA"
+   ],
+   [
+    "900000005",
+    "EXAMPLE, ROWAN",
+    "3 PRETEND LN",
+    "",
+    "",
+    "NOWHERE",
+    "WA",
+    "98001",
+    36526,
+    45544,
+    "",
+    "",
+    "Eligible; Not Participating",
+    "Twice A Month",
+    0,
+    "0",
+    "0",
+    "",
+    "0",
+    "0",
+    "0",
+    "0",
+    "",
+    "0 %",
+    "",
+    "0 %",
+    "NA",
+    "",
+    "NA",
+    "",
+    "NA",
+    "",
+    "NA"
+   ]
+  ],
+  "PF": [
+   [
+    "SSN",
+    "Fund Name",
+    "Source Name",
+    "Units",
+    "Column F",
+    "Balance",
+    "Allocation"
+   ],
+   [
+    "900000001",
+    "SAMPLE GLOBAL INDEX FUND",
+    "EMPLOYEE PRE-TAX",
+    48.2936,
+    "0",
+    2531.07,
+    0.15
+   ],
+   [
+    "900000001",
+    "SAMPLE TARGET RETIRE 2050 FUND",
+    "EMPLOYEE PRE-TAX",
+    449.1095,
+    "0",
+    14021.2,
+    0.85
+   ],
+   [
+    "900000001",
+    "SAMPLE GLOBAL INDEX FUND",
+    "EMPLOYER MATCH",
+    96.1311,
+    "0",
+    5038.23,
+    1
+   ],
+   [
+    "900000001",
+    "SAMPLE BOND INDEX FUND",
+    "ROTH DEFERRAL",
+    145.063,
+    "0",
+    1450.63,
+    1
+   ],
+   [
+    "900000001",
+    "LOAN INVESTMENT",
+    "EMPLOYEE PRE-TAX",
+    987.62,
+    "0",
+    987.62,
+    0
+   ],
+   [
+    "900000001",
+    "LOAN INVESTMENT",
+    "ROTH DEFERRAL",
+    200,
+    "0",
+    200,
+    0
+   ],
+   [
+    "900000002",
+    "SAMPLE TARGET RETIRE 2050 FUND",
+    "EMPLOYEE PRE-TAX",
+    138.1214,
+    "0",
+    4312.15,
+    1
+   ],
+   [
+    "900000002",
+    "LOAN INVESTMENT",
+    "EMPLOYEE PRE-TAX",
+    1500,
+    "0",
+    1500,
+    0
+   ],
+   [
+    "900000003",
+    "SAMPLE STABLE VALUE FUND",
+    "EMPLOYEE PRE-TAX",
+    6029.57,
+    "0",
+    6029.57,
+    0.5
+   ],
+   [
+    "900000003",
+    "SAMPLE REAL ESTATE FUND",
+    "EMPLOYEE PRE-TAX",
+    311.1179,
+    "0",
+    5833.46,
+    0.5
+   ],
+   [
+    "900000003",
+    "SAMPLE STABLE VALUE FUND",
+    "ROLLOVER",
+    9462.63,
+    "0",
+    9462.63,
+    1
+   ],
+   [
+    "900000004",
+    "SAMPLE GLOBAL INDEX FUND",
+    "EMPLOYEE PRE-TAX",
+    165.067,
+    "0",
+    8651.16,
+    0.65
+   ],
+   [
+    "900000004",
+    "SAMPLE BOND INDEX FUND",
+    "EMPLOYEE PRE-TAX",
+    462.311,
+    "0",
+    4623.11,
+    0.35
+   ],
+   [
+    "900000004",
+    "SAMPLE GLOBAL INDEX FUND",
+    "ROTH DEFERRAL",
+    45.864,
+    "0",
+    2403.73,
+    1
+   ],
+   [
+    "900000004",
+    "SAMPLE MONEY MARKET FUND",
+    "EMPLOYER MATCH",
+    0,
+    "0",
+    0,
+    1
+   ],
+   [
+    "900000005",
+    "SAMPLE TARGET RETIRE 2050 FUND",
+    "EMPLOYEE PRE-TAX",
+    29.4475,
+    "0",
+    919.35,
+    0.95
+   ],
+   [
+    "900000005",
+    "SAMPLE BOND INDEX FUND",
+    "EMPLOYEE PRE-TAX",
+    0,
+    "0",
+    0,
+    0.05
+   ]
+  ],
+  "LN": [
+   [
+    "SSN",
+    "Loan Status",
+    "Original Date",
+    "Original Amount",
+    "Column F",
+    "Interest Rate",
+    "Current Payment",
+    "Loan Type",
+    "Column J",
+    "Payment",
+    "Payment Frequency",
+    "Current Balance",
+    "Last Payment Date",
+    "Next Payment or Default Date",
+    "Default Amount",
+    "Payoff Date"
+   ],
+   [
+    "900000001",
+    "Active",
+    45457,
+    2400,
+    61.2,
+    "8.25",
+    61.2,
+    "General Purpose",
+    "9.1043",
+    61.2,
+    "Bi-Weekly",
+    1187.62,
+    45709,
+    45723,
+    0,
+    45919
+   ],
+   [
+    "900000002",
+    "Active",
+    45702,
+    1500,
+    62.9,
+    "8.5",
+    62.9,
+    "General Purpose",
+    "9.612",
+    62.9,
+    "Bi-Weekly",
+    1500,
+    "",
+    45716,
+    0,
+    46066
+   ],
+   [
+    "900000004",
+    "Paid Off",
+    44621,
+    1000,
+    0,
+    "7.5",
+    0,
+    "General Purpose",
+    "8.1",
+    0,
+    "Bi-Weekly",
+    0,
+    45366,
+    "",
+    0,
+    45366
+   ]
+  ],
+  "FUNDS": [
+   [
+    "Fund Name",
+    "Ticker",
+    "Price",
+    "CUSIP",
+    "Fund ID"
+   ],
+   [
+    "SAMPLE GLOBAL INDEX FUND",
+    "SMPGX",
+    52.41,
+    "999AAA101",
+    "6D"
+   ],
+   [
+    "SAMPLE TARGET RETIRE 2050 FUND",
+    "SMPTX",
+    31.22,
+    "999AAA202",
+    "6F"
+   ],
+   [
+    "SAMPLE BOND INDEX FUND",
+    "NONO1",
+    10,
+    "999AAA303",
+    "06"
+   ],
+   [
+    "SAMPLE STABLE VALUE FUND",
+    "SMPSX",
+    1,
+    "999111404",
+    "XP"
+   ],
+   [
+    "SAMPLE REAL ESTATE FUND",
+    "NONO2",
+    18.75,
+    "999AAA505",
+    "CR"
+   ],
+   [
+    "SAMPLE MONEY MARKET FUND",
+    "SMMXX",
+    1,
+    "999AAA606",
+    "07"
+   ]
+  ],
+  "SOURCES": [
+   [
+    "Source Name",
+    "Source ID"
+   ],
+   [
+    "ROLLOVER",
+    "3"
+   ],
+   [
+    "SAFE HARBOR MATCH",
+    "4"
+   ],
+   [
+    "PROFIT SHARING",
+    "5"
+   ],
+   [
+    "EMPLOYEE PRE-TAX",
+    "A"
+   ],
+   [
+    "EMPLOYER MATCH",
+    "C"
+   ],
+   [
+    "ROTH DEFERRAL",
+    "R"
+   ]
+  ],
+  "PRIORYR": [
+   [
+    "SSN",
+    "Participant",
+    "Status",
+    "401K EE",
+    "Net Roth",
+    "Beg Bal",
+    "Contrib",
+    "Earnings",
+    "Payments",
+    "Loans",
+    "Other",
+    "End Bal"
+   ],
+   [
+    "900-00-0001",
+    "PRACTICE, AVERY",
+    "ACTIVE",
+    3322.22,
+    "",
+    21018.89,
+    2067.92,
+    -18.48,
+    0,
+    0,
+    -23068.33,
+    0
+   ],
+   [
+    "900-00-0002",
+    "DUMMY, CASEY",
+    "ACTIVE",
+    1065.85,
+    "",
+    3874.29,
+    455.1,
+    -12.84,
+    0,
+    0,
+    -4316.55,
+    0
+   ],
+   [
+    "900-00-0003",
+    "PLACEHOLDER, QUINN",
+    "TERM",
+    3105.4,
+    "",
+    21351.67,
+    0,
+    -4.76,
+    0,
+    0,
+    -21346.91,
+    0
+   ],
+   [
+    "900-00-0004",
+    "FICTION, DREW",
+    "ACTIVE",
+    3852.95,
+    "",
+    13932.23,
+    1612.77,
+    148.85,
+    0,
+    0,
+    -15693.85,
+    0
+   ],
+   [
+    "900-00-0005",
+    "EXAMPLE, ROWAN",
+    "ACTIVE",
+    "",
+    "",
+    912.4,
+    0,
+    8.15,
+    0,
+    0,
+    -920.55,
+    0
+   ]
+  ],
+  "R985": [
+   [
+    "SSN",
+    "Participant",
+    "Employee #",
+    "Location",
+    "Address",
+    "Loan #",
+    "Payroll Number",
+    "Payroll Code",
+    "Loan Amount",
+    "Principal Paid",
+    "Interest Paid",
+    "Loan Balance",
+    "Issuance Date",
+    "Interest Rate",
+    "Repayment Option",
+    "Payment Frequency",
+    "Loan Use",
+    "Interest Factor",
+    "Inactive Date",
+    "Loan Status",
+    "Loan Originator",
+    "Amortization Method",
+    "Earnings Rate",
+    "Spread Rate",
+    "Spread Type",
+    "APR",
+    "Prepaid Fee",
+    "Process Fee",
+    "Tot Expect Int",
+    "Next Paymt Amount",
+    "Next Paymt Date",
+    "Prev Paymt Date",
+    "Last Paymt Date",
+    "Signed Date",
+    "Interest Bal Due",
+    "Principal Arrears",
+    "Interest Arrears",
+    "Scheduled Payments",
+    "Total Payments",
+    "Total Interest",
+    "Total Principal"
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "8800101",
+    "",
+    "100 SAMPLE ST, ANYTOWN NJ 07001",
+    "004",
+    "004",
+    "",
+    2400,
+    1212.38,
+    104.57,
+    1187.62,
+    45457,
+    8.25,
+    "1-PHALLC TBL",
+    "6-BI-WEEKLY",
+    "0-CONVENTIONAL",
+    "0.0000000000000",
+    "",
+    "0-ACTIVE",
+    "0-PARTIC",
+    "0-ACCRUAL",
+    8.25,
+    0,
+    "-BALANCE",
+    "9.1043",
+    75,
+    0,
+    40.08,
+    61.2,
+    45723,
+    45709,
+    46003,
+    "",
+    0,
+    0,
+    0,
+    "21",
+    1227.7,
+    40.08,
+    1187.62
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "8800102",
+    "",
+    "22 EXAMPLE AVE APT 4, SAMPLETON OH 43215-123",
+    "001",
+    "001",
+    "",
+    1500,
+    0,
+    0,
+    1500,
+    45702,
+    8.5,
+    "1-PHALLC TBL",
+    "6-BI-WEEKLY",
+    "0-CONVENTIONAL",
+    "0.0000000000000",
+    "",
+    "0-ACTIVE",
+    "0-PARTIC",
+    "0-ACCRUAL",
+    8.5,
+    0,
+    "-BALANCE",
+    "9.6120",
+    75,
+    0,
+    64.22,
+    62.9,
+    45716,
+    "",
+    46052,
+    "",
+    0,
+    0,
+    0,
+    "25",
+    1564.22,
+    64.22,
+    1500
+   ]
+  ],
+  "R985AMORT": [
+   [
+    "SSN",
+    "Participant",
+    "Loan #",
+    "Payment Number",
+    "Payment Date",
+    "Payment Amount",
+    "Amount To Interest",
+    "Amount To Principal",
+    "Balance"
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "1",
+    45723,
+    61.2,
+    3.77,
+    57.43,
+    1130.19
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "2",
+    45737,
+    61.2,
+    3.59,
+    57.61,
+    1072.58
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "3",
+    45751,
+    61.2,
+    3.4,
+    57.8,
+    1014.78
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "4",
+    45765,
+    61.2,
+    3.22,
+    57.98,
+    956.8
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "5",
+    45779,
+    61.2,
+    3.04,
+    58.16,
+    898.64
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "6",
+    45793,
+    61.2,
+    2.85,
+    58.35,
+    840.29
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "7",
+    45807,
+    61.2,
+    2.67,
+    58.53,
+    781.76
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "8",
+    45821,
+    61.2,
+    2.48,
+    58.72,
+    723.04
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "9",
+    45835,
+    61.2,
+    2.29,
+    58.91,
+    664.13
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "10",
+    45849,
+    61.2,
+    2.11,
+    59.09,
+    605.04
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "11",
+    45863,
+    61.2,
+    1.92,
+    59.28,
+    545.76
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "12",
+    45877,
+    61.2,
+    1.73,
+    59.47,
+    486.29
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "13",
+    45891,
+    61.2,
+    1.54,
+    59.66,
+    426.63
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "14",
+    45905,
+    61.2,
+    1.35,
+    59.85,
+    366.78
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "15",
+    45919,
+    61.2,
+    1.16,
+    60.04,
+    306.74
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "16",
+    45933,
+    61.2,
+    0.97,
+    60.23,
+    246.51
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "17",
+    45947,
+    61.2,
+    0.78,
+    60.42,
+    186.09
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "18",
+    45961,
+    61.2,
+    0.59,
+    60.61,
+    125.48
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "19",
+    45975,
+    61.2,
+    0.4,
+    60.8,
+    64.68
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "20",
+    45989,
+    61.2,
+    0.21,
+    60.99,
+    3.69
+   ],
+   [
+    "900000001",
+    "PRACTICE, AVERY",
+    "004",
+    "21",
+    46003,
+    3.7,
+    0.01,
+    3.69,
+    0
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "1",
+    45716,
+    62.9,
+    4.9,
+    58,
+    1442
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "2",
+    45730,
+    62.9,
+    4.71,
+    58.19,
+    1383.81
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "3",
+    45744,
+    62.9,
+    4.52,
+    58.38,
+    1325.43
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "4",
+    45758,
+    62.9,
+    4.33,
+    58.57,
+    1266.86
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "5",
+    45772,
+    62.9,
+    4.14,
+    58.76,
+    1208.1
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "6",
+    45786,
+    62.9,
+    3.95,
+    58.95,
+    1149.15
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "7",
+    45800,
+    62.9,
+    3.76,
+    59.14,
+    1090.01
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "8",
+    45814,
+    62.9,
+    3.56,
+    59.34,
+    1030.67
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "9",
+    45828,
+    62.9,
+    3.37,
+    59.53,
+    971.14
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "10",
+    45842,
+    62.9,
+    3.17,
+    59.73,
+    911.41
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "11",
+    45856,
+    62.9,
+    2.98,
+    59.92,
+    851.49
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "12",
+    45870,
+    62.9,
+    2.78,
+    60.12,
+    791.37
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "13",
+    45884,
+    62.9,
+    2.59,
+    60.31,
+    731.06
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "14",
+    45898,
+    62.9,
+    2.39,
+    60.51,
+    670.55
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "15",
+    45912,
+    62.9,
+    2.19,
+    60.71,
+    609.84
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "16",
+    45926,
+    62.9,
+    1.99,
+    60.91,
+    548.93
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "17",
+    45940,
+    62.9,
+    1.79,
+    61.11,
+    487.82
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "18",
+    45954,
+    62.9,
+    1.59,
+    61.31,
+    426.51
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "19",
+    45968,
+    62.9,
+    1.39,
+    61.51,
+    365
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "20",
+    45982,
+    62.9,
+    1.19,
+    61.71,
+    303.29
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "21",
+    45996,
+    62.9,
+    0.99,
+    61.91,
+    241.38
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "22",
+    46010,
+    62.9,
+    0.79,
+    62.11,
+    179.27
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "23",
+    46024,
+    62.9,
+    0.59,
+    62.31,
+    116.96
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "24",
+    46038,
+    62.9,
+    0.38,
+    62.52,
+    54.44
+   ],
+   [
+    "900000002",
+    "DUMMY, CASEY",
+    "001",
+    "25",
+    46052,
+    54.62,
+    0.18,
+    54.44,
+    0
+   ]
+  ]
+ }
+}

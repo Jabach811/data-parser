@@ -1,0 +1,948 @@
+{
+ "detected": "NATIONWIDE",
+ "message": "10 parse anomalies — values were not changed, but this file may not be clean.10 × Record shorter than its layout (fields truncated)PR line length 121 < 184 row 1 = \"PR111223333          0.055           0.00            100.00 \"PT line length 595 < 702 row 2 = \"PT111223333                                                 \"MT line length 173 < 200 row 3 = \"MT111223333EE 1.0                                           \"Short records by report: PR (1), PT (1), MT (2), VA (3), LN (1), LD (2)Save file outlineA text file showing the shape of what you loaded. Every letter is written as A and every digit as 9, so it holds no real names or numbers.",
+ "exportAllowed": true,
+ "sheetOrder": [
+  "Title Page",
+  "Fund and Source Breakdown",
+  "CONV FILE",
+  "Prior Year",
+  "Deferrals",
+  "Roth Basis",
+  "Loan Header",
+  "Loan Source",
+  "YTD",
+  "CIT Balances",
+  "CIT Elections",
+  "PT",
+  "LN",
+  "LD",
+  "VA",
+  "MT",
+  "PR"
+ ],
+ "sheets": {
+  "Title Page": [
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "DATA CONVERSION SUMMARY",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "PLAN INFORMATION",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Plan Name",
+    "Test Plan",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Case Number",
+    "AB12345   67890",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Data Source",
+    "NATIONWIDE",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "REPORT INDEX",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Report Code",
+    "Report Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "PT",
+    "PT",
+    1,
+    ""
+   ],
+   [
+    "",
+    "LN",
+    "LN",
+    1,
+    ""
+   ],
+   [
+    "",
+    "LD",
+    "LD",
+    2,
+    ""
+   ],
+   [
+    "",
+    "VA",
+    "VA",
+    3,
+    ""
+   ],
+   [
+    "",
+    "MT",
+    "MT",
+    2,
+    ""
+   ],
+   [
+    "",
+    "PR",
+    "PR",
+    1,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "SUPPORTING SHEETS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Sheet Name",
+    "Record Count",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Fund and Source Breakdown",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CONV FILE",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Prior Year",
+    1,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Deferrals",
+    1,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Roth Basis",
+    1,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Header",
+    1,
+    ""
+   ],
+   [
+    "",
+    "",
+    "Loan Source",
+    2,
+    ""
+   ],
+   [
+    "",
+    "",
+    "YTD",
+    1,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Balances",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "CIT Elections",
+    3,
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "EXPORT DETAILS",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Input File Name",
+    "NWI_balances_test.txt",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Mapping File",
+    "No validated mapping workbook",
+    "",
+    ""
+   ],
+   [
+    "",
+    "Export Status",
+    "No mapping uploaded - raw export only",
+    "",
+    ""
+   ]
+  ],
+  "Fund and Source Breakdown": [
+   [
+    "Case Number",
+    "Type",
+    "Code",
+    "Total",
+    "",
+    "Case Number",
+    "Type",
+    "Code",
+    "Total"
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "EE",
+    1200,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "FUNDA",
+    1100.25
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "ER",
+    300.25,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "FUNDB",
+    400
+   ],
+   [
+    "AB12345   67890",
+    "Source",
+    "Source Total (2)",
+    1500.25,
+    "",
+    "AB12345   67890",
+    "Fund",
+    "Fund Total (2)",
+    1500.25
+   ]
+  ],
+  "CONV FILE": [
+   [
+    "Case Number",
+    "Prior Fund Code",
+    "TA Fund Code",
+    "Total",
+    "Ref Number",
+    "Source I",
+    "Re Reg"
+   ],
+   [
+    "AB12345   67890",
+    "FUNDA",
+    "",
+    1100.25,
+    "",
+    "",
+    ""
+   ],
+   [
+    "AB12345   67890",
+    "FUNDB",
+    "",
+    400,
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Prior Year": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Amount"
+   ],
+   [
+    "AB12345   67890",
+    "111223333",
+    1500.75
+   ]
+  ],
+  "Deferrals": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Pre-tax Rate",
+    "Post-tax Rate",
+    "Pre-tax Amount",
+    "Post-tax Amount",
+    "Roth Elective Deferral Contribution Enrollment Rate",
+    "Roth Elective Deferral Contribution Enrollment Amount"
+   ],
+   [
+    "AB12345   67890",
+    "111223333",
+    5.5,
+    0,
+    100,
+    0,
+    6,
+    125
+   ]
+  ],
+  "Roth Basis": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Available Hardship Withdrawal Amount",
+    "First Contribution Date",
+    "Roth Basis Amount",
+    "Roth Basis Total Loan Exclusion Amount",
+    "After-tax Basis Amount",
+    "After-tax Basis Total Loan Exclusion Amount",
+    "Pre-1987 After-tax Basis Amount",
+    "Roth Rollover"
+   ],
+   [
+    "AB12345   67890",
+    "111223333",
+    "",
+    "2023",
+    180,
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "Loan Header": [
+   [
+    "Social Security Number",
+    "Index",
+    "Original Loan Amount",
+    "Loan Start Date",
+    "Loan Payment Frequency Code",
+    "Scheduled Payment Amount",
+    "Outstanding Principal Amount",
+    "Default Date",
+    "Deemed Amount",
+    "Annual Interest Rate",
+    "Loan Maturity Date"
+   ],
+   [
+    "111223333",
+    1,
+    1000,
+    44958,
+    "",
+    50,
+    950,
+    "",
+    0,
+    5.25,
+    ""
+   ]
+  ],
+  "Loan Source": [
+   [
+    "Social Security Number",
+    "Index",
+    "Money Type Code",
+    "Outstanding Amount by Money Type"
+   ],
+   [
+    "111223333",
+    1,
+    "ER",
+    600
+   ],
+   [
+    "111223333",
+    1,
+    "EE",
+    350
+   ]
+  ],
+  "YTD": [
+   [
+    "Case Number",
+    "Social Security Number",
+    "Plan YTD Salary Amount",
+    "Plan YTD Salary Change Date",
+    "Plan YTD Salary Deduction Amount",
+    "Plan YTD Salary Deduction Change Date",
+    "Plan YTD Employer Match Amount",
+    "Plan YTD Employer Match Date",
+    "Plan YTD Voluntary Money Amount",
+    "Plan YTD Roth Elective Deferral Amount",
+    "Plan YTD Roth Elective Deferral Date",
+    "Calendar YTD Salary Deduction Amount",
+    "Year to Date Hours",
+    "Year-to-Date Principal Paid Amount",
+    "Year-to-Date Interest Paid Amount",
+    "Year-to-Date Contribution Amount",
+    "Year-to-Date Distribution Amount",
+    "Year-to-Date Earnings Amount"
+   ],
+   [
+    "AB12345   67890",
+    "111223333",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    200,
+    45291,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "CIT Balances": [
+   [
+    "Case Number",
+    "Region",
+    "SSN",
+    "Source ID",
+    "Fund ID",
+    "Amount"
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "111223333",
+    "EE",
+    "FUNDA",
+    800
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "111223333",
+    "EE",
+    "FUNDB",
+    400
+   ],
+   [
+    "AB12345   67890",
+    "CORP",
+    "111223333",
+    "ER",
+    "FUNDA",
+    300.25
+   ]
+  ],
+  "CIT Elections": [
+   [
+    "Social Security Number",
+    "Fund",
+    "Source",
+    "Percentage",
+    "Default Indicator"
+   ],
+   [
+    "111223333",
+    "FUNDA",
+    "EE",
+    50,
+    "N"
+   ],
+   [
+    "111223333",
+    "FUNDB",
+    "EE",
+    50,
+    "N"
+   ],
+   [
+    "111223333",
+    "FUNDA",
+    "ER",
+    100,
+    "N"
+   ]
+  ],
+  "PT": [
+   [
+    "Record Code",
+    "Participant Tax ID",
+    "Location ID",
+    "Location Name",
+    "Affiliate Tax ID",
+    "Participant Name",
+    "Participant Address 1",
+    "Participant Address 2",
+    "Participant Address 3",
+    "Participant City",
+    "State Code",
+    "Participant Zip Code",
+    "External Employee ID",
+    "Participant Birth Date",
+    "Plan Enroll Date",
+    "Employee Hire Date",
+    "Employee Termination Date",
+    "Participant Death Date",
+    "Participant Suspense Start Date",
+    "Participant Disable Date",
+    "Participant Inactive Date",
+    "Employee Retire Date",
+    "Employee Rehire Date",
+    "Participant Vest Date",
+    "Participant Status Code",
+    "Highly Compensated Employee Code",
+    "Employee Family Member Code",
+    "Key Employee Code",
+    "Former Key Employee Code",
+    "Compliance Group Code",
+    "Associated Highly Compensated Tax ID",
+    "Employee's Relative Tax ID",
+    "Participant Spouse Code",
+    "Top Ten % Owner Code",
+    "Employee Ownership Level Code",
+    "Employee Lineal Ascendant Code",
+    "Employee Lineal Descendent Code",
+    "Former Highly Compensated Employee Code",
+    "Marital Status",
+    "Plan YTD Salary Amount",
+    "Plan YTD Salary Change Date",
+    "Plan YTD Salary Deduction Amount",
+    "Plan YTD Salary Deduction Change Date",
+    "Plan YTD Employer Match Amount",
+    "Plan YTD Employer Match Date",
+    "Plan YTD Voluntary Money Amount",
+    "Prior Year-to-Date Voluntary Money Date Value",
+    "Available Hardship Withdrawal Amount",
+    "Hardship Suspension End Date Value",
+    "First Contribution Date",
+    "Plan YTD Roth Elective Deferral Amount",
+    "Plan YTD Roth Elective Deferral Date",
+    "Roth Basis Amount",
+    "Roth Basis Total Loan Exclusion Amount",
+    "After-tax Basis Amount",
+    "After-tax Basis Total Loan Exclusion Amount",
+    "Pre-1987 After-tax Basis Amount",
+    "Original Participant Tax ID",
+    "Participant Customer Gender",
+    "Calendar YTD Salary Deduction Amount",
+    "Participant Investment Elections Defaulted"
+   ],
+   [
+    "PT",
+    "111223333",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    44927,
+    200,
+    45291,
+    180,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "LN": [
+   [
+    "Record Code",
+    "Participant Tax ID",
+    "Loan ID",
+    "Outstanding Principal Amount",
+    "Loan Start Date",
+    "Original Loan Amount",
+    "Scheduled Payment Amount",
+    "Annual Interest Rate",
+    "Total Scheduled Loan Payments",
+    "Loan First Payment Due Date",
+    "Loan Payment Frequency Code",
+    "Mortgage Loan Code",
+    "Loan Deem Status Code",
+    "Loan Maturity Date",
+    "Total Loan Payments Made",
+    "Date of Last Loan Payment",
+    "Month 1 High Balance",
+    "Month 2 High Balance",
+    "Month 3 High Balance",
+    "Month 4 High Balance",
+    "Month 5 High Balance",
+    "Month 6 High Balance",
+    "Month 7 High Balance",
+    "Month 8 High Balance",
+    "Month 9 High Balance",
+    "Month 10 High Balance",
+    "Month 11 High Balance",
+    "Month 12 High Balance",
+    "Roth Basis Loan Amount",
+    "After-tax Basis Loan Amount"
+   ],
+   [
+    "LN",
+    "111223333",
+    "L0001",
+    950,
+    44958,
+    1000,
+    50,
+    5.25,
+    "",
+    44986,
+    "",
+    "",
+    "",
+    "",
+    "",
+    45292,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "LD": [
+   [
+    "Record Code",
+    "Participant Tax ID",
+    "Loan ID",
+    "Money Type Code",
+    "Outstanding Amount by Money Type",
+    "Loan-to-Date Principal Paid Amount",
+    "Loan-to-Date Interest Paid Amount",
+    "Year-to-Date Principal Paid Amount",
+    "Year-to-Date Interest Paid Amount"
+   ],
+   [
+    "LD",
+    "111223333",
+    "L0001",
+    "ER",
+    600,
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "LD",
+    "111223333",
+    "L0001",
+    "EE",
+    350,
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "VA": [
+   [
+    "Record Code",
+    "Participant Tax ID",
+    "Money Type Code",
+    "Vehicle ID",
+    "Participant Allocation Amount",
+    "Participant Allocation Rate",
+    "Money Type Vehicle Conversion Amount",
+    "Participant Allocation Fee Amount"
+   ],
+   [
+    "VA",
+    "111223333",
+    "EE",
+    "FUNDA",
+    0,
+    50,
+    800,
+    ""
+   ],
+   [
+    "VA",
+    "111223333",
+    "EE",
+    "FUNDB",
+    400,
+    50,
+    0,
+    ""
+   ],
+   [
+    "VA",
+    "111223333",
+    "ER",
+    "FUNDA",
+    300.25,
+    100,
+    300.25,
+    ""
+   ]
+  ],
+  "MT": [
+   [
+    "Record Code",
+    "Participant Tax ID",
+    "Money Type Code",
+    "Participant Vested Percentage Rate",
+    "Vested Amount",
+    "Year-to-Date Contribution Amount",
+    "Year-to-Date Distribution Amount",
+    "Year-to-Date Earnings Amount",
+    "Inception-to-Date Contribution Amount",
+    "Inception-to-Date Distribution Amount",
+    "Inception-to-Date Earning Amount",
+    "Available Pre-1989 Amount",
+    "Previous Year-End Balance Amount",
+    "Converted Balance Amount"
+   ],
+   [
+    "MT",
+    "111223333",
+    "EE",
+    1,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    1200.5,
+    ""
+   ],
+   [
+    "MT",
+    "111223333",
+    "ER",
+    1,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    300.25,
+    ""
+   ]
+  ],
+  "PR": [
+   [
+    "Record Code",
+    "Participant Tax ID",
+    "Plan Enrollment Date",
+    "Pre-tax Rate",
+    "Post-tax Rate",
+    "Pre-tax Amount",
+    "Post-tax Amount",
+    "Status Reported Date",
+    "Passive Default Percentage Rate Used Code",
+    "Automatic Pre-tax Contribution Increase Election Code",
+    "Roth Elective Deferral Contribution Enrollment Rate",
+    "Roth Elective Deferral Contribution Enrollment Amount",
+    "Qualified Automatic Contribution Arrangement Code",
+    "Eligible Automatic Contribution Arrangement Code",
+    "Qualified Automatic Contribution Arrangement First Contribution Date",
+    "Qualified Automatic Contribution Arrangement Opt Out Date",
+    "Qualified Automatic Contribution Arrangement Next Deferral Increase Date",
+    "Eligible Automatic Contribution Arrangement Opt Out Date",
+    "Eligible Automatic Contribution Arrangement Start Date"
+   ],
+   [
+    "PR",
+    "111223333",
+    "",
+    5.5,
+    0,
+    100,
+    0,
+    "",
+    "",
+    "",
+    6,
+    125,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ]
+ }
+}

@@ -1,0 +1,68 @@
+PAGE     1      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2025/12/04
+
+PLAN 123456     SAMPLE MANUFACTURING CO 401(K) PLAN
+
+  ______________________________________________________________________________________________________________
+  900-00-0001              EE# 10421       STATUS: ACTIVE
+  =>PRACTICE, AVERY
+
+  DESCRIPTION         ID   ALLOC        BEG BAL        CONTRIB       EARNINGS        END BAL
+  Employee Bef **A    P6A  100.00      14,600.40       2,190.06       1,460.04      18,250.50
+  Employee Rot **O    P6O  100.00       4,900.60         735.09         490.06       6,125.75
+  Employer Mat **D    P6D  100.00       3,280.00         492.00         328.00       4,100.00
+  Employee Bef **A    C3A  100.00       2,400.00         360.00         240.00       3,000.00
+  ***** SOURCES
+  Employee Before-T **A                  18,250.50
+  Employee Roth 401 **O                   6,125.75
+  Employer Match **D                      4,100.00
+  Employee Before-T **A                   3,000.00
+
+PAGE     2      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2025/12/04
+
+PLAN 123456     SAMPLE MANUFACTURING CO 401(K) PLAN
+
+  ______________________________________________________________________________________________________________
+  900-00-0002              EE# 10428       STATUS: ACTIVE
+  =>DUMMY, CASEY
+
+  DESCRIPTION         ID   ALLOC        BEG BAL        CONTRIB       EARNINGS        END BAL
+  Employee Bef **A    P6A  100.00      17,680.00       2,652.00       1,768.00      22,100.00
+  Employer Mat **D    P6D  100.00       7,240.20       1,086.03         724.02       9,050.25
+  ***** SOURCES
+  Employee Before-T **A                  22,100.00
+  Employer Match **D                      9,050.25
+
+PAGE     3      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2025/12/04
+
+PLAN 123456     SAMPLE MANUFACTURING CO 401(K) PLAN
+
+  ______________________________________________________________________________________________________________
+  900-00-0003              EE# 10435       STATUS: TERMINATED
+  =>PLACEHOLDER, QUINN
+
+  DESCRIPTION         ID   ALLOC        BEG BAL        CONTRIB       EARNINGS        END BAL
+  Employee Rot **O    P6O  100.00      12,320.00       1,848.00       1,232.00      15,400.00
+  Roth Rollove **R    P6R              23,000.00       3,450.00       2,300.00      28,750.00
+  Employer Mat **D    C3D  100.00         960.00         144.00          96.00       1,200.00
+  ***** SOURCES
+  Employee Roth 401 **O                  15,400.00
+  Roth Rollover **R                      28,750.00
+  Employer Match **D                      1,200.00
+
+PAGE     4      RPT-957                PARTICIPANT VALUATION SUMMARY                      AS OF 2025/12/04
+
+PLAN 123456     SAMPLE MANUFACTURING CO 401(K) PLAN
+
+  ______________________________________________________________________________________________________________
+  900-00-0004              EE# 10442       STATUS: ACTIVE
+  =>FICTION, DREW
+
+  DESCRIPTION         ID   ALLOC        BEG BAL        CONTRIB       EARNINGS        END BAL
+  Employee Bef **A    P6A  100.00      35,280.00       5,292.00       3,528.00      44,100.00
+  Employee Rot **O    P6O  100.00       7,600.00       1,140.00         760.00       9,500.00
+  Employer Mat **D    C3D  100.00       9,840.00       1,476.00         984.00      12,300.00
+  ***** SOURCES
+  Employee Before-T **A                  44,100.00
+  Employee Roth 401 **O                   9,500.00
+  Employer Match **D                     12,300.00
+

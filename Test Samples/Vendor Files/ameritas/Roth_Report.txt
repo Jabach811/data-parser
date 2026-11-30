@@ -1,0 +1,7 @@
+PAGE    1      RPT-933                ROTH CONTRIBUTION REPORT                           AS OF 2026/11/03        307  19:50
+
+PLAN 3-99999     SAMPLE ASSOCIATES INC          401(K) PLAN
+
+  PART-ID      NAME                              ROTH CONTRIB   FIRST ROTH
+  900-11-0001  SAMPLE, ALPHA                           107.69   2021/02/05
+  900-11-0002  SAMPLE, BRAVO J                      27,336.65   2019/01/11

@@ -21,11 +21,11 @@ module.exports = async function checkLargePreview(browser, root) {
     const sample = await fs.readFile(path.join(root, "Test Samples/Vendor Files/fidelity/FIDELITY_special_rollover_mock.txt"), "utf8");
     const blocks = Array.from({ length: 8 }, (_, i) => sample.trimEnd().replace(/31000000([1-4])/g, (_, digit) => String(900000000 + i * 4 + Number(digit))));
     await page.setInputFiles("#fileInput", { name: "FIDELITY_preview.txt", mimeType: "text/plain", buffer: Buffer.from(blocks.join("\n")) });
-    await page.locator("#case-save-summary").waitFor();
+    await page.waitForSelector('#loadingBox[data-loading-state="complete"]', { state: "attached" });
     assert(await page.evaluate(() => window.largestPreviewRead <= 11), "Collapsed previews should read only the header and ten rows.");
-    await page.locator(".case-nav [data-ms-target=reports]").click();
-    for (const sheet of ["Balance Export", "Roth Basis"]) {
-      await page.locator(`#dpcReportList [data-code="sheet:${sheet}"]`).click();
+    await page.locator("[data-ts-step=review]").click();
+    for (const sheet of ["Roth Basis"]) {
+      await page.locator("#dpcTabs .tab", { hasText: sheet }).click();
       const card = page.locator(`[data-report-card="sheet:${sheet}"]`);
       const count = Number((await card.locator(".muted").innerText()).match(/Showing 10 of ([\d,]+)/)[1].replace(/,/g, ""));
       assert(count > 10);

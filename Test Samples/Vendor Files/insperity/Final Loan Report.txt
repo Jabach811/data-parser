@@ -1,0 +1,135 @@
+PAGE       1      RPT-985             EMPLOYEE LOAN STATUS REPORT                                    AS OF 2025/02/26          212E 06:45
+
+PLAN 9-99999      SAMPLE WIDGETS 401(K) PLAN
+SORTED BY EMPLOYEE NAME
+
+
+    PART-ID               NAME                EMPL #   LOCATION            ADDRESS
+                     PRACTICE, AVERY      8800101                100 SAMPLE ST
+                                                                         ANYTOWN                  NJ 07001
+    LOAN #
+      004
+
+
+                          * * * * *   L O A N   S U M M A R Y   * * * * *
+ LOAN  PAYROLL    LOAN       PRINCIPAL    INTEREST     LOAN      ISSUANCE  INTEREST  REPAYMENT    PAYMENT     LOAN USE
+NUMBER  CODE     AMOUNT        PAID         PAID      BALANCE      DATE      RATE     OPTION     FREQUENCY   INDICATOR
+  004          2,400.00     1,212.38       104.57    1,187.62  2024/06/14  8.2500% 1-PHALLC TBL 6-BI-WEEKLY  0-CONVENTIONAL
+
+   INTEREST         INACTIVE     LOAN       LOAN     AMORTIZATION  EARNINGS   SPREAD    SPREAD     APR     PREPAID    PROCESS
+    FACTOR            DATE      STATUS   ORIGINATOR     METHOD       RATE      RATE      TYPE                FEE        FEE
+
+  0.0000000000000              0-ACTIVE   0-PARTIC   0-ACCRUAL     8.2500%   0.0000%  -BALANCE  9.1043      75.00       0.00
+
+                          * * * *   P A Y M E N T   S E C T I O N   * * * *
+ TOT EXPECT   NEXT PAYMT   NEXT PAYMT    PREV PAYMT    LAST PAYMT     SIGNED    INTEREST BAL   PRINCIPAL     INTEREST
+ INT AMOUNT     AMOUNT        DATE          DATE          DATE         DATE         DUE         ARREARS      ARREARS
+      40.08       61.20    2025/03/07    2025/02/21    2025/12/12   0000/00/00       0.00          0.00         0.00
+
+                          * * * *   F U N D   S E C T I O N   * * * *
+                   LOAN      PAYMT    ***** I T D *****     INT PAID
+                  AMOUNT      PCT        PRINC        INT
+      6DA         300.00                150.00      12.94
+      6FA       1,900.00                850.00      73.33
+      06A                               212.38      18.30
+      6DR         200.00                                 
+
+      TOT       2,400.00              1,212.38     104.57
+
+
+            * * *  A M O R T I Z A T I O N   S C H E D U L E  * * *
+ PAYMENT      PAYMENT          PAYMENT       AMOUNT TO      AMOUNT TO
+ NUMBER        DATE            AMOUNT        INTEREST       PRINCIPAL      BALANCE
+    1      2025/03/07           61.20           3.77          57.43      1,130.19
+    2      2025/03/21           61.20           3.59          57.61      1,072.58
+    3      2025/04/04           61.20           3.40          57.80      1,014.78
+    4      2025/04/18           61.20           3.22          57.98        956.80
+    5      2025/05/02           61.20           3.04          58.16        898.64
+    6      2025/05/16           61.20           2.85          58.35        840.29
+    7      2025/05/30           61.20           2.67          58.53        781.76
+    8      2025/06/13           61.20           2.48          58.72        723.04
+    9      2025/06/27           61.20           2.29          58.91        664.13
+   10      2025/07/11           61.20           2.11          59.09        605.04
+   11      2025/07/25           61.20           1.92          59.28        545.76
+   12      2025/08/08           61.20           1.73          59.47        486.29
+PAGE       2      RPT-985             EMPLOYEE LOAN STATUS REPORT                                    AS OF 2025/02/26          212E 06:45
+
+PLAN 9-99999      SAMPLE WIDGETS 401(K) PLAN
+SORTED BY EMPLOYEE NAME
+
+
+   13      2025/08/22           61.20           1.54          59.66        426.63
+   14      2025/09/05           61.20           1.35          59.85        366.78
+   15      2025/09/19           61.20           1.16          60.04        306.74
+   16      2025/10/03           61.20           0.97          60.23        246.51
+   17      2025/10/17           61.20           0.78          60.42        186.09
+   18      2025/10/31           61.20           0.59          60.61        125.48
+   19      2025/11/14           61.20           0.40          60.80         64.68
+   20      2025/11/28           61.20           0.21          60.99          3.69
+   21      2025/12/12            3.70           0.01           3.69          0.00
+TOTAL                        1,227.70          40.08       1,187.62
+PAGE       3      RPT-985             EMPLOYEE LOAN STATUS REPORT                                    AS OF 2025/02/26          212E 06:45
+
+PLAN 9-99999      SAMPLE WIDGETS 401(K) PLAN
+SORTED BY EMPLOYEE NAME
+
+
+    PART-ID               NAME                EMPL #   LOCATION            ADDRESS
+                     DUMMY, CASEY         8800102                22 EXAMPLE AVE APT 4
+                                                                         SAMPLETON                OH 43215-123
+    LOAN #
+      001
+
+
+                          * * * * *   L O A N   S U M M A R Y   * * * * *
+ LOAN  PAYROLL    LOAN       PRINCIPAL    INTEREST     LOAN      ISSUANCE  INTEREST  REPAYMENT    PAYMENT     LOAN USE
+NUMBER  CODE     AMOUNT        PAID         PAID      BALANCE      DATE      RATE     OPTION     FREQUENCY   INDICATOR
+  001          1,500.00         0.00         0.00    1,500.00  2025/02/14  8.5000% 1-PHALLC TBL 6-BI-WEEKLY  0-CONVENTIONAL
+
+   INTEREST         INACTIVE     LOAN       LOAN     AMORTIZATION  EARNINGS   SPREAD    SPREAD     APR     PREPAID    PROCESS
+    FACTOR            DATE      STATUS   ORIGINATOR     METHOD       RATE      RATE      TYPE                FEE        FEE
+
+  0.0000000000000              0-ACTIVE   0-PARTIC   0-ACCRUAL     8.5000%   0.0000%  -BALANCE  9.6120      75.00       0.00
+
+                          * * * *   P A Y M E N T   S E C T I O N   * * * *
+ TOT EXPECT   NEXT PAYMT   NEXT PAYMT    PREV PAYMT    LAST PAYMT     SIGNED    INTEREST BAL   PRINCIPAL     INTEREST
+ INT AMOUNT     AMOUNT        DATE          DATE          DATE         DATE         DUE         ARREARS      ARREARS
+      64.22       62.90    2025/02/28    0000/00/00    2026/01/30   0000/00/00       0.00          0.00         0.00
+
+                          * * * *   F U N D   S E C T I O N   * * * *
+                   LOAN      PAYMT    ***** I T D *****     INT PAID
+                  AMOUNT      PCT        PRINC        INT
+      6FA       1,500.00                                 
+
+      TOT       1,500.00                   .00        .00
+
+
+            * * *  A M O R T I Z A T I O N   S C H E D U L E  * * *
+ PAYMENT      PAYMENT          PAYMENT       AMOUNT TO      AMOUNT TO
+ NUMBER        DATE            AMOUNT        INTEREST       PRINCIPAL      BALANCE
+    1      2025/02/28           62.90           4.90          58.00      1,442.00
+    2      2025/03/14           62.90           4.71          58.19      1,383.81
+    3      2025/03/28           62.90           4.52          58.38      1,325.43
+    4      2025/04/11           62.90           4.33          58.57      1,266.86
+    5      2025/04/25           62.90           4.14          58.76      1,208.10
+    6      2025/05/09           62.90           3.95          58.95      1,149.15
+    7      2025/05/23           62.90           3.76          59.14      1,090.01
+    8      2025/06/06           62.90           3.56          59.34      1,030.67
+    9      2025/06/20           62.90           3.37          59.53        971.14
+   10      2025/07/04           62.90           3.17          59.73        911.41
+   11      2025/07/18           62.90           2.98          59.92        851.49
+   12      2025/08/01           62.90           2.78          60.12        791.37
+   13      2025/08/15           62.90           2.59          60.31        731.06
+   14      2025/08/29           62.90           2.39          60.51        670.55
+   15      2025/09/12           62.90           2.19          60.71        609.84
+   16      2025/09/26           62.90           1.99          60.91        548.93
+   17      2025/10/10           62.90           1.79          61.11        487.82
+   18      2025/10/24           62.90           1.59          61.31        426.51
+   19      2025/11/07           62.90           1.39          61.51        365.00
+   20      2025/11/21           62.90           1.19          61.71        303.29
+   21      2025/12/05           62.90           0.99          61.91        241.38
+   22      2025/12/19           62.90           0.79          62.11        179.27
+   23      2026/01/02           62.90           0.59          62.31        116.96
+   24      2026/01/16           62.90           0.38          62.52         54.44
+   25      2026/01/30           54.62           0.18          54.44          0.00
+TOTAL                        1,564.22          64.22       1,500.00

@@ -5,7 +5,6 @@
  "sheetOrder": [
   "Title Page",
   "Fund and Source Breakdown",
-  "Balance Export",
   "CONV FILE",
   "Loan Source",
   "CIT Balances",
@@ -104,14 +103,14 @@
     "",
     "BALALLOC",
     "Alerus Balances and Allocations",
-    9,
+    10,
     ""
    ],
    [
     "",
     "LOAN_SOURCE",
     "Loan Source",
-    1,
+    2,
     ""
    ],
    [
@@ -166,13 +165,6 @@
    [
     "",
     "",
-    "Balance Export",
-    8,
-    ""
-   ],
-   [
-    "",
-    "",
     "CONV FILE",
     2,
     ""
@@ -181,7 +173,7 @@
     "",
     "",
     "Loan Source",
-    1,
+    2,
     ""
    ],
    [
@@ -313,80 +305,6 @@
     ""
    ]
   ],
-  "Balance Export": [
-   [
-    "Case Number",
-    "Region",
-    "SSN",
-    "Source",
-    "Fund",
-    "Total"
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900000101",
-    "Employee 401",
-    "SAMPLE GROWTH FUND",
-    12000
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900000101",
-    "Employer Profit Sharing",
-    "SAMPLE GROWTH FUND",
-    3000
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900000101",
-    "Employee 401",
-    "SAMPLE BOND FUND",
-    2500
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900000102",
-    "Employee 401",
-    "SAMPLE GROWTH FUND",
-    5000
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900000102",
-    "ROTH Deferral",
-    "SAMPLE GROWTH FUND",
-    1500
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900000102",
-    "Employer Safe Harbor",
-    "SAMPLE BOND FUND",
-    800
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900000103",
-    "Employee 401",
-    "SAMPLE BOND FUND",
-    2000
-   ],
-   [
-    "AB12345   67890",
-    "CORP",
-    "900000103",
-    "Employee Rollover",
-    "SAMPLE BOND FUND",
-    10000
-   ]
-  ],
   "CONV FILE": [
    [
     "Case Number",
@@ -427,7 +345,13 @@
     "900000101",
     "",
     "Employee 401",
-    4321.09
+    3021.09
+   ],
+   [
+    "900000101",
+    "",
+    "Employer Profit Sharing",
+    1300
    ]
   ],
   "CIT Balances": [
@@ -629,9 +553,22 @@
     "LOAN FUND",
     "Employee 401",
     0,
-    4321.09,
+    3021.09,
     0,
-    4321.09,
+    3021.09,
+    "A",
+    ""
+   ],
+   [
+    "123456",
+    "900000101",
+    "SAMPLE, ALEX J",
+    "LOAN FUND",
+    "Employer Profit Sharing",
+    0,
+    1300,
+    0,
+    1300,
     "A",
     ""
    ],
@@ -715,7 +652,15 @@
     "SAMPLE, ALEX J",
     "",
     "Employee 401",
-    4321.09,
+    3021.09,
+    ""
+   ],
+   [
+    "900000101",
+    "SAMPLE, ALEX J",
+    "",
+    "Employer Profit Sharing",
+    1300,
     ""
    ]
   ],

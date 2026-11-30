@@ -1,4 +1,15 @@
+RUN DATE: 12/04/2025                    ADP RETIREMENT SERVICES                         PAGE    1
+PLAN NUM: 123456   SAMPLE MANUFACTURING CO 401(K) PLAN
+
+                                         GROSS CNTR YTD      CONV BALANCE              COST            SHARES
 TOTALS BY SOURCE
-SOURCE R  0.00  0.00  1250.00
+SOURCE A  EMPLOYEE BEFORE-TAX                  18,720.00         87,450.50         71,709.41            0.0000
+SOURCE D  EMPLOYER MATCH                        6,485.00         26,650.25         21,853.21            0.0000
+SOURCE O  EMPLOYEE ROTH 401(K)                  5,295.00         31,025.75         25,441.12            0.0000
+SOURCE R  ROTH ROLLOVER                             0.00         28,750.00         23,575.00            0.0000
+
 TOTALS BY FUND
-FUND AA  0.00  0.00  1250.00
+FUND C3  STABLE VALUE FUND                      2,875.00         16,500.00         13,530.00         1650.0000
+FUND P6  TARGET DATE 2045 FUND                 27,625.00        157,376.50        129,048.73         6473.7351
+
+OTOTAL                                                          173,876.50
