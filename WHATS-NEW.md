@@ -143,6 +143,7 @@ These are in the app now and haven't been given a version number yet.
 - **A shorter DC Summary from the Plan Review Document.** About thirty fields the team doesn't need are left off, such as Plan Number, Plan Year, the compensation details, catch-up contributions and Minimum Loan Amount. What's left is the part you use.
 
 ### Fixed
+- **Empower summary totals.** Some funds and sources in the Empower summary file were read as 0.00, so the totals check flagged them as off. The app now reads the right column every time.
 - **Partial Empower files.** Empower files with extra words in front of the name (like a PARTIAL extract for one division) are now recognized instead of showing "Vendor Not Recognized".
 - **Zero balances ignored.** Sources or funds that add up to zero in the vendor file no longer show as missing from the mapping file.
 - **No more wrapped text when pasting.** Copied totals now paste into Excel without wrap text turned on.

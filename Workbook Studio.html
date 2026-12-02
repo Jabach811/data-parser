@@ -20161,7 +20161,24 @@ body.case-studio {
       return picked ? parseSummaryNumberToken(picked) : NaN;
     }
 
+    /* Every value row reads codes first, then ASSETS, UNITS, CHARGES, NET_ASSETS and maybe NET_UNITS.
+       Counting values after the codes holds even when the columns drift or are tab-separated. */
+    function valueTokensAfterCodes(line) {
+      var tokens = trimValue(line).split(/\s+/);
+      var last = -1;
+      for (var t = 0; t < tokens.length; t += 1) {
+        if (/[A-Za-z]/.test(tokens[t])) { last = t; }
+      }
+      var start = last + 1;
+      if (last >= 0 && !/^sum$/i.test(tokens[last]) && /^\d+$/.test(tokens[start] || "")) { start += 1; }
+      return tokens.slice(start).filter(isSummaryNumberToken);
+    }
+
     function extractNetAssets(line) {
+      var values = valueTokensAfterCodes(line);
+      if (values.length >= 4) {
+        return parseSummaryNumberToken(values[3]);
+      }
       var byColumn = extractNetAssetsByColumn(line);
       if (!isNaN(byColumn)) {
         return byColumn;
@@ -20242,7 +20259,7 @@ body.case-studio {
           currentMoneyType = "";
           continue;
         }
-        var moneyTypeTokens = trimmed.split(/\s{2,}/).filter(Boolean);
+        var moneyTypeTokens = trimmed.split(/\s{2,}|	/).filter(Boolean);
         if (moneyTypeTokens.length >= 2 && /^\d{6}-\d{2}$/.test(moneyTypeTokens[0])) {
           currentMoneyType = normalizeEmpowerSummaryCode(moneyTypeTokens[1], "source");
         } else if (moneyTypeTokens.length >= 3 &&
@@ -20260,7 +20277,7 @@ body.case-studio {
           section = "";
           continue;
         }
-        var fundTokens = trimmed.split(/\s{2,}/).filter(Boolean);
+        var fundTokens = trimmed.split(/\s{2,}|	/).filter(Boolean);
         var fundCode = "";
         var fundNetAssets = extractNetAssets(line);
         if (fundTokens.length >= 2 && /^\d{6}-\d{2}$/.test(fundTokens[0])) {
@@ -43673,6 +43690,7 @@ These are in the app now and haven't been given a version number yet.
 - **A shorter DC Summary from the Plan Review Document.** About thirty fields the team doesn't need are left off, such as Plan Number, Plan Year, the compensation details, catch-up contributions and Minimum Loan Amount. What's left is the part you use.
 
 ### Fixed
+- **Empower summary totals.** Some funds and sources in the Empower summary file were read as 0.00, so the totals check flagged them as off. The app now reads the right column every time.
 - **Partial Empower files.** Empower files with extra words in front of the name (like a PARTIAL extract for one division) are now recognized instead of showing "Vendor Not Recognized".
 - **Zero balances ignored.** Sources or funds that add up to zero in the vendor file no longer show as missing from the mapping file.
 - **No more wrapped text when pasting.** Copied totals now paste into Excel without wrap text turned on.
@@ -44068,6 +44086,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - RPT-957 reader: `parseVoya957Text` keeps the code letter of every amount by column (`row.codes`, with `contrib`, `earnings`, `payments`, `loans` and `other` lists, each letter once), in place of the Other-only `otherCodes`. `VOYA_957_STATUS_RE` captures the status code and participants carry `statusCode`. Plan-totals rows go to their own `planRows` list. Voya, Milliman, Alerus and Ameritas output is unchanged.
 
 ### Fixed
+- Empower summary (`s<plan>`) totals read as 0.00 for some funds and sources (e.g. FSMAX, BTK, EER) when the value columns don't sit under their headings or are tab-separated: `extractNetAssets` matched NET_ASSETS by character position and otherwise fell back to the second-to-last number, which is CHARGES when NET_UNITS is blank. It now takes the 4th value after the codes (ASSETS, UNITS, CHARGES, NET_ASSETS) when a row has four or more, and the money type and fund code splits also break on tabs.
 - Empower files whose names carry a prefix before `d<plan>` / `s<plan>` (a partial, filtered extract such as `PARTIAL-DCFLof__ d516485-01_TEST__2026-12-02 112018.txt`) were rejected as "Vendor Not Recognized", because the name rules only matched at the start of the name. `EMPOWER_INPUT_FILE_RE` and `EMPOWER_SUMMARY_FILE_RE` now match `d<digits>` / `s<digits>` at the start or after a space, underscore or hyphen; used by both vendor detection and `parseEmpowerFolderSource`.
 - Mapping reconciliation: a source or fund code whose parsed total rounds to 0.00 and isn't on the mapping is skipped by `compareTotalsToMapping`, so it no longer shows as missing from mapping or holds the export. Codes with a balance are checked as before.
 - Copied tables pasted into Excel with wrap text on. The shared `copyTable` now marks every cell `white-space:nowrap`; used by the Source totals, Fund totals and Fund Management Calendar copy buttons.
