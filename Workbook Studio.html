@@ -698,13 +698,14 @@ h1,h2,h3{text-wrap:balance}
 .summary-validation-detail{font-size:12.5px;color:var(--ink-2);line-height:1.55}
 .summary-validation-detail table{
   width:100%;border-collapse:collapse;margin-top:8px;
-  font-family:var(--font-mono);font-size:11.5px;font-variant-numeric:tabular-nums;
+  font-family:var(--font-ui);font-size:13px;font-variant-numeric:tabular-nums;table-layout:fixed;
 }
+.summary-validation-detail+.summary-validation-detail{margin-top:12px}
 .summary-validation-detail th,.summary-validation-detail td{
   text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);
 }
-.summary-validation-detail th{font-weight:500;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase;font-size:10px}
-.summary-validation-detail td:last-child,.summary-validation-detail th:last-child{text-align:right}
+.summary-validation-detail th{font-weight:500;color:var(--ink-3);font-size:12px}
+.summary-validation-detail td:not(:first-child),.summary-validation-detail th:not(:first-child){text-align:right}
 .summary-validation-detail tr.is-total td{border-top:1px solid var(--line-2);border-bottom:0;font-weight:600}
 #summaryValidationPanel:empty{display:none}
 
@@ -35757,10 +35758,10 @@ body.case-studio {
     var html = "";
     if (allPass) {
       html += "<div class=\"summary-validation-status is-pass\">" +
-        "<strong>Summary Validation Passed</strong>" +
+        "<strong>Vendor totals match</strong>" +
         (compareSourceTotals ?
-          "Fund totals (" + Object.keys(allFundKeys).length + ") and source totals (" + Object.keys(allSourceKeys).length + ") from the supplemental summary match the computed record totals." :
-          "Fund totals (" + Object.keys(allFundKeys).length + ") from the supplemental summary match the computed record totals. Source totals were extracted from summary money-type labels and were not compared automatically.") +
+          "All " + Object.keys(allFundKeys).length + " fund totals and " + Object.keys(allSourceKeys).length + " source totals in the vendor's summary report match what the participant records add up to." :
+          "All " + Object.keys(allFundKeys).length + " fund totals in the vendor's summary report match what the participant records add up to. Source totals weren't compared, because the summary names sources differently from the records.") +
         "</div>";
     } else {
       var offLine;
@@ -35773,15 +35774,15 @@ body.case-studio {
           .map(function (p) { return p[0] + " " + p[1] + (p[0] === 1 ? "" : "s"); }).join(" and ") + " are off.";
       }
       html += "<div class=\"summary-validation-status is-fail\" data-off=\"" + escapeHtml(offLine) + "\">" +
-        "<strong>Summary Validation Failed</strong>" +
+        "<strong>Vendor totals don't match</strong>" +
         (compareSourceTotals ?
-          "Differences found between the supplemental summary and computed record totals." :
-          "Differences found between the supplemental summary fund totals and computed record totals. Source totals were extracted from summary money-type labels and were not compared automatically.") +
+          "The vendor's summary report and the participant records add up to different totals." :
+          "The fund totals in the vendor's summary report don't match what the participant records add up to. Source totals weren't compared, because the summary names sources differently from the records.") +
         "</div>";
       if (fundDiffs.length > 0) {
         html += "<div class=\"summary-validation-detail\">" +
-          "<strong>Fund Mismatches (" + fundDiffs.length + ")</strong>" +
-          "<table><tr><th>Fund</th><th>Summary</th><th>Computed</th><th>Diff</th></tr>";
+          "<strong>Funds that don't match (" + fundDiffs.length + ")</strong>" +
+          "<table><tr><th>Fund</th><th>Vendor's summary</th><th>Participant records</th><th>Difference</th></tr>";
         for (i = 0; i < fundDiffs.length; i += 1) {
           html += "<tr><td>" + escapeHtml(fundDiffs[i].code) + "</td>" +
             "<td>" + formatTotalAmount(fundDiffs[i].summary) + "</td>" +
@@ -35792,8 +35793,8 @@ body.case-studio {
       }
       if (sourceDiffs.length > 0) {
         html += "<div class=\"summary-validation-detail\">" +
-          "<strong>Source Mismatches (" + sourceDiffs.length + ")</strong>" +
-          "<table><tr><th>Source</th><th>Summary</th><th>Computed</th><th>Diff</th></tr>";
+          "<strong>Sources that don't match (" + sourceDiffs.length + ")</strong>" +
+          "<table><tr><th>Source</th><th>Vendor's summary</th><th>Participant records</th><th>Difference</th></tr>";
         for (i = 0; i < sourceDiffs.length; i += 1) {
           html += "<tr><td>" + escapeHtml(sourceDiffs[i].code) + "</td>" +
             "<td>" + formatTotalAmount(sourceDiffs[i].summary) + "</td>" +
@@ -43177,6 +43178,7 @@ These are in the app now and haven't been given a version number yet.
 - **Ascensus Deferrals, one row per person.** Each person gets one row, with a column for each money type showing their contribution rate. With a mapping file, the columns use the source names.
 
 ### Better
+- **Clearer totals check.** The tables that compare the vendor's summary with the participant records use the normal app font, line up, and say plainly where each number comes from: Vendor's summary, Participant records and Difference.
 - **Extra sources on the mapping are now a warning.** A Source Mapping row with no SRC I and nothing filled in from E to J is flagged as an unmapped extra source instead of failing the check. If E to J have entries but SRC I is blank, it still fails.
 - **#N/A ref numbers are now a warning.** A TR Ref No of #N/A on Fund Mapping is treated as blank, with a warning that the lookup likely came out wrong.
 - **Alight YTD and Deferrals read by name.** YTD now shows each person's year-to-date contributions by source name and one total for hours. Deferral columns use the source name instead of its number.
@@ -43552,6 +43554,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Three-step layout (Files, Review, Export), from the "Workbook Studio three-step layout" design handoff. Added as `<style id="three-step-style">` and `<script id="three-step-runtime">` at the end of the page; it runs only in the workbook concept and adds `body.ts-on`, which hides the old masthead and console. The existing engine elements (case fields, `#dataSourceSelect`, `#vpUnresolved`, `#dpcActiveFiles`, `#errorText`, `#pendingFilesPanel`, `#dpcTabs`, `#dpcTableCard`, `#summaryValidationPanel`, `#dpcMapping`, the vendor guide, Settings) are moved into the new layout, not copied, so every handler keeps working. Files: a Read group per vendor, the mapping row, a Needs-you card for unresolved codes with a count badge on the step. Review: totals, sheet pills with an All-sheets popover (row counts), and Sheet / Checks / Breakdown modes. Export: a checklist (Files, Mapping, Totals), save options, and a finished screen. Export still goes through the hidden `#exportWorkbookBtn` / `#vpOverrideBtn`; the runtime answers the conversion dialog and the export confirm itself while `body.ts-exporting` hides them. When the engine holds the export, the button reads "Export Workbook \u00B7 N to fix first" and takes you to Files with the codes open. Settings, What's new and the vendor guide open as slide-overs. Below 600px wide the case fields stack, the totals go to one column, the sheet pills get their own row, and the case name and What's new button leave the top bar (What's new stays in Settings).
 - `window.workbookStudio` gains `getExportMappingDecision`, `getVendorReportCatalog`, `getSelectedSourceKey`, `chooseExportFolder`, `clearExportFolder`, `getExportFolderName` and `setSaveSeparate` for the new layout.
 ### Changed
+- Totals check tables (`.summary-validation-detail`): set in the UI font (`--font-ui`, 13px) instead of mono, sentence-case 12px headers, every number column right-aligned, `table-layout:fixed` so the Funds and Sources tables line up, 12px gap between them. Wording in `validateSupplementalSummary`: "Vendor totals match" / "Vendor totals don't match", "Funds that don't match (n)" / "Sources that don't match (n)", columns Vendor's summary / Participant records / Difference (were Summary / Computed / Diff). Classes and `data-off` unchanged.
 - Source Mapping: a CIT row with a blank K (SRC I) is no longer an error when E through J are also blank. It is listed as a row warning (an unmapped, extra source) and still left out of the mapping. A blank K with anything in E through J is still an error.
 - Fund Mapping: a G (TR Ref No) of `#N/A` is read as blank and listed as a row warning instead of failing the TR Ref No format check. The row's G value is cleared, so the ref-and-amount checks, the ref totals and the CONV Ref Number all see it as blank.
 - Mapping row warnings (`.mp-error-row.is-warn`) now use the amber warning colors instead of the error red.

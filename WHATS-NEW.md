@@ -70,6 +70,7 @@ These are in the app now and haven't been given a version number yet.
 - **Ascensus Deferrals, one row per person.** Each person gets one row, with a column for each money type showing their contribution rate. With a mapping file, the columns use the source names.
 
 ### Better
+- **Clearer totals check.** The tables that compare the vendor's summary with the participant records use the normal app font, line up, and say plainly where each number comes from: Vendor's summary, Participant records and Difference.
 - **Extra sources on the mapping are now a warning.** A Source Mapping row with no SRC I and nothing filled in from E to J is flagged as an unmapped extra source instead of failing the check. If E to J have entries but SRC I is blank, it still fails.
 - **#N/A ref numbers are now a warning.** A TR Ref No of #N/A on Fund Mapping is treated as blank, with a warning that the lookup likely came out wrong.
 - **Alight YTD and Deferrals read by name.** YTD now shows each person's year-to-date contributions by source name and one total for hours. Deferral columns use the source name instead of its number.
