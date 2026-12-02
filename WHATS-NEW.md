@@ -142,6 +142,7 @@ These are in the app now and haven't been given a version number yet.
 - **A shorter DC Summary from the Plan Review Document.** About thirty fields the team doesn't need are left off, such as Plan Number, Plan Year, the compensation details, catch-up contributions and Minimum Loan Amount. What's left is the part you use.
 
 ### Fixed
+- **Zero balances ignored.** Sources or funds that add up to zero in the vendor file no longer show as missing from the mapping file.
 - **No more wrapped text when pasting.** Copied totals now paste into Excel without wrap text turned on.
 - **Case details lined up.** Case number, plan name and vendor now sit in three even boxes across the Files step. The plan name box no longer runs into the vendor box.
 - **Case number added after loading.** If you typed the case number after loading the files, the sheets on Review showed a blank Case Number. They now fill in as soon as you finish typing it.
