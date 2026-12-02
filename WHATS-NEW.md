@@ -7,6 +7,8 @@ A plain-language history of the app, newest first. Each update has a version num
 These are in the app now and haven't been given a version number yet.
 
 ### New
+- **Cash conversions.** A mapping file with no fund mapping (one "Cash Conversion" cell, or the TOA pasted in) no longer fails. The app says "No fund mapping found, cash conversion assumed" and skips the fund checks.
+- **Fund Management Calendar entry.** Once the mapping file is loaded, a Fund Management Calendar sheet lists each new fund with its descriptor code and amount, ready for the team calendar. Click Copy rows and paste it straight in. Add your name under Settings so the Event column reads CTS - your name; the sheet reminds you if it's missing.
 - **Clear sign your files loaded.** When your files finish loading, a green check shows how many files were read and how many sheets are ready, with a link straight to the reports.
 - **Alight extra reports.** Drop the Employment History, Prior Year Closing Balance and Required Minimum Distribution workbooks with the Alight files. You get an Employment History sheet (hire, term, rehire and death dates), a Prior Year sheet (SSN and total), and a filled-in RMD template.
 - **More Alight sheets.** CIT Balances, CIT Elections and a new Employment Status sheet that shows each person's status history (so rehires are clear) and original hire date.
@@ -140,6 +142,7 @@ These are in the app now and haven't been given a version number yet.
 - **A shorter DC Summary from the Plan Review Document.** About thirty fields the team doesn't need are left off, such as Plan Number, Plan Year, the compensation details, catch-up contributions and Minimum Loan Amount. What's left is the part you use.
 
 ### Fixed
+- **No more wrapped text when pasting.** Copied totals now paste into Excel without wrap text turned on.
 - **Case details lined up.** Case number, plan name and vendor now sit in three even boxes across the Files step. The plan name box no longer runs into the vendor box.
 - **Case number added after loading.** If you typed the case number after loading the files, the sheets on Review showed a blank Case Number. They now fill in as soon as you finish typing it.
 - **TIAA CIT Balances.** This sheet came out empty. It now fills from the ACCUM file's transfer amount, by fund code and source.

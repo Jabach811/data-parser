@@ -652,6 +652,7 @@ h1,h2,h3{text-wrap:balance}
 .breakdown-row-total .breakdown-key{color:var(--ink)}
 .breakdown-empty{font-size:12.5px;color:var(--ink-3);padding:6px 0}
 .breakdown-title-end{display:flex;align-items:baseline;gap:14px}
+.fmc-name-note{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--warn)}
 .breakdown-copy{border:0;background:none;padding:0;color:var(--brand, var(--accent-strong));font:500 13px/1 var(--font-ui);letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* discard list */
@@ -2165,6 +2166,7 @@ body.studio-ribbon #settingsPanel .ws-settings-hint{font-size:var(--ws-font-smal
 .ws-choice-row button:hover{background:var(--fill)}
 .ws-choice-row button[aria-pressed=true]{background:var(--brand-tint);border-color:var(--brand);color:var(--brand);font-weight:600}
 .ws-settings-hint{font-size:var(--ws-font-small);line-height:1.5;color:var(--ink-3);margin:9px 0 0}
+.ws-name-input{display:block;width:100%;height:40px;padding:0 12px;border:1px solid var(--line-mid);border-radius:6px;background:var(--surface);color:var(--ink);font:400 var(--ws-font-label)/1.4 var(--font-ui)}
 .ws-settings-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:16px}
 #ws-preference-status{font-size:var(--ws-font-small);line-height:1.45;color:var(--ink-3);flex:1 1 150px}
 .ws-reset-appearance{padding:7px 8px;min-height:36px;background:transparent;color:var(--brand);border:1px solid transparent;border-radius:4px;font:400 var(--ws-font-small)/1.4 var(--font-ui);cursor:pointer}
@@ -2508,7 +2510,7 @@ body.case-studio {
   let saved={};
   try{const value=JSON.parse(localStorage.getItem(key));if(value&&typeof value==='object'&&!Array.isArray(value))saved=value;}catch(error){}
   const palette=legacy[saved.palette]||saved.palette;
-  let settings={palette:Object.hasOwn(palettes,palette)?palette:defaults.palette,mode:saved.mode==='dark'?'dark':'light',density:saved.density==='compact'?'compact':'roomy',textSize:Object.hasOwn(sizes,saved.textSize)?saved.textSize:'standard'};
+  let settings={name:typeof saved.name==='string'?saved.name:'',palette:Object.hasOwn(palettes,palette)?palette:defaults.palette,mode:saved.mode==='dark'?'dark':'light',density:saved.density==='compact'?'compact':'roomy',textSize:Object.hasOwn(sizes,saved.textSize)?saved.textSize:'standard'};
   let panel,toggle,status;
   function apply(){
     for(const name of [...body.classList])if(name.startsWith('pal-'))body.classList.remove(name);
@@ -2520,6 +2522,7 @@ body.case-studio {
     const themeColor=document.querySelector('meta[name="theme-color"]');
     if(themeColor)themeColor.content=settings.mode==='dark'?'#202020':'#f5f5f5';
     if(panel)for(const [dataKey,value]of Object.entries(settings)){
+      if(dataKey==='name')continue;
       const attribute='data-'+dataKey.replace(/[A-Z]/g,letter=>'-'+letter.toLowerCase());
       panel.querySelectorAll('['+attribute+']').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset[dataKey]===value)));
     }
@@ -2533,12 +2536,13 @@ body.case-studio {
     panel=document.getElementById('settingsPanel');toggle=document.getElementById('settingsBtn');
     if(!panel||!toggle)return;
     panel.classList.add('ws-settings');panel.setAttribute('aria-labelledby','ws-settings-title');
-    panel.removeAttribute('aria-label');toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-label','Appearance settings');
+    panel.removeAttribute('aria-label');toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-label','Settings');
     panel.innerHTML=`
       <div class="ws-settings-heading">
-        <div><h2 id="ws-settings-title">Appearance</h2><p>Make yourself comfortable.</p></div>
+        <div><h2 id="ws-settings-title">Settings</h2><p>Saved in this browser.</p></div>
         <button type="button" class="ws-settings-close" aria-label="Close settings" title="Close settings"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
       </div>
+      <fieldset class="ws-settings-section"><legend><label for="ws-name">Your name</label></legend><input id="ws-name" class="ws-name-input" type="text" autocomplete="name" placeholder="First and last name"><p class="ws-settings-hint">Goes on the Fund Management Calendar entry as CTS - your name.</p></fieldset>
       <fieldset class="ws-settings-section"><legend>App color</legend><div class="ws-palette-grid">
         ${Object.entries(palettes).map(([value,label])=>`<button type="button" class="ws-palette" data-palette="${value}" aria-pressed="false"><span class="ws-palette-preview" aria-hidden="true"><span class="ws-palette-check"><svg viewBox="0 0 16 16" focusable="false"><path d="m4 8 2.5 2.5L12 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>${label}</span></button>`).join('')}
       </div></fieldset>
@@ -2547,6 +2551,10 @@ body.case-studio {
       <fieldset class="ws-settings-section"><legend>Spacing</legend><div class="ws-choice-row"><button type="button" data-density="roomy">Comfortable</button><button type="button" data-density="compact">Compact</button></div></fieldset>
       <div class="ws-settings-footer"><span id="ws-preference-status" role="status" aria-live="polite"></span><button type="button" class="ws-reset-appearance">Reset appearance</button></div>`;
     status=document.getElementById('ws-preference-status');
+    const nameInput=document.getElementById('ws-name');
+    nameInput.value=settings.name;
+    nameInput.addEventListener('input',()=>{settings.name=nameInput.value.trim();save('Name saved.');});
+    nameInput.addEventListener('change',()=>document.dispatchEvent(new CustomEvent('ws-name-change')));
     function close(restoreFocus=false){panel.hidden=true;toggle.setAttribute('aria-expanded','false');if(restoreFocus)toggle.focus();}
     toggle.addEventListener('click',()=>{
       const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
@@ -2555,7 +2563,7 @@ body.case-studio {
     panel.addEventListener('click',event=>{
       const button=event.target.closest('button');if(!button||!panel.contains(button))return;
       if(button.classList.contains('ws-settings-close')){close(true);return;}
-      if(button.classList.contains('ws-reset-appearance')){settings={...defaults};apply();save('Default appearance restored.');return;}
+      if(button.classList.contains('ws-reset-appearance')){settings={...defaults,name:settings.name};apply();save('Default appearance restored.');return;}
       let message='';
       if(Object.hasOwn(palettes,button.dataset.palette)){settings.palette=button.dataset.palette;message=palettes[settings.palette]+' color saved.';}
       else if(['light','dark'].includes(button.dataset.mode)){settings.mode=button.dataset.mode;message=button.textContent+' appearance saved.';}
@@ -24155,7 +24163,7 @@ body.case-studio {
       }
       parts.push("</ul></div>");
     } else {
-      parts.push("<div class=\"mp-section\"><div class=\"mp-success\">Workbook passed validation. Details below show what was matched.</div></div>");
+      parts.push("<div class=\"mp-section\"><div class=\"mp-success\">Workbook passed validation. " + (state.cashConversion ? "No fund mapping found, cash conversion assumed." : "Details below show what was matched.") + "</div></div>");
     }
 
     // Sheets found + CIT counts combined
@@ -24171,7 +24179,7 @@ body.case-studio {
       parts.push("<div class=\"mp-section-title\">Sheets Found</div>");
       parts.push("<div class=\"mp-sheet-pair\">");
       parts.push("<div class=\"mp-sheet-item\"><div class=\"mp-sheet-lbl\">Source</div><div class=\"mp-sheet-name\">" + escapeHtml(state.workbookSheets.source || "Not found") + "</div>" + (srcCit !== null ? "<div class=\"mp-sheet-cit\"><div class=\"mp-sheet-cit-lbl\">CIT Rows</div><div class=\"mp-sheet-cit-val" + (srcErrors.length ? " has-errors" : "") + "\">" + String(srcCit) + "</div></div>" : "") + "</div>");
-      parts.push("<div class=\"mp-sheet-item\"><div class=\"mp-sheet-lbl\">Fund</div><div class=\"mp-sheet-name\">" + escapeHtml(state.workbookSheets.fund || "Not found") + "</div>" + (fndCit !== null ? "<div class=\"mp-sheet-cit\"><div class=\"mp-sheet-cit-lbl\">CIT Rows</div><div class=\"mp-sheet-cit-val" + (fndErrors.length ? " has-errors" : "") + "\">" + String(fndCit) + "</div></div>" : "") + "</div>");
+      parts.push("<div class=\"mp-sheet-item\"><div class=\"mp-sheet-lbl\">Fund</div><div class=\"mp-sheet-name\">" + escapeHtml(state.workbookSheets.fund || (state.cashConversion ? "None, cash conversion" : "Not found")) + "</div>" + (fndCit !== null ? "<div class=\"mp-sheet-cit\"><div class=\"mp-sheet-cit-lbl\">CIT Rows</div><div class=\"mp-sheet-cit-val" + (fndErrors.length ? " has-errors" : "") + "\">" + String(fndCit) + "</div></div>" : "") + "</div>");
       parts.push("</div>");
       // Error rows still surface below the cards if present
       if (srcErrors.length) {
@@ -24357,6 +24365,7 @@ body.case-studio {
       var hasValidationWarnings = !!(mappingState && mappingState.warnings && mappingState.warnings.length);
       setMappingImportContent(
         hasValidationWarnings ? "Validated With Warnings" : "Mapping File Validated",
+        mappingState.cashConversion ? "Ready for export. No fund mapping found, cash conversion assumed." + (hasValidationWarnings ? " Review warnings below." : "") :
         hasValidationWarnings ? "Validated workbook ready for export. Review warnings below." : "Validated workbook ready for export",
         "",
         true,
@@ -26039,8 +26048,37 @@ body.case-studio {
     if (!sourceSheetName) {
       errors.push("Missing Source Mapping tab.");
     }
-    if (!fundSheetName) {
-      warnings.push("Fund Mapping tab was not found; fund mapping checks will be skipped.");
+    fundRows = fundSheet ? rowsOf(fundSheet) : [];
+    fundValidation = fundSheet ? validateMappingSheet("Fund Mapping", fundRows, [
+      { index: 0, letter: "A", name: "Filter", aliases: ["Filter Code"] },
+      { index: 1, letter: "B", name: "PR Fund Code", aliases: ["Previous Fund Code"] },
+      { index: 2, letter: "C", name: "Fund Split Percent", aliases: ["Split", "Contribution Allocation Percent"] },
+      { index: 3, letter: "D", name: "Rounding IND", aliases: ["Rounded Indicator"] },
+      { index: 4, letter: "E", name: "Takeover Amt", aliases: ["Takeover Amount"] },
+      { index: 5, letter: "F", name: "Fund Amount", aliases: ["Total Amount"] },
+      { index: 6, letter: "G", name: "TR Ref No", aliases: ["TR Ref Number", "Ref Number"] },
+      { index: 16, letter: "Q", name: "Fund Descriptor Code" }
+    ]) : null;
+    // Mapping files are checked before they get here, so a Fund Mapping tab that is missing, has no
+    // headers, or has no fund codes (one "Cash Conversion" cell, or a pasted TOA) means a cash conversion.
+    var cashConversion = !fundValidation || fundValidation.errors.length > 0 ||
+      !fundRows.slice(Math.max(fundValidation.headerRowIndex + 1, 1)).some(function (row) {
+        return row && !isIgnoredFundMappingRow(row);
+      });
+    if (cashConversion) {
+      fundPick = { sheet: null, skipped: [] };
+      fundSheet = null;
+      fundSheetName = "";
+      fundRows = [];
+      fundValidation = {
+        errors: [],
+        warnings: [],
+        headerRowIndex: -1,
+        headerRowNumber: -1,
+        matchedHeaders: [],
+        missingHeaders: [],
+        rowSample: []
+      };
     }
     [[sourcePick, "Source Mapping"], [fundPick, "Fund Mapping"]].forEach(function (pair) {
       if (pair[0].sheet && pair[0].skipped.length) {
@@ -26057,31 +26095,12 @@ body.case-studio {
     }
 
     sourceRows = rowsOf(sourceSheet);
-    fundRows = fundSheet ? rowsOf(fundSheet) : [];
 
     sourceValidation = validateMappingSheet("Source Mapping", sourceRows, [
       { index: 1, letter: "B", name: "Prior Source Code", aliases: ["Previous Source Code"] },
       { index: 10, letter: "K", name: "SRC I", aliases: ["Source I", "Source-Specific Number"] },
       { index: 12, letter: "M", name: "Source Hierarchy - Loans", aliases: ["Source Hierarchy", "Hierarchy", "Decimal Field", "Source Order", "Order of Sources to be used for Hierarchy (Number Sequentially) (Used for Elections & Loans)"] }
     ]);
-    fundValidation = fundSheet ? validateMappingSheet("Fund Mapping", fundRows, [
-      { index: 0, letter: "A", name: "Filter", aliases: ["Filter Code"] },
-      { index: 1, letter: "B", name: "PR Fund Code", aliases: ["Previous Fund Code"] },
-      { index: 2, letter: "C", name: "Fund Split Percent", aliases: ["Split", "Contribution Allocation Percent"] },
-      { index: 3, letter: "D", name: "Rounding IND", aliases: ["Rounded Indicator"] },
-      { index: 4, letter: "E", name: "Takeover Amt", aliases: ["Takeover Amount"] },
-      { index: 5, letter: "F", name: "Fund Amount", aliases: ["Total Amount"] },
-      { index: 6, letter: "G", name: "TR Ref No", aliases: ["TR Ref Number", "Ref Number"] },
-      { index: 16, letter: "Q", name: "Fund Descriptor Code" }
-    ]) : {
-      errors: [],
-      warnings: [],
-      headerRowIndex: -1,
-      headerRowNumber: -1,
-      matchedHeaders: [],
-      missingHeaders: [],
-      rowSample: []
-    };
 
     sourceMeta = {
       headers: sourceRows.length ? sourceRows[Math.max(sourceValidation.headerRowIndex, 0)] || [] : [],
@@ -26175,7 +26194,7 @@ body.case-studio {
       if (rolloverSourceI.warning) {
         warnings.push(rolloverSourceI.warning);
       }
-      return buildValidatedMappingState(
+      var validState = buildValidatedMappingState(
         null,
         fileName,
         sourceSheetName,
@@ -26194,6 +26213,8 @@ body.case-studio {
           fundDataStart: fundDataStart + 1
         }
       );
+      validState.cashConversion = cashConversion;
+      return validState;
     }
 
     return {
@@ -34030,8 +34051,10 @@ body.case-studio {
       "<div>" +
       "<h3>" + escapeHtml(reportLabel) + "</h3>" +
       "<p class=\"muted\">" + (showLayout ? "How this report is read from the file (" + layouts.length + " columns)" : "Showing " + visibleRows.length + " of " + rowCount + " row(s)") + "</p>" +
+      (reportCode === "sheet:" + FUND_MANAGEMENT_SHEET && !preparerName() ? "<p class=\"fmc-name-note\">Your name isn't set, so Event shows only CTS -. Add your name in Settings.</p>" : "") +
       "</div>" +
       "<div class=\"report-card-actions\">" +
+      (reportCode === "sheet:" + FUND_MANAGEMENT_SHEET ? "<button class=\"report-toggle\" type=\"button\" data-copy-fmc>Copy rows</button>" : "") +
       (rowCount > PREVIEW_ROW_LIMIT && !showLayout ? "<button class=\"report-toggle\" type=\"button\" data-toggle-report=\"" + escapeHtml(reportCode) + "\">" + (showAll ? "Show Less" : "Show All") + "</button>" : "") +
       (reportCode.indexOf("sheet:") === 0 ? "" : "<button class=\"report-toggle\" type=\"button\" data-layout-report=\"" + escapeHtml(reportCode) + "\" aria-pressed=\"" + showLayout + "\">" + (showLayout ? "Show data" : "How it\u2019s read") + "</button>") +
       (reportCode.indexOf("sheet:") === 0 ? "" : "<button class=\"report-download\" type=\"button\" data-download-report=\"" + escapeHtml(reportCode) + "\">Download Report</button>") +
@@ -35397,7 +35420,7 @@ body.case-studio {
     var statusTitle = hasIssues ? "Reconciliation failed" : "Reconciliation passed";
     var statusNote = hasIssues ?
       "There are " + String(sourceIssues + fundIssues) + " mismatch(es) that need attention." :
-      (hasFundMappingSheet ? "All parsed source and fund totals matched the mapping workbook." : "Source totals matched the mapping workbook. Fund Mapping was not provided, so fund reconciliation was skipped.");
+      (hasFundMappingSheet ? "All parsed source and fund totals matched the mapping workbook." : "Source totals matched the mapping workbook. No fund mapping found, cash conversion assumed, so funds weren't checked.");
     if (mappingOnlyTotal) {
       statusNote += " Mapping-only codes are allowed and listed below.";
     }
@@ -37328,6 +37351,76 @@ body.case-studio {
       content: worksheetXml(rows, colDefs, {
         freezeTopRow: true,
         dimensionRef: worksheetRange(rows.length, lastColumn)
+      })
+    };
+  }
+
+  var FUND_MANAGEMENT_SHEET = "Fund Management Calendar";
+  var fundManagementCopyRows = [];
+
+  function preparerName() {
+    try {
+      var saved = JSON.parse(localStorage.getItem("dpc-settings"));
+      return saved && typeof saved.name === "string" ? saved.name.trim() : "";
+    } catch (error) {
+      return "";
+    }
+  }
+
+  /* The Fund Management Calendar entry, laid out like columns A to H of the team's calendar
+     (Batch and # Trnsfrs stay blank). One line per Fund Descriptor Code on the Fund Mapping tab,
+     named from New Fund (Current Fund when New Fund is blank), with its Fund Amounts added up. */
+  function buildFundManagementCalendarSheet(caseNumber, mappingState, sheetNumber) {
+    fundManagementCopyRows = [];
+    if (!mappingState || mappingState.status !== "valid" || !mappingState.fundRows || !mappingState.fundRows.length) {
+      return null;
+    }
+    var start = Math.max(((mappingState.diagnostics && mappingState.diagnostics.fundDataStart) || 2) - 1, 1);
+    var byCode = {};
+    var lines = [];
+    mappingState.fundRows.slice(start).forEach(function (row) {
+      if (!row || isIgnoredFundMappingRow(row)) {
+        return;
+      }
+      var code = cleanMappingValue(row[16]);
+      var amount = parseMappingNumber(row[5]) || parseMappingNumber(row[4]) || 0;
+      if (!code || !amount) {
+        return;
+      }
+      if (!byCode[code]) {
+        byCode[code] = { code: code, name: "", amount: 0 };
+        lines.push(byCode[code]);
+      }
+      byCode[code].name = byCode[code].name || cleanMappingValue(row[13]) || cleanMappingValue(row[7]);
+      byCode[code].amount += amount;
+    });
+    if (!lines.length) {
+      return null;
+    }
+    var caseValue = trimValue(caseNumber || "");
+    var planName = planNameInput ? trimValue(planNameInput.value) : "";
+    var eventName = ("CTS - " + preparerName()).trim();
+    var cols = ["A", "B", "C", "D", "E", "F", "G", "H"];
+    var rows = ["<row r=\"1\">" + ["Case No.", "Case Name", "Event", "Fund Name", "Batch", "# Trnsfrs", "Fund Descr.", "Amount - Deposit"].map(function (header, i) {
+      return textCell(cols[i] + "1", header, 6);
+    }).join("") + "</row>"];
+    lines.forEach(function (line, i) {
+      var r = i + 2;
+      var amount = String(Math.round(line.amount * 100) / 100);
+      fundManagementCopyRows.push([caseValue, planName, eventName, line.name, "", "", line.code, amount]);
+      rows.push("<row r=\"" + r + "\">" + textCell("A" + r, caseValue, 1) + textCell("B" + r, planName, 1) +
+        textCell("C" + r, eventName, 1) + textCell("D" + r, line.name, 1) + textCell("G" + r, line.code, 1) +
+        numberCell("H" + r, amount, 3) + "</row>");
+    });
+    var colDefs = [18, 44, 24, 44, 8, 10, 12, 18].map(function (width, i) {
+      return "<col min=\"" + (i + 1) + "\" max=\"" + (i + 1) + "\" width=\"" + width + "\" customWidth=\"1\"/>";
+    });
+    return {
+      name: FUND_MANAGEMENT_SHEET,
+      path: "xl/worksheets/sheet" + sheetNumber + ".xml",
+      content: worksheetXml(rows, colDefs, {
+        freezeTopRow: true,
+        dimensionRef: worksheetRange(rows.length, 8)
       })
     };
   }
@@ -39566,6 +39659,11 @@ body.case-studio {
       });
     }
 
+    var calendarSheet = fullExport ? buildFundManagementCalendarSheet(caseNumber, mappingState, sheetIndex + 1) : null;
+    if (calendarSheet) {
+      pushSheet(calendarSheet);
+    }
+
     // Cash funds use participants' current elections, so they never go on a CONV tab.
     var convOptions = singleType && singleType.reReg ? { reReg: singleType.reReg } : null;
     if (fullExport && exportConversionPlan && exportConversionPlan.assignments) {
@@ -41536,20 +41634,42 @@ body.case-studio {
         row.querySelector(".breakdown-value").textContent.replace(/,/g, "")
       ]);
     });
+    copyTable(table, { 0: true }, button);
+  });
+
+  /* Copies rows as a table Excel pastes cleanly: no wrap text, and the columns in textColumns
+     kept as text so codes keep their leading zeros. The plain copy is tab-separated. */
+  function copyTable(table, textColumns, button) {
     var text = table.map(function (cells) { return cells.join("\t"); }).join("\r\n");
     var html = "<table>" + table.map(function (cells) {
-      return "<tr><td style='mso-number-format:\"\\@\"'>" + escapeHtml(cells[0]) + "</td><td>" + escapeHtml(cells[1]) + "</td><td>" + escapeHtml(cells[2]) + "</td></tr>";
+      return "<tr>" + cells.map(function (cell, i) {
+        return "<td style='white-space:nowrap" + (textColumns[i] ? ";mso-number-format:\"\\@\"" : "") + "'>" + escapeHtml(cell) + "</td>";
+      }).join("") + "</tr>";
     }).join("") + "</table>";
     function fill(copyEvent) {
       copyEvent.clipboardData.setData("text/html", html);
       copyEvent.clipboardData.setData("text/plain", text);
       copyEvent.preventDefault();
     }
+    var label = button.textContent;
     document.addEventListener("copy", fill);
     var copied = document.execCommand("copy");
     document.removeEventListener("copy", fill);
     button.textContent = copied ? "Copied" : "Copy failed";
-    setTimeout(function () { button.textContent = "Copy"; }, 1500);
+    setTimeout(function () { button.textContent = label; }, 1500);
+  }
+
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-copy-fmc]");
+    if (button && fundManagementCopyRows.length) {
+      copyTable(fundManagementCopyRows, { 0: true, 6: true }, button);
+    }
+  });
+
+  document.addEventListener("ws-name-change", function () {
+    if (lastParseResult) {
+      renderReportBlocks(lastParseResult);
+    }
   });
 
   if (sourceBreakdownClip && sourceFlipWrap) {
@@ -43115,6 +43235,8 @@ A plain-language history of the app, newest first. Each update has a version num
 These are in the app now and haven't been given a version number yet.
 
 ### New
+- **Cash conversions.** A mapping file with no fund mapping (one "Cash Conversion" cell, or the TOA pasted in) no longer fails. The app says "No fund mapping found, cash conversion assumed" and skips the fund checks.
+- **Fund Management Calendar entry.** Once the mapping file is loaded, a Fund Management Calendar sheet lists each new fund with its descriptor code and amount, ready for the team calendar. Click Copy rows and paste it straight in. Add your name under Settings so the Event column reads CTS - your name; the sheet reminds you if it's missing.
 - **Clear sign your files loaded.** When your files finish loading, a green check shows how many files were read and how many sheets are ready, with a link straight to the reports.
 - **Alight extra reports.** Drop the Employment History, Prior Year Closing Balance and Required Minimum Distribution workbooks with the Alight files. You get an Employment History sheet (hire, term, rehire and death dates), a Prior Year sheet (SSN and total), and a filled-in RMD template.
 - **More Alight sheets.** CIT Balances, CIT Elections and a new Employment Status sheet that shows each person's status history (so rehires are clear) and original hire date.
@@ -43248,6 +43370,7 @@ These are in the app now and haven't been given a version number yet.
 - **A shorter DC Summary from the Plan Review Document.** About thirty fields the team doesn't need are left off, such as Plan Number, Plan Year, the compensation details, catch-up contributions and Minimum Loan Amount. What's left is the part you use.
 
 ### Fixed
+- **No more wrapped text when pasting.** Copied totals now paste into Excel without wrap text turned on.
 - **Case details lined up.** Case number, plan name and vendor now sit in three even boxes across the Files step. The plan name box no longer runs into the vendor box.
 - **Case number added after loading.** If you typed the case number after loading the files, the sheets on Review showed a blank Case Number. They now fill in as soon as you finish typing it.
 - **TIAA CIT Balances.** This sheet came out empty. It now fills from the ACCUM file's transfer amount, by fund code and source.
@@ -43427,6 +43550,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- Cash conversion mapping files: when the Fund Mapping tab is missing, fails its header check, or has no row with a PR Fund Code (column B), `validateMappingWorkbook` treats the file as a cash conversion (`cashConversion: true`). Fund checks, fund reconciliation and the Fund Management Calendar are skipped, with no warning; the mapping panel and status read "No fund mapping found, cash conversion assumed." Replaces the old "Fund Mapping tab was not found" warning.
+- Fund Management Calendar sheet (`buildFundManagementCalendarSheet`), added after Fund and Source Breakdown when a valid mapping file with a Fund Mapping tab is loaded. Columns A to H match the team's calendar: Case No., Case Name (Plan Name), Event (`CTS - ` plus the name from Settings), Fund Name (New Fund, N; Current Fund, H, when N is blank), Batch and # Trnsfrs left blank, Fund Descr. (Fund Descriptor Code, Q) and Amount - Deposit (Fund Amount, F, or Takeover Amt, E). One line per descriptor code, amounts added up; rows skipped by `isIgnoredFundMappingRow` or with no code or amount are left out. Its Review card has a Copy rows button (data rows only, case number and code kept as text) and a note when no name is set.
+- Settings: Your name (`dpc-settings.name`, kept by Reset appearance). Changing it redraws the Review cards. Panel title is now Settings.
 - Files-read status block (`.ts-read-ok`, `role="status"`): once vendor files are read and the run is complete, the Files step shows a large green check, "N files read \u00B7 N sheets ready", the detected vendor and load note, and a Go to the reports link (`data-ts-go="review"`). It replaces the plain `.ts-read-line` while shown and reuses the mapping status block styles.
 - Alight reads three extra Excel reports, told apart by their column headings (`ALIGHT_EXTRA_REPORTS`, `readAlightExtraReport`); any other workbook is still read as the Data Dictionary. Each becomes its own tab (`EMPLOYMENT_HISTORY`, `PRIOR_YEAR_BALANCE`, `RMD_REPORT`). SSNs are padded to nine digits, and Excel date serials (including the six-digit 12/31/2299) and M/D/YYYY text are read as dates (`alightSheetDate`). The file names are added to the ALIGHT signature so the workbooks are recognized on their own.
   - Employment History sheet (`buildAlightEmploymentHistory`), one row per SSN: Hire Date is the earliest ACTIVE or BEN* begin date; each TERM gives Term Date (begin) and Rehire Date (end), numbered when someone has more than one; DEATH gives Death Date (begin) and Death Date Change (end). Placeholder dates are blank. Other statuses (LOA, SNSLAY, STDISB, TERMLY, TERMSL and so on) are left out and listed with counts in a load note.
@@ -43635,6 +43761,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - RPT-957 reader: `parseVoya957Text` keeps the code letter of every amount by column (`row.codes`, with `contrib`, `earnings`, `payments`, `loans` and `other` lists, each letter once), in place of the Other-only `otherCodes`. `VOYA_957_STATUS_RE` captures the status code and participants carry `statusCode`. Plan-totals rows go to their own `planRows` list. Voya, Milliman, Alerus and Ameritas output is unchanged.
 
 ### Fixed
+- Copied tables pasted into Excel with wrap text on. The shared `copyTable` now marks every cell `white-space:nowrap`; used by the Source totals, Fund totals and Fund Management Calendar copy buttons.
 - Files step case row (`.ts-details`): the fixed widths (260 / 300 / 240px) plus an inherited 40px gap between Case number and Plan name made the Plan name box overlap its own wrapper and touch the Vendor select. The row is now a three-column grid (`repeat(3,minmax(0,1fr))`, 20px gap) with `.ts-fields` and `.fields` set to `display:contents` and every box at full column width. The vendor guide link and case message span the full row, and below 600px the row stacks to one column.
 - Review sheet tabs sat 5px lower than Checks and Breakdown (the old workbook layout gave `#dpcTabs` a 42px minimum height, bottom-aligned). The tab strip is now centered with no minimum height, and its right-edge fade is replaced by the arrows.
 - A case number entered after the files were loaded never reached the Review sheet previews, so Case Number stayed blank there. `renderReportBlocks` now records the case number it built with (`previewCaseNumber`), and `caseNumberInput.onblur` rebuilds the previews when the formatted case number differs. The saved workbook already read the case number fresh at export.
