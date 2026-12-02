@@ -43246,6 +43246,7 @@ These are in the app now and haven't been given a version number yet.
 - **A shorter DC Summary from the Plan Review Document.** About thirty fields the team doesn't need are left off, such as Plan Number, Plan Year, the compensation details, catch-up contributions and Minimum Loan Amount. What's left is the part you use.
 
 ### Fixed
+- **Case details lined up.** Case number, plan name and vendor now sit in three even boxes across the Files step. The plan name box no longer runs into the vendor box.
 - **Case number added after loading.** If you typed the case number after loading the files, the sheets on Review showed a blank Case Number. They now fill in as soon as you finish typing it.
 - **TIAA CIT Balances.** This sheet came out empty. It now fills from the ACCUM file's transfer amount, by fund code and source.
 - **TIAA SSNs on Prior Year.** Prior Year (and the other automatic TIAA sheets) now fill in the Social Security Number.
@@ -43631,6 +43632,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - RPT-957 reader: `parseVoya957Text` keeps the code letter of every amount by column (`row.codes`, with `contrib`, `earnings`, `payments`, `loans` and `other` lists, each letter once), in place of the Other-only `otherCodes`. `VOYA_957_STATUS_RE` captures the status code and participants carry `statusCode`. Plan-totals rows go to their own `planRows` list. Voya, Milliman, Alerus and Ameritas output is unchanged.
 
 ### Fixed
+- Files step case row (`.ts-details`): the fixed widths (260 / 300 / 240px) plus an inherited 40px gap between Case number and Plan name made the Plan name box overlap its own wrapper and touch the Vendor select. The row is now a three-column grid (`repeat(3,minmax(0,1fr))`, 20px gap) with `.ts-fields` and `.fields` set to `display:contents` and every box at full column width. The vendor guide link and case message span the full row, and below 600px the row stacks to one column.
 - Review sheet tabs sat 5px lower than Checks and Breakdown (the old workbook layout gave `#dpcTabs` a 42px minimum height, bottom-aligned). The tab strip is now centered with no minimum height, and its right-edge fade is replaced by the arrows.
 - A case number entered after the files were loaded never reached the Review sheet previews, so Case Number stayed blank there. `renderReportBlocks` now records the case number it built with (`previewCaseNumber`), and `caseNumberInput.onblur` rebuilds the previews when the formatted case number differs. The saved workbook already read the case number fresh at export.
 - TIAA CIT Balances came out empty. `CIT_BALANCE_RULES.TIAA` now reads ACCUM (was SRCE1231): PARTICIPANT, SOURCE, FUND code (not the ticker) and the XFER amount.
@@ -44361,15 +44363,13 @@ body.ts-on .page{display:block;padding:0;margin:0;max-width:none;min-height:100v
 .ts-btn-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover);color:#fff}
 .ts-btn:disabled{opacity:.5;cursor:not-allowed}
 .ts-link{border:0;background:none;padding:0;color:var(--brand);font:500 14px/1.4 var(--font-ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.ts-details{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 20px}
-#ts-app .ts-details .fields{display:flex;flex-wrap:wrap;gap:16px 20px;margin:0;padding:0;border:0;background:none}
-#ts-app .ts-details label{display:flex;flex-direction:column;gap:6px;margin:0}
-#ts-app .ts-details input,#ts-app .ts-details select{height:40px;min-width:0;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:400 15px/1 var(--font-ui)}
-#ts-app #caseNumberInput{width:260px;font-family:var(--font-mono)}
-#ts-app #planNameInput{width:300px}
-#ts-app #dataSourceSelect{width:240px}
-.ts-details .ts-link{margin-bottom:10px}
-.ts-casemsg{flex-basis:100%}
+.ts-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:16px 20px}
+#ts-app .ts-details :is(.ts-fields,.fields){display:contents}
+#ts-app .ts-details label{display:flex;flex-direction:column;gap:6px;margin:0;min-width:0}
+#ts-app .ts-details input,#ts-app .ts-details select{width:100%;height:40px;min-width:0;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:400 15px/1 var(--font-ui)}
+#ts-app #caseNumberInput{font-family:var(--font-mono)}
+.ts-details .ts-link{grid-column:1/-1;justify-self:start}
+.ts-casemsg{grid-column:1/-1}
 .ts-casemsg .field-note:empty{display:none}
 .ts-group h2{margin:0 0 10px;font:600 13px/1 var(--font-ui);color:var(--faint)}
 .ts-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:18px 20px}
@@ -44521,9 +44521,7 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
   .ts-step-line{width:16px}
 }
 @media (max-width:600px){
-  #ts-app .ts-fields .fields{flex-wrap:wrap}
-  #ts-app .ts-fields .fields label{flex:1 1 100%;min-width:0}
-  #ts-app .ts-fields .fields input{width:100%;min-width:0}
+  .ts-details{grid-template-columns:1fr}
   #ts-app .ts-top .ws-whats-new,.ts-case{display:none}
   .ts-totals{grid-template-columns:1fr}
   .ts-sheet-bar{flex-wrap:wrap}

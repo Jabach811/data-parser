@@ -139,6 +139,7 @@ These are in the app now and haven't been given a version number yet.
 - **A shorter DC Summary from the Plan Review Document.** About thirty fields the team doesn't need are left off, such as Plan Number, Plan Year, the compensation details, catch-up contributions and Minimum Loan Amount. What's left is the part you use.
 
 ### Fixed
+- **Case details lined up.** Case number, plan name and vendor now sit in three even boxes across the Files step. The plan name box no longer runs into the vendor box.
 - **Case number added after loading.** If you typed the case number after loading the files, the sheets on Review showed a blank Case Number. They now fill in as soon as you finish typing it.
 - **TIAA CIT Balances.** This sheet came out empty. It now fills from the ACCUM file's transfer amount, by fund code and source.
 - **TIAA SSNs on Prior Year.** Prior Year (and the other automatic TIAA sheets) now fill in the Social Security Number.
