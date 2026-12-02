@@ -7,8 +7,9 @@ A plain-language history of the app, newest first. Each update has a version num
 These are in the app now and haven't been given a version number yet.
 
 ### New
+- **Current elections for cash conversions.** On the Files step, upload the system's elections workbook (or drop it in with everything else). The Fund Management Calendar then splits each person's balance, loans left out, by their current elections and adds it up by fund. Anyone with a balance but no elections is listed in red, so you know who to add to the system; they're left out of the calendar for you to enter by hand. When the mapping file's TOA tab has amounts too, a switch on the calendar picks TOA or Cash conversion.
 - **Cash conversions.** A mapping file with no fund mapping (one "Cash Conversion" cell, or the TOA pasted in) no longer fails. The app says "No fund mapping found, cash conversion assumed" and skips the fund checks.
-- **Fund Management Calendar entry.** Once the mapping file is loaded, a Fund Management Calendar sheet lists each new fund with its descriptor code and amount, ready for the team calendar. Click Copy rows and paste it straight in. Add your name under Settings so the Event column reads CTS - your name; the sheet reminds you if it's missing.
+- **Fund Management Calendar entry.** Once the mapping file is loaded, a Fund Management Calendar sheet lists each new fund with its descriptor code and amount, read from the TOA tab (the columns are found wherever they sit), ready for the team calendar. Click Copy rows and paste it straight in. Add your name under Settings so the Event column reads CTS - your name; the sheet reminds you if it's missing.
 - **Clear sign your files loaded.** When your files finish loading, a green check shows how many files were read and how many sheets are ready, with a link straight to the reports.
 - **Alight extra reports.** Drop the Employment History, Prior Year Closing Balance and Required Minimum Distribution workbooks with the Alight files. You get an Employment History sheet (hire, term, rehire and death dates), a Prior Year sheet (SSN and total), and a filled-in RMD template.
 - **More Alight sheets.** CIT Balances, CIT Elections and a new Employment Status sheet that shows each person's status history (so rehires are clear) and original hire date.
@@ -142,6 +143,7 @@ These are in the app now and haven't been given a version number yet.
 - **A shorter DC Summary from the Plan Review Document.** About thirty fields the team doesn't need are left off, such as Plan Number, Plan Year, the compensation details, catch-up contributions and Minimum Loan Amount. What's left is the part you use.
 
 ### Fixed
+- **Partial Empower files.** Empower files with extra words in front of the name (like a PARTIAL extract for one division) are now recognized instead of showing "Vendor Not Recognized".
 - **Zero balances ignored.** Sources or funds that add up to zero in the vendor file no longer show as missing from the mapping file.
 - **No more wrapped text when pasting.** Copied totals now paste into Excel without wrap text turned on.
 - **Case details lined up.** Case number, plan name and vendor now sit in three even boxes across the Files step. The plan name box no longer runs into the vendor box.

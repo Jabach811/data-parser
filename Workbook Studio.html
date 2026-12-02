@@ -653,6 +653,15 @@ h1,h2,h3{text-wrap:balance}
 .breakdown-empty{font-size:12.5px;color:var(--ink-3);padding:6px 0}
 .breakdown-title-end{display:flex;align-items:baseline;gap:14px}
 .fmc-name-note{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--warn)}
+.fmc-source{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.fmc-source button{border:0;background:none;padding:0 12px;height:30px;font:500 13px/1 var(--font-ui);color:var(--ink);cursor:pointer}
+.fmc-source button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.fmc-from{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--faint)}
+.fmc-gap{margin:0 0 12px;padding:12px 14px;border:1px solid var(--danger-line);border-radius:8px;background:var(--danger-soft);font-size:13px;line-height:1.5;color:var(--ink)}
+.fmc-gap.is-warn{border-color:var(--warn-line);background:var(--warn-soft)}
+.fmc-gap strong{display:block;font-weight:600;color:var(--danger)}
+.fmc-gap.is-warn strong{color:var(--warn)}
+.fmc-gap ul{margin:6px 0 0;padding-left:18px;columns:3 200px;column-gap:24px;font-variant-numeric:tabular-nums}
 .breakdown-copy{border:0;background:none;padding:0;color:var(--brand, var(--accent-strong));font:500 13px/1 var(--font-ui);letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* discard list */
@@ -2698,6 +2707,7 @@ body.case-studio {
 
         <div class="actions">
           <input id="mappingFileInput" type="file" accept=".xlsx,.xlsm,.xls" hidden>
+          <input id="electionsFileInput" type="file" accept=".xlsx,.xlsm,.xls" hidden>
           <label id="mappingImportBtn" for="mappingFileInput" class="btn btn-ghost" tabindex="0"><strong>Upload Mapping File</strong></label>
           <button id="exportWorkbookBtn" class="btn btn-solid" type="button" disabled>Export Workbook</button>
         </div>
@@ -20291,6 +20301,11 @@ body.case-studio {
     }
   }
 
+  /* d<plan> is the extract and s<plan> the summary. The name may carry a prefix, as on a
+     partial (filtered) extract: "PARTIAL-DCFLof__ d516485-01_TEST__2026-12-02 112018.txt". */
+  var EMPOWER_INPUT_FILE_RE = /(?:^|[ _-])d\d+(?:$|[^0-9])/i;
+  var EMPOWER_SUMMARY_FILE_RE = /(?:^|[ _-])s\d+(?:$|[^0-9])/i;
+
   async function parseEmpowerFolderSource(source, files, runId, timing) {
     var grouped = {};
     var foundReports = [];
@@ -20303,8 +20318,8 @@ body.case-studio {
     var discardedLines = 0;
     var supplementalSummary = null;
     var summaryState = createSummaryAccumulator(source, source.layouts);
-    var inputPattern = /^d\d+(?:$|[^0-9])/i;
-    var summaryPattern = /^s\d+(?:$|[^0-9])/i;
+    var inputPattern = EMPOWER_INPUT_FILE_RE;
+    var summaryPattern = EMPOWER_SUMMARY_FILE_RE;
 
     for (var fileIndex = 0; fileIndex < files.length; fileIndex += 1) {
       if (runId !== parseRunId) { return null; }
@@ -26214,6 +26229,9 @@ body.case-studio {
         }
       );
       validState.cashConversion = cashConversion;
+      var toaSheet = sheets.filter(function (sheet) { return /toa|transferofassets/.test(normalizeWorkbookKey(sheet.name)); })[0];
+      validState.toaSheetName = toaSheet ? toaSheet.name : "";
+      validState.toaRows = toaSheet ? rowsOf(toaSheet) : [];
       return validState;
     }
 
@@ -26634,6 +26652,7 @@ body.case-studio {
     var fundIndex = findPrincipalColumnIndex(layout, ["Investment", "Ticker"]);
     var amountIndex = findPrincipalColumnIndex(layout, ["End Balance", "Balance"]);
     var participantSet = {};
+    var participantMap = {};
     var sourceMap = {};
     var fundMap = {};
     var grandTotal = 0;
@@ -26656,10 +26675,12 @@ body.case-studio {
       if (fundCode) {
         fundMap[fundCode] = (fundMap[fundCode] || 0) + amount;
       }
+      if (participant) { addParticipantFund(participantMap, participant, fundCode, amount); }
       grandTotal += amount;
     }
     return {
       participantCount: Object.keys(participantSet).length,
+      participantMap: participantMap,
       grandTotal: grandTotal,
       sourceTotals: mapTotalsToSortedList(sourceMap),
       fundTotals: mapTotalsToSortedList(fundMap)
@@ -27796,6 +27817,7 @@ body.case-studio {
 
   function buildAscensusSummary(rows, layout) {
     var participantSet = {};
+    var participantMap = {};
     var sourceMap = {};
     var fundMap = {};
     var grandTotal = 0;
@@ -27837,10 +27859,12 @@ body.case-studio {
       if (fundCode) {
         fundMap[fundCode] = (fundMap[fundCode] || 0) + amount;
       }
+      if (participant) { addParticipantFund(participantMap, participant, fundCode, amount); }
       grandTotal += amount;
     }
     return {
       participantCount: Object.keys(participantSet).length,
+      participantMap: participantMap,
       grandTotal: grandTotal,
       sourceTotals: mapTotalsToSortedList(sourceMap),
       fundTotals: mapTotalsToSortedList(fundMap)
@@ -28288,6 +28312,7 @@ body.case-studio {
 
   function buildJohnHancockSummary(rows, layout) {
     var participantSet = {};
+    var participantMap = {};
     var sourceMap = {};
     var fundMap = {};
     var grandTotal = 0;
@@ -28332,10 +28357,12 @@ body.case-studio {
       if (fundCode) {
         fundMap[fundCode] = (fundMap[fundCode] || 0) + amount;
       }
+      if (participant) { addParticipantFund(participantMap, participant, fundCode, amount); }
       grandTotal += amount;
     }
     return {
       participantCount: Object.keys(participantSet).length,
+      participantMap: participantMap,
       grandTotal: grandTotal,
       sourceTotals: mapTotalsToSortedList(sourceMap),
       fundTotals: mapTotalsToSortedList(fundMap)
@@ -28796,6 +28823,7 @@ body.case-studio {
     var amountIndex = findPrincipalColumnIndex(layout, ["FULL", "BALANCE"]);
     if (amountIndex === -1) { return null; }
     var participantSet = {};
+    var participantMap = {};
     var sourceMap = {};
     var fundMap = {};
     var grandTotal = 0;
@@ -28809,10 +28837,12 @@ body.case-studio {
       if (participant) { participantSet[participant] = true; }
       if (sourceCode) { sourceMap[sourceCode] = (sourceMap[sourceCode] || 0) + amount; }
       if (fundCode) { fundMap[fundCode] = (fundMap[fundCode] || 0) + amount; }
+      if (participant) { addParticipantFund(participantMap, participant, fundCode, amount); }
       grandTotal += amount;
     }
     return {
       participantCount: Object.keys(participantSet).length,
+      participantMap: participantMap,
       grandTotal: grandTotal,
       sourceTotals: mapTotalsToSortedList(sourceMap),
       fundTotals: mapTotalsToSortedList(fundMap)
@@ -34037,6 +34067,26 @@ body.case-studio {
     return "<p class=\"muted layout-view-note\">" + escapeHtml(intro) + "</p>" + tableHtml(headers, list);
   }
 
+  function fmcGapHtml() {
+    var html = "";
+    var money = function (value) { return "$" + value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    if (fmcState.elections && fmcState.missing.length) {
+      var n = fmcState.missing.length;
+      html += "<div class=\"fmc-gap\" role=\"alert\"><strong>" + n + (n === 1 ? " participant has" : " participants have") +
+        " a balance but no current elections</strong>They're left out of the cash conversion calendar. Add them to the system, then enter their amounts by hand (usually the default fund)." +
+        "<ul>" + fmcState.missing.map(function (person) {
+          return "<li>" + escapeHtml(person.ssn) + " &middot; " + money(person.balance) + "</li>";
+        }).join("") + "</ul></div>";
+    }
+    if (fmcState.elections && fmcState.offTotal.length) {
+      html += "<div class=\"fmc-gap is-warn\"><strong>Elections that don't add up to 100%</strong>These people's balances were split as listed, so the calendar won't match their full balance." +
+        "<ul>" + fmcState.offTotal.map(function (person) {
+          return "<li>" + escapeHtml(person.ssn) + " &middot; " + person.pct + "%</li>";
+        }).join("") + "</ul></div>";
+    }
+    return html;
+  }
+
   function buildReportCardHtml(reportCode, reportLabel, rows, layouts, showAll, totalRows) {
     var rowCount = totalRows === undefined ? rows.length : totalRows;
     var headers = [];
@@ -34052,14 +34102,20 @@ body.case-studio {
       "<h3>" + escapeHtml(reportLabel) + "</h3>" +
       "<p class=\"muted\">" + (showLayout ? "How this report is read from the file (" + layouts.length + " columns)" : "Showing " + visibleRows.length + " of " + rowCount + " row(s)") + "</p>" +
       (reportCode === "sheet:" + FUND_MANAGEMENT_SHEET && !preparerName() ? "<p class=\"fmc-name-note\">Your name isn't set, so Event shows only CTS -. Add your name in Settings.</p>" : "") +
+      (reportCode === "sheet:" + FUND_MANAGEMENT_SHEET && !(fmcState.mapping && fmcState.elections) ? "<p class=\"fmc-from\">" + (fmcState.active === "elections" ? "From current elections (cash conversion)." : "From the TOA tab.") + "</p>" : "") +
       "</div>" +
       "<div class=\"report-card-actions\">" +
+      (reportCode === "sheet:" + FUND_MANAGEMENT_SHEET && fmcState.mapping && fmcState.elections ? "<div class=\"fmc-source\" role=\"group\" aria-label=\"Build the calendar from\">" +
+        [["mapping", "TOA"], ["elections", "Cash conversion"]].map(function (pair) {
+          return "<button type=\"button\" data-fmc-source=\"" + pair[0] + "\" aria-pressed=\"" + (fmcState.active === pair[0]) + "\">" + pair[1] + "</button>";
+        }).join("") + "</div>" : "") +
       (reportCode === "sheet:" + FUND_MANAGEMENT_SHEET ? "<button class=\"report-toggle\" type=\"button\" data-copy-fmc>Copy rows</button>" : "") +
       (rowCount > PREVIEW_ROW_LIMIT && !showLayout ? "<button class=\"report-toggle\" type=\"button\" data-toggle-report=\"" + escapeHtml(reportCode) + "\">" + (showAll ? "Show Less" : "Show All") + "</button>" : "") +
       (reportCode.indexOf("sheet:") === 0 ? "" : "<button class=\"report-toggle\" type=\"button\" data-layout-report=\"" + escapeHtml(reportCode) + "\" aria-pressed=\"" + showLayout + "\">" + (showLayout ? "Show data" : "How it\u2019s read") + "</button>") +
       (reportCode.indexOf("sheet:") === 0 ? "" : "<button class=\"report-download\" type=\"button\" data-download-report=\"" + escapeHtml(reportCode) + "\">Download Report</button>") +
       "</div>" +
       "</div>" +
+      (reportCode === "sheet:" + FUND_MANAGEMENT_SHEET ? fmcGapHtml() : "") +
       "<div class=\"report-table-wrap\">" + (showLayout ? buildLayoutViewHtml(reportCode, rows, layouts) : tableHtml(headers, visibleRows.map(function (row) {
         return row.map(function (value, c) {
           var iso = layouts[c] && layouts[c].type === "date" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value)) : null;
@@ -34904,6 +34960,12 @@ body.case-studio {
   }
 
   /* LOAN holds outstanding loan balances for every vendor, and loans are never in the wire. */
+  // Each participant's balance by fund, so the cash conversion calendar can leave loan funds out.
+  function addParticipantFund(map, participant, fund, amount) {
+    var funds = map[participant] || (map[participant] = {});
+    funds[fund || ""] = (funds[fund || ""] || 0) + amount;
+  }
+
   function isExcludedSummaryFund(rule, fundValue) {
     var code = trimValue(fundValue || "").toUpperCase();
     return code === "LOAN" || (!!(rule && rule.excludeFunds) && rule.excludeFunds.indexOf(code) > -1);
@@ -34931,6 +34993,7 @@ body.case-studio {
       divisor: rule.amountDivisor || 1,
       participantSet: {},
       participantCount: 0,
+      participantMap: {},
       sourceMap: {},
       fundMap: {},
       grandTotal: 0
@@ -34974,6 +35037,9 @@ body.case-studio {
     if (fundValue) {
       summaryState.fundMap[fundValue] = (summaryState.fundMap[fundValue] || 0) + amountValue;
     }
+    if (participantValue) {
+      addParticipantFund(summaryState.participantMap, participantValue, fundValue, amountValue);
+    }
     summaryState.grandTotal += amountValue;
   }
 
@@ -34983,6 +35049,7 @@ body.case-studio {
     }
     return {
       participantCount: summaryState.participantCount,
+      participantMap: summaryState.participantMap,
       grandTotal: summaryState.grandTotal,
       sourceTotals: mapTotalsToSortedList(summaryState.sourceMap),
       fundTotals: mapTotalsToSortedList(summaryState.fundMap)
@@ -35501,6 +35568,7 @@ body.case-studio {
     var amountIndices = getHeaderIndices(layouts, rule.amountHeaders || []);
     var divisor = rule.amountDivisor || 1;
     var participantSet = {};
+    var participantMap = {};
     var sourceMap = {};
     var fundMap = {};
     var grandTotal = 0;
@@ -35533,6 +35601,9 @@ body.case-studio {
       if (fundValue) {
         fundMap[fundValue] = (fundMap[fundValue] || 0) + amountValue;
       }
+      if (participantValue) {
+        addParticipantFund(participantMap, participantValue, fundValue, amountValue);
+      }
       grandTotal += amountValue;
     }
 
@@ -35546,6 +35617,7 @@ body.case-studio {
     return {
       available: true,
       participantCount: participantCount,
+      participantMap: participantMap,
       grandTotal: grandTotal,
       sourceTotals: mapTotalsToSortedList(sourceMap),
       fundTotals: mapTotalsToSortedList(fundMap)
@@ -37361,6 +37433,112 @@ body.case-studio {
 
   var FUND_MANAGEMENT_SHEET = "Fund Management Calendar";
   var fundManagementCopyRows = [];
+  var currentElections = null;
+  var fmcSource = "";
+  var fmcState = { mapping: false, elections: false, active: "", missing: [], offTotal: [] };
+
+  function electionsSsnKey(value) {
+    var digits = String(value == null ? "" : value).replace(/\D/g, "");
+    return digits && digits.length <= 9 ? ("000000000" + digits).slice(-9) : "";
+  }
+
+  function formatSsn(key) {
+    return key.length === 9 ? key.slice(0, 3) + "-" + key.slice(3, 5) + "-" + key.slice(5) : key;
+  }
+
+  // EFF_D comes as an Excel date number or as m/d/yyyy text; either becomes a day count to compare.
+  function electionDayNumber(value) {
+    var text = trimValue(value == null ? "" : value);
+    if (/^\d+(\.\d+)?$/.test(text)) {
+      return Math.floor(Number(text));
+    }
+    var mdy = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/.exec(text);
+    if (mdy) {
+      var year = Number(mdy[3]) < 100 ? 2000 + Number(mdy[3]) : Number(mdy[3]);
+      return Date.UTC(year, Number(mdy[1]) - 1, Number(mdy[2])) / 86400000 + 25569;
+    }
+    var iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(text);
+    return iso ? Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])) / 86400000 + 25569 : 0;
+  }
+
+  /* The system's elections workbook: the ELECTIONS DETAILS tab (never DEFAULT ELECTIONS) with
+     SOC_SEC_NO, FD_DESC_C and ELEC_P. Only each person's latest EFF_D counts. */
+  async function readElectionsWorkbook(buffer, fileName) {
+    var head = new Uint8Array(buffer, 0, Math.min(4, buffer.byteLength));
+    var sheets;
+    var rowsOf;
+    if (head[0] === 0xD0 && head[1] === 0xCF && head[2] === 0x11 && head[3] === 0xE0) {
+      sheets = readLegacyXlsWorkbook(buffer);
+      rowsOf = function (sheet) { return sheet.rows || []; };
+    } else {
+      var entries = await readZipEntries(buffer);
+      var sharedStrings = parseSharedStrings(decodeZipText(entries["xl/sharedStrings.xml"]));
+      sheets = parseWorkbookSheets(decodeZipText(entries["xl/workbook.xml"]), decodeZipText(entries["xl/_rels/workbook.xml.rels"]));
+      rowsOf = function (sheet) { return parseWorksheetRows(decodeZipText(entries[sheet.path]), sharedStrings); };
+    }
+    var rank = function (sheet) {
+      var key = normalizeWorkbookKey(sheet.name);
+      return key.indexOf("electionsdetail") !== -1 ? 0 : key.indexOf("default") !== -1 ? 2 : 1;
+    };
+    var ordered = sheets.slice().sort(function (a, b) { return rank(a) - rank(b); });
+    for (var s = 0; s < ordered.length; s += 1) {
+      var rows = rowsOf(ordered[s]);
+      for (var h = 0; h < Math.min(rows.length, 10); h += 1) {
+        var keys = (rows[h] || []).map(normalizeWorkbookKey);
+        var ssnAt = keys.indexOf("socsecno");
+        var formattedAt = keys.indexOf("ssnformatted");
+        var codeAt = keys.indexOf("fddescc");
+        var pctAt = keys.indexOf("elecp");
+        var dateAt = keys.indexOf("effd");
+        if (codeAt === -1 || pctAt === -1 || (ssnAt === -1 && formattedAt === -1)) {
+          continue;
+        }
+        var latest = {};
+        rows.slice(h + 1).forEach(function (row) {
+          if (!row) {
+            return;
+          }
+          var ssn = electionsSsnKey(ssnAt !== -1 ? row[ssnAt] : "") || electionsSsnKey(formattedAt !== -1 ? row[formattedAt] : "");
+          var code = trimValue(row[codeAt] == null ? "" : row[codeAt]);
+          var pct = parseFloat(String(row[pctAt] == null ? "" : row[pctAt]).replace(/[%,\s]/g, ""));
+          if (!ssn || !code || !isFinite(pct) || pct === 0) {
+            return;
+          }
+          var day = dateAt === -1 ? 0 : electionDayNumber(row[dateAt]);
+          if (!latest[ssn] || day > latest[ssn].day) {
+            latest[ssn] = { day: day, funds: [] };
+          }
+          if (day === latest[ssn].day) {
+            latest[ssn].funds.push({ code: code, pct: pct });
+          }
+        });
+        var bySsn = {};
+        Object.keys(latest).forEach(function (ssn) { bySsn[ssn] = latest[ssn].funds; });
+        var count = Object.keys(bySsn).length;
+        if (!count) {
+          throw new Error(fileName + " has an elections tab, but no elections were found on it.");
+        }
+        return { fileName: fileName, sheetName: ordered[s].name, bySsn: bySsn, count: count };
+      }
+    }
+    throw new Error(fileName + " doesn't have an elections tab with SOC_SEC_NO, FD_DESC_C and ELEC_P columns.");
+  }
+
+  async function handleElectionsFileChange() {
+    var file = electionsFileInput && electionsFileInput.files && electionsFileInput.files[0];
+    if (!file) {
+      return;
+    }
+    try {
+      currentElections = await readElectionsWorkbook(await file.arrayBuffer(), file.name);
+    } catch (err) {
+      currentElections = { fileName: file.name, error: err && err.message ? err.message : "Couldn't read " + file.name + "." };
+    }
+    if (lastParseResult) {
+      renderReportBlocks(lastParseResult);
+    }
+    document.dispatchEvent(new Event("ws-elections-change"));
+  }
 
   function preparerName() {
     try {
@@ -37371,33 +37549,113 @@ body.case-studio {
     }
   }
 
-  /* The Fund Management Calendar entry, laid out like columns A to H of the team's calendar
-     (Batch and # Trnsfrs stay blank). One line per Fund Descriptor Code on the Fund Mapping tab,
-     named from New Fund (Current Fund when New Fund is blank), with its Fund Amounts added up. */
-  function buildFundManagementCalendarSheet(caseNumber, mappingState, sheetNumber) {
-    fundManagementCopyRows = [];
-    if (!mappingState || mappingState.status !== "valid" || !mappingState.fundRows || !mappingState.fundRows.length) {
-      return null;
+  /* One line per Fund Descriptor Code on the mapping workbook's TOA tab. The header row is found by
+     searching the tab, so the columns can sit anywhere. Named from the new fund name (any fund name
+     column when there is none), with the amounts added up when the tab has an amount column. */
+  function fmcToaLines(mappingState) {
+    var rows = mappingState && mappingState.status === "valid" ? mappingState.toaRows || [] : [];
+    var header = -1;
+    var cols = {};
+    for (var i = 0; i < Math.min(rows.length, 40) && header < 0; i += 1) {
+      var found = {};
+      (rows[i] || []).forEach(function (cell, c) {
+        var key = normalizeWorkbookKey(cell);
+        if (!key) {
+          return;
+        }
+        if (found.code === undefined && /descr/.test(key) && /fund/.test(key)) {
+          found.code = c;
+        } else if (found.newName === undefined && /^newfund(name)?$/.test(key)) {
+          found.newName = c;
+        } else if (found.name === undefined && /fund(name)?$/.test(key) && !/code|ticker|type|categ/.test(key)) {
+          found.name = c;
+        } else if (found.amount === undefined && /amount|amt|assets|balance/.test(key)) {
+          found.amount = c;
+        }
+      });
+      if (found.code !== undefined) {
+        header = i;
+        cols = found;
+      }
     }
-    var start = Math.max(((mappingState.diagnostics && mappingState.diagnostics.fundDataStart) || 2) - 1, 1);
+    var nameCol = cols.newName !== undefined ? cols.newName : cols.name;
     var byCode = {};
     var lines = [];
-    mappingState.fundRows.slice(start).forEach(function (row) {
-      if (!row || isIgnoredFundMappingRow(row)) {
-        return;
-      }
-      var code = cleanMappingValue(row[16]);
-      var amount = parseMappingNumber(row[5]) || parseMappingNumber(row[4]) || 0;
-      if (!code || !amount) {
+    rows.slice(header + 1).forEach(function (row) {
+      var code = header < 0 || !row ? "" : cleanMappingValue(row[cols.code]);
+      if (!/^[A-Za-z0-9]+$/.test(code) || /^(?:na|none|total)$/i.test(code)) {
         return;
       }
       if (!byCode[code]) {
         byCode[code] = { code: code, name: "", amount: 0 };
         lines.push(byCode[code]);
       }
-      byCode[code].name = byCode[code].name || cleanMappingValue(row[13]) || cleanMappingValue(row[7]);
-      byCode[code].amount += amount;
+      byCode[code].name = byCode[code].name || (nameCol === undefined ? "" : cleanMappingValue(row[nameCol]));
+      byCode[code].amount += cols.amount === undefined ? 0 : parseMappingNumber(row[cols.amount]) || 0;
     });
+    return lines;
+  }
+
+  /* Cash conversion: each participant's balance (loans left out) split by their current elections,
+     added up by fund code. People with a balance and no elections are listed and left out. */
+  function fmcElectionLines(result, namedLines) {
+    fmcState.missing = [];
+    fmcState.offTotal = [];
+    if (!currentElections || !currentElections.bySsn || !result) {
+      return [];
+    }
+    var balances = {};
+    var raw = buildSummaryTotals(result).participantMap || {};
+    var fundNames = summaryCodeNames(result, "fund");
+    Object.keys(raw).forEach(function (id) {
+      var key = electionsSsnKey(id) || id;
+      Object.keys(raw[id]).forEach(function (fund) {
+        if (/loan/i.test(fund + " " + (fundNames[fund] || ""))) {
+          return;
+        }
+        balances[key] = (balances[key] || 0) + raw[id][fund];
+      });
+    });
+    var names = {};
+    namedLines.forEach(function (line) { names[line.code] = line.name; });
+    var byCode = {};
+    Object.keys(balances).sort().forEach(function (key) {
+      var balance = balances[key];
+      if (balance < 0.005) {
+        return;
+      }
+      var funds = currentElections.bySsn[key];
+      if (!funds) {
+        fmcState.missing.push({ ssn: formatSsn(key), balance: balance });
+        return;
+      }
+      var pctTotal = 0;
+      funds.forEach(function (fund) {
+        pctTotal += fund.pct;
+        byCode[fund.code] = (byCode[fund.code] || 0) + balance * fund.pct / 100;
+      });
+      if (Math.abs(pctTotal - 100) > 0.01) {
+        fmcState.offTotal.push({ ssn: formatSsn(key), pct: Math.round(pctTotal * 100) / 100 });
+      }
+    });
+    return Object.keys(byCode).sort().map(function (code) {
+      return { code: code, name: names[code] || "", amount: byCode[code] };
+    });
+  }
+
+  /* The Fund Management Calendar entry, laid out like columns A to H of the team's calendar
+     (Batch and # Trnsfrs stay blank). Built from the mapping workbook or, for a cash conversion,
+     from current elections; the card's switch picks when both are there. */
+  function buildFundManagementCalendarSheet(result, caseNumber, mappingState, sheetNumber) {
+    fundManagementCopyRows = [];
+    var namedLines = fmcToaLines(mappingState);
+    var mappingLines = namedLines.filter(function (line) { return line.amount; });
+    var electionLines = fmcElectionLines(result, namedLines);
+    fmcState.mapping = mappingLines.length > 0;
+    fmcState.elections = !!(currentElections && currentElections.bySsn);
+    fmcState.active = fmcState.elections && (fmcSource === "elections" || !fmcState.mapping) ? "elections" :
+      fmcState.mapping ? "mapping" : "";
+    var lines = fmcState.active === "elections" ? electionLines : mappingLines;
     if (!lines.length) {
       return null;
     }
@@ -39663,7 +39921,7 @@ body.case-studio {
       });
     }
 
-    var calendarSheet = fullExport ? buildFundManagementCalendarSheet(caseNumber, mappingState, sheetIndex + 1) : null;
+    var calendarSheet = fullExport ? buildFundManagementCalendarSheet(result, caseNumber, mappingState, sheetIndex + 1) : null;
     if (calendarSheet) {
       pushSheet(calendarSheet);
     }
@@ -40188,7 +40446,15 @@ body.case-studio {
     chooseExportFolder: chooseExportFolder,
     clearExportFolder: clearExportFolder,
     getExportFolderName: function () { return exportFolderHandle ? exportFolderHandle.name : ""; },
-    setSaveSeparate: function (on) { exportSaveSeparate = !!on; }
+    setSaveSeparate: function (on) { exportSaveSeparate = !!on; },
+    getElectionsStatus: function () {
+      return {
+        fileName: currentElections ? currentElections.fileName : "",
+        error: currentElections && currentElections.error ? currentElections.error : "",
+        count: currentElections && currentElections.count ? currentElections.count : 0,
+        missing: currentElections && currentElections.bySsn ? fmcState.missing.length : 0
+      };
+    }
   });
 
   function exportInputFileNames() {
@@ -40873,7 +41139,7 @@ body.case-studio {
      when every file matches one and the same vendor. Anything else is rejected. */
   var VENDOR_FILE_SIGNATURES = [
     { key: "VOYA", patterns: [/^EXTRACT_[A-Z0-9]{2}_[A-Z0-9_]+\.TXT$/i, VOYA_TABBED_FILE_RE, VOYA_OMNI_SUMMARY_FILE_RE, VOYA_OMNI_VALSUM_FILE_RE] },
-    { key: "EMPOWER", patterns: [/^d\d+(?:$|[^0-9])/i, /^s\d+(?:$|[^0-9])/i] },
+    { key: "EMPOWER", patterns: [EMPOWER_INPUT_FILE_RE, EMPOWER_SUMMARY_FILE_RE] },
     { key: "ADP", patterns: [/^\d{6}_EXTRAC(?:$|[^A-Z0-9])/i, /^\d{6}_REPORT(?:$|[^A-Z0-9])/i, ADP_R957_FILE_RE] },
     { key: "NATIONWIDE", patterns: [/^NWI/i, /^\d{5}\s*-\s*Plan Summary Report\.pdf$/i] },
     { key: "NEWPORT", patterns: [/^['\u2019]?PME/i, /Liquidation Report.*\.pdf$/i] },
@@ -41381,16 +41647,37 @@ body.case-studio {
     }
   }
 
+  async function isElectionsWorkbookFile(file) {
+    if (!/\.xls[xm]?$/i.test(file.name || "")) {
+      return false;
+    }
+    try {
+      await readElectionsWorkbook(await file.arrayBuffer(), file.name);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
   // A mapping workbook added with the vendor files goes to the mapping slot instead.
   async function routeMappingWorkbooks(files) {
     var vendorFiles = [];
     var mappingFile = null;
+    var electionsFile = null;
     for (var i = 0; i < files.length; i += 1) {
       if (await isMappingWorkbookFile(files[i])) {
         mappingFile = files[i];
+      } else if (await isElectionsWorkbookFile(files[i])) {
+        electionsFile = files[i];
       } else {
         vendorFiles.push(files[i]);
       }
+    }
+    if (electionsFile && electionsFileInput) {
+      var electionsTransfer = new DataTransfer();
+      electionsTransfer.items.add(electionsFile);
+      electionsFileInput.files = electionsTransfer.files;
+      electionsFileInput.dispatchEvent(new Event("change", { bubbles: true }));
     }
     if (mappingFile && mappingFileInput) {
       var transfer = new DataTransfer();
@@ -41668,7 +41955,18 @@ body.case-studio {
     if (button && fundManagementCopyRows.length) {
       copyTable(fundManagementCopyRows, { 0: true, 6: true }, button);
     }
+    var sourceButton = event.target.closest("[data-fmc-source]");
+    if (sourceButton && lastParseResult) {
+      fmcSource = sourceButton.getAttribute("data-fmc-source");
+      renderReportBlocks(lastParseResult);
+      document.dispatchEvent(new Event("ws-elections-change"));
+    }
   });
+
+  var electionsFileInput = document.getElementById("electionsFileInput");
+  if (electionsFileInput) {
+    electionsFileInput.addEventListener("change", handleElectionsFileChange);
+  }
 
   document.addEventListener("ws-name-change", function () {
     if (lastParseResult) {
@@ -43239,8 +43537,9 @@ A plain-language history of the app, newest first. Each update has a version num
 These are in the app now and haven't been given a version number yet.
 
 ### New
+- **Current elections for cash conversions.** On the Files step, upload the system's elections workbook (or drop it in with everything else). The Fund Management Calendar then splits each person's balance, loans left out, by their current elections and adds it up by fund. Anyone with a balance but no elections is listed in red, so you know who to add to the system; they're left out of the calendar for you to enter by hand. When the mapping file's TOA tab has amounts too, a switch on the calendar picks TOA or Cash conversion.
 - **Cash conversions.** A mapping file with no fund mapping (one "Cash Conversion" cell, or the TOA pasted in) no longer fails. The app says "No fund mapping found, cash conversion assumed" and skips the fund checks.
-- **Fund Management Calendar entry.** Once the mapping file is loaded, a Fund Management Calendar sheet lists each new fund with its descriptor code and amount, ready for the team calendar. Click Copy rows and paste it straight in. Add your name under Settings so the Event column reads CTS - your name; the sheet reminds you if it's missing.
+- **Fund Management Calendar entry.** Once the mapping file is loaded, a Fund Management Calendar sheet lists each new fund with its descriptor code and amount, read from the TOA tab (the columns are found wherever they sit), ready for the team calendar. Click Copy rows and paste it straight in. Add your name under Settings so the Event column reads CTS - your name; the sheet reminds you if it's missing.
 - **Clear sign your files loaded.** When your files finish loading, a green check shows how many files were read and how many sheets are ready, with a link straight to the reports.
 - **Alight extra reports.** Drop the Employment History, Prior Year Closing Balance and Required Minimum Distribution workbooks with the Alight files. You get an Employment History sheet (hire, term, rehire and death dates), a Prior Year sheet (SSN and total), and a filled-in RMD template.
 - **More Alight sheets.** CIT Balances, CIT Elections and a new Employment Status sheet that shows each person's status history (so rehires are clear) and original hire date.
@@ -43374,6 +43673,7 @@ These are in the app now and haven't been given a version number yet.
 - **A shorter DC Summary from the Plan Review Document.** About thirty fields the team doesn't need are left off, such as Plan Number, Plan Year, the compensation details, catch-up contributions and Minimum Loan Amount. What's left is the part you use.
 
 ### Fixed
+- **Partial Empower files.** Empower files with extra words in front of the name (like a PARTIAL extract for one division) are now recognized instead of showing "Vendor Not Recognized".
 - **Zero balances ignored.** Sources or funds that add up to zero in the vendor file no longer show as missing from the mapping file.
 - **No more wrapped text when pasting.** Copied totals now paste into Excel without wrap text turned on.
 - **Case details lined up.** Case number, plan name and vendor now sit in three even boxes across the Files step. The plan name box no longer runs into the vendor box.
@@ -43555,8 +43855,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
-- Cash conversion mapping files: when the Fund Mapping tab is missing, fails its header check, or has no row with a PR Fund Code (column B), `validateMappingWorkbook` treats the file as a cash conversion (`cashConversion: true`). Fund checks, fund reconciliation and the Fund Management Calendar are skipped, with no warning; the mapping panel and status read "No fund mapping found, cash conversion assumed." Replaces the old "Fund Mapping tab was not found" warning.
-- Fund Management Calendar sheet (`buildFundManagementCalendarSheet`), added after Fund and Source Breakdown when a valid mapping file with a Fund Mapping tab is loaded. Columns A to H match the team's calendar: Case No., Case Name (Plan Name), Event (`CTS - ` plus the name from Settings), Fund Name (New Fund, N; Current Fund, H, when N is blank), Batch and # Trnsfrs left blank, Fund Descr. (Fund Descriptor Code, Q) and Amount - Deposit (Fund Amount, F, or Takeover Amt, E). One line per descriptor code, amounts added up; rows skipped by `isIgnoredFundMappingRow` or with no code or amount are left out. Its Review card has a Copy rows button (data rows only, case number and code kept as text) and a note when no name is set.
+- Current elections upload for cash conversion Fund Management Calendars. A system elections workbook (the ELECTIONS DETAILS tab, never DEFAULT ELECTIONS; found by its SOC_SEC_NO or SSN Formatted, FD_DESC_C and ELEC_P headers) goes in a new hidden `#electionsFileInput`, from a Current elections row on the Files step or dropped in with the vendor files (`isElectionsWorkbookFile` in `routeMappingWorkbooks`). `readElectionsWorkbook` keeps each SSN's latest EFF_D (Excel date number or m/d/yyyy). `fmcElectionLines` splits each participant's balance, with any fund whose code or name contains "loan" left out, by ELEC_P and adds it up by FD_DESC_C; Fund Name comes from the TOA tab's Fund Descriptor Code when found. Participants with a balance and no elections are left out and listed in a red box on the calendar card, with a count on the Files row (`workbookStudio.getElectionsStatus`); elections that don't total 100% get a yellow box. Summary totals (`buildRuleSummaryTotals`, the streaming accumulator, and the Principal, Ascensus, John Hancock and TIAA builders) now return `participantMap`, each participant's balance by fund.
+- Fund Management Calendar TOA / Cash conversion switch (`data-fmc-source`, `fmcSource`). Shown when both the TOA tab's amounts and elections are loaded; defaults to TOA, and the export uses the one picked. With only one source, a line under the title says which is used. `buildFundManagementCalendarSheet` now takes `result` first.
+- Cash conversion mapping files: when the Fund Mapping tab is missing, fails its header check, or has no row with a PR Fund Code (column B), `validateMappingWorkbook` treats the file as a cash conversion (`cashConversion: true`). Fund checks and fund reconciliation are skipped, with no warning; the mapping panel and status read "No fund mapping found, cash conversion assumed." Replaces the old "Fund Mapping tab was not found" warning.
+- Fund Management Calendar sheet (`buildFundManagementCalendarSheet`), added after Fund and Source Breakdown. Built from the mapping workbook's TOA tab, not Fund Mapping, so it also works on a cash conversion: `validateMappingWorkbook` keeps the rows of the first tab whose name contains "TOA" or "Transfer of Assets" (`toaRows`, `toaSheetName`), and `fmcToaLines` searches its first 40 rows for the header row holding a Fund Descriptor Code column, then a fund name column (New Fund Name / New Fund first, any other Fund Name otherwise) and an amount column (Amount, Amt, Assets or Balance), wherever they sit. Columns A to H match the team's calendar: Case No., Case Name (Plan Name), Event (`CTS - ` plus the name from Settings), Fund Name, Batch and # Trnsfrs left blank, Fund Descr. and Amount - Deposit. One line per descriptor code, amounts added up; rows with no amount, or a code that isn't plain letters and digits (the TOA's `n/a` Loans row), are left out. Its Review card has a Copy rows button (data rows only, case number and code kept as text) and a note when no name is set.
 - Settings: Your name (`dpc-settings.name`, kept by Reset appearance). Changing it redraws the Review cards. Panel title is now Settings.
 - Files-read status block (`.ts-read-ok`, `role="status"`): once vendor files are read and the run is complete, the Files step shows a large green check, "N files read \u00B7 N sheets ready", the detected vendor and load note, and a Go to the reports link (`data-ts-go="review"`). It replaces the plain `.ts-read-line` while shown and reuses the mapping status block styles.
 - Alight reads three extra Excel reports, told apart by their column headings (`ALIGHT_EXTRA_REPORTS`, `readAlightExtraReport`); any other workbook is still read as the Data Dictionary. Each becomes its own tab (`EMPLOYMENT_HISTORY`, `PRIOR_YEAR_BALANCE`, `RMD_REPORT`). SSNs are padded to nine digits, and Excel date serials (including the six-digit 12/31/2299) and M/D/YYYY text are read as dates (`alightSheetDate`). The file names are added to the ALIGHT signature so the workbooks are recognized on their own.
@@ -43766,6 +44068,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - RPT-957 reader: `parseVoya957Text` keeps the code letter of every amount by column (`row.codes`, with `contrib`, `earnings`, `payments`, `loans` and `other` lists, each letter once), in place of the Other-only `otherCodes`. `VOYA_957_STATUS_RE` captures the status code and participants carry `statusCode`. Plan-totals rows go to their own `planRows` list. Voya, Milliman, Alerus and Ameritas output is unchanged.
 
 ### Fixed
+- Empower files whose names carry a prefix before `d<plan>` / `s<plan>` (a partial, filtered extract such as `PARTIAL-DCFLof__ d516485-01_TEST__2026-12-02 112018.txt`) were rejected as "Vendor Not Recognized", because the name rules only matched at the start of the name. `EMPOWER_INPUT_FILE_RE` and `EMPOWER_SUMMARY_FILE_RE` now match `d<digits>` / `s<digits>` at the start or after a space, underscore or hyphen; used by both vendor detection and `parseEmpowerFolderSource`.
 - Mapping reconciliation: a source or fund code whose parsed total rounds to 0.00 and isn't on the mapping is skipped by `compareTotalsToMapping`, so it no longer shows as missing from mapping or holds the export. Codes with a balance are checked as before.
 - Copied tables pasted into Excel with wrap text on. The shared `copyTable` now marks every cell `white-space:nowrap`; used by the Source totals, Fund totals and Fund Management Calendar copy buttons.
 - Files step case row (`.ts-details`): the fixed widths (260 / 300 / 240px) plus an inherited 40px gap between Case number and Plan name made the Plan name box overlap its own wrapper and touch the Vendor select. The row is now a three-column grid (`repeat(3,minmax(0,1fr))`, 20px gap) with `.ts-fields` and `.fields` set to `display:contents` and every box at full column width. The vendor guide link and case message span the full row, and below 600px the row stacks to one column.
@@ -44524,8 +44827,13 @@ body.ts-on .page{display:block;padding:0;margin:0;max-width:none;min-height:100v
 #ts-app #dpcActiveFiles .active-file-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ts-app #dpcActiveFiles .active-file-remove{width:auto;height:auto;padding:0;border:0;background:none;font-size:0;color:var(--brand);cursor:pointer}
 #ts-app #dpcActiveFiles .active-file-remove::after{content:"Remove";font:500 13px/1 var(--font-ui);text-decoration:underline;text-underline-offset:3px}
-.ts-mapping-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
-.ts-mapping-row>strong{font:600 14px/1 var(--font-ui)}
+.ts-mapping-row,.ts-elections-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.ts-mapping-row>strong,.ts-elections-row>strong{font:600 14px/1 var(--font-ui)}
+.ts-elections-note{flex:1;font-size:14px;color:var(--faint)}
+.ts-elections-btn{flex:none;height:34px;padding:0 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:500 13px/1 var(--font-ui);display:inline-flex;align-items:center;cursor:pointer}
+.ts-elections-row.is-ok>strong,.ts-elections-row.is-ok .ts-elections-note,.ts-elections-row.is-ok .ts-elections-btn{display:none}
+.ts-elections-error{flex:1 1 100%;margin:0;font-size:14px;line-height:1.45;color:var(--danger)}
+.ts-elections-error[hidden]{display:none}
 #ts-app .ts-mapping-row #dpcMappingFileState{flex:1;margin:0;font-size:14px}
 #ts-app .ts-mapping-row #mappingImportBtn{width:auto;flex:none;margin:0;height:34px;padding:0 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:500 13px/1 var(--font-ui);display:inline-flex;align-items:center;cursor:pointer}
 #ts-app .ts-mapping-row #mappingImportBtn strong{font-weight:500}
@@ -44696,7 +45004,7 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
     <div class="ts-col">
       <div class="ts-drop" role="button" tabindex="0">
         <h1>Drop everything for this case</h1>
-        <p>Vendor files and the mapping workbook, all at once. The vendor is detected for you and each file is checked as it loads.</p>
+        <p>Vendor files, the mapping workbook and current elections, all at once. The vendor is detected for you and each file is checked as it loads.</p>
         <span class="ts-btn ts-btn-primary">Choose files</span>
       </div>
       <div class="ts-details">
@@ -44735,12 +45043,22 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
               <button type="button" class="ts-link ts-mapping-replace">Replace mapping</button>
             </div>
           </div>
+          <div class="ts-elections-row"><strong>Current elections</strong>
+            <span class="ts-elections-note">For a cash conversion's Fund Management Calendar.</span>
+            <label class="ts-elections-btn" for="electionsFileInput" tabindex="0">Upload elections</label>
+            <div class="ts-mapping-ok ts-elections-ok" role="status" hidden>
+              <span class="ts-mapping-check" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l3.2 3.2L16 5.9"></path></svg></span>
+              <div><strong>Current elections loaded</strong><span class="ts-mapping-name ts-elections-name"></span></div>
+              <button type="button" class="ts-link ts-elections-replace">Replace elections</button>
+            </div>
+            <p class="ts-elections-error" role="alert" hidden></p>
+          </div>
           <div class="ts-row-actions"><button type="button" class="ts-btn ts-replace">Replace files</button></div>
         </div>
       </section>
       <div class="ts-errors"></div>
       <div class="ts-pending"></div>
-      <button type="button" class="ts-strip" hidden>Drop more vendor files or a mapping workbook</button>
+      <button type="button" class="ts-strip" hidden>Drop more vendor files, a mapping workbook or current elections</button>
       <div class="ts-next" hidden><button type="button" class="ts-btn ts-btn-primary" data-ts-go="review">Review the data</button></div>
     </div>
   </section>
@@ -44844,6 +45162,7 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
     q('.ts-files-slot').append(fileList);
     q('.ts-mapping-row').append($('#dpcMappingFileState'),$('#mappingImportBtn'));
     q('.ts-mapping-replace').addEventListener('click',()=>mappingInput.click());
+    q('.ts-elections-replace').addEventListener('click',()=>$('#electionsFileInput').click());
     q('.ts-errors').append($('#errorText'));
     q('.ts-pending').append($('#pendingFilesPanel'));
     q('.ts-tabs-slot').append(tabs);
@@ -45071,6 +45390,13 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
         q('.ts-mapping-head').textContent=/warning/i.test(mappingBtn.textContent)?'Mapping workbook checked, with warnings':'Mapping workbook checked';
         q('.ts-mapping-name').textContent=mappingFile?mappingFile.name:'';
       }
+      const el=ws.getElectionsStatus(),elOk=!!el.fileName&&!el.error;
+      q('.ts-elections-row').classList.toggle('is-ok',elOk);
+      q('.ts-elections-ok').hidden=!elOk;
+      if(elOk)q('.ts-elections-name').textContent=el.fileName+' \u00B7 '+el.count+(el.count===1?' person':' people');
+      const elErr=el.error||(el.missing?el.missing+(el.missing===1?' participant has':' participants have')+' a balance but no elections, so they\u2019re left out of the calendar. They\u2019re listed on the Fund Management Calendar in Review.':'');
+      q('.ts-elections-error').hidden=!elErr;
+      if(q('.ts-elections-error').textContent!==elErr)q('.ts-elections-error').textContent=elErr;
 
       if(document.activeElement!==planCopy)planCopy.value=planInput.value;
       if(document.activeElement!==caseCopy)caseCopy.value=caseInput.value;
@@ -45152,6 +45478,7 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
     [loading,totalsHome,validation,fileList,tabs,reportList,$('.ws-totals'),$('#vpHold'),$('#dpcDetected'),$('#dpcMappingFileState'),$('#mappingImportBtn'),mappingSection].forEach(n=>watch(n,deep));
     watch(exportBtn,{attributes:true,attributeFilter:['class','disabled']});
     caseInput.addEventListener('input',schedule);planInput.addEventListener('input',schedule);caseInput.addEventListener('blur',schedule);
+    document.addEventListener('ws-elections-change',schedule);
     show('files');
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
