@@ -641,8 +641,9 @@ h1,h2,h3{text-wrap:balance}
   color:var(--accent-strong);
   background:var(--accent-soft);
   border-radius:4px;padding:2px 7px;
-  flex:none;
+  flex:none;min-width:48px;text-align:center;box-sizing:border-box;
 }
+.breakdown-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .breakdown-value{
   font-family:var(--font-mono);font-size:12.5px;font-variant-numeric:tabular-nums;
   color:var(--ink);white-space:nowrap;
@@ -650,6 +651,8 @@ h1,h2,h3{text-wrap:balance}
 .breakdown-row-total{border-top:1px solid var(--line-2);border-bottom:0;margin-top:2px;font-weight:600}
 .breakdown-row-total .breakdown-key{color:var(--ink)}
 .breakdown-empty{font-size:12.5px;color:var(--ink-3);padding:6px 0}
+.breakdown-title-end{display:flex;align-items:baseline;gap:14px}
+.breakdown-copy{border:0;background:none;padding:0;color:var(--brand, var(--accent-strong));font:500 13px/1 var(--font-ui);letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* discard list */
 .discard-list{display:flex;flex-direction:column}
@@ -923,6 +926,8 @@ h1,h2,h3{text-wrap:balance}
 }
 .mp-error-row-num{font-family:var(--font-mono,monospace);font-size:10.5px;font-weight:600;color:var(--danger,#b93a2e)}
 .mp-error-row-issues{color:var(--ink-2,#535b68);margin-top:2px;line-height:1.5}
+.mp-error-row.is-warn,.console .mp-error-row.is-warn{border-color:var(--warn-soft);border-left-color:var(--warn);background:var(--warn-soft)}
+.mp-error-row-num.is-warn{color:var(--warn)}
 .mp-error-row-preview{
   font-family:var(--font-mono,monospace);font-size:10.5px;color:var(--ink-3,#878f9c);
   margin-top:5px;overflow-x:auto;white-space:pre;
@@ -2713,11 +2718,11 @@ body.case-studio {
         <div class="fold-body">
           <div class="two-col">
             <div class="panel-block">
-              <div class="panel-block-title"><span>Source totals</span><span id="sourceCountText" class="r5-caption">&mdash;</span></div>
+              <div class="panel-block-title"><span>Source totals</span><span class="breakdown-title-end"><span id="sourceCountText" class="r5-caption">&mdash;</span><button type="button" class="breakdown-copy" data-copy-from="sourceBreakdownText">Copy</button></span></div>
               <div id="sourceBreakdownText"><div class="breakdown-empty">No data yet.</div></div>
             </div>
             <div class="panel-block">
-              <div class="panel-block-title"><span>Fund totals</span><span id="fundCountText" class="r5-caption">&mdash;</span></div>
+              <div class="panel-block-title"><span>Fund totals</span><span class="breakdown-title-end"><span id="fundCountText" class="r5-caption">&mdash;</span><button type="button" class="breakdown-copy" data-copy-from="fundBreakdownText">Copy</button></span></div>
               <div id="fundBreakdownText"><div class="breakdown-empty">No data yet.</div></div>
             </div>
           </div>
@@ -10530,6 +10535,16 @@ body.case-studio {
   CIT_BALANCE_RULES.LINCOLN = SUMMARY_RULES.LINCOLN;
   CIT_BALANCE_RULES.AMERICANFUNDS = SUMMARY_RULES.AMERICANFUNDS;
   CIT_BALANCE_RULES.NATIONWIDE = SUMMARY_RULES.NATIONWIDE;
+  CIT_BALANCE_RULES.MILLIMAN = SUMMARY_RULES.MILLIMAN;
+  CIT_BALANCE_RULES.CUNA = SUMMARY_RULES.CUNA;
+  CIT_BALANCE_RULES.ALIGHT = SUMMARY_RULES.ALIGHT;
+  CIT_ELECTION_RULES.ALIGHT = {
+    reportCode: "INVESTMENT_ELECTIONS",
+    participantHeaders: ["Social Security Number"],
+    sourceHeaders: [],
+    fundHeaders: ["Fund"],
+    percentHeaders: ["Election Percent"]
+  };
   CIT_ELECTION_RULES.LINCOLN = {
     reportCode: "ELECTIONS",
     participantHeaders: ["SSN"],
@@ -13025,7 +13040,32 @@ body.case-studio {
     return /RPT-957|PARTICIPANT VALUATION SUMMARY/i.test(String(text || ""));
   }
 
+  /* Every RPT-957 describes its funds ("RLBGX   5G*", under INVESTMENTS) and sources
+     ("Employee Deferral **A"). Each vendor reads the report its own way, so they all hand the
+     text here and the descriptions are kept for the current run, to show next to each code.
+     Descriptions are cut short in some places, so the longest one seen for a code wins. */
+  var run957Names = null;
+  function note957Names(text) {
+    if (!run957Names) { return; }
+    var inFunds = false;
+    String(text || "").split(/\r\n|\n|\r/).forEach(function (line) {
+      var t = line.trim();
+      if (/^\*{3,}/.test(t) || /UNIT\/SHARE|COST\/UNIV/.test(t)) {
+        inFunds = /^\*{5}\s*INVESTMENTS/.test(t);
+        return;
+      }
+      var source = /^([A-Za-z][^*]*?)\s+\*\*([A-Z0-9])(?=\s|$)/.exec(t);
+      var fund = !source && inFunds && /^(\S.*?)\s+([A-Z0-9]{1,3})\*(?=\s|$)/.exec(t);
+      var names = source ? run957Names.sourceNames : fund ? run957Names.fundNames : null;
+      var match = source || fund;
+      if (names && (!names[match[2]] || match[1].length > names[match[2]].length)) {
+        names[match[2]] = match[1];
+      }
+    });
+  }
+
   function parseVoya957Text(text) {
+    note957Names(text);
     var rows = [];
     var planRows = [];
     var participants = [];
@@ -14661,6 +14701,8 @@ body.case-studio {
       planName: planNameInput ? trimValue(planNameInput.value) : "",
       summaryTotals: null,
       summaryHeadline: summaryHeadline,
+      fundNames: fundListFromRows(grouped[VOYA_OMNI_SUMMARY_REPORT], voyaOmniSummaryFund, 4),
+      fundTickers: fundListFromRows(grouped[VOYA_OMNI_SUMMARY_REPORT], voyaOmniSummaryFund, 2),
       layoutsByReport: runLayouts,
       errors: errors,
       loadingNote: "Parsed " + matchedFiles + " Voya file(s); skipped " + skippedFiles + "."
@@ -15045,6 +15087,7 @@ body.case-studio {
   }
 
   function parsePaychexBalanceText(text) {
+    note957Names(text);
     var lines = String(text || "").split(/\r\n|\n|\r/);
     var holdings = [];
     var participant = null;
@@ -17771,7 +17814,7 @@ body.case-studio {
      Field kinds: t text, i whole number or ID, n signed number with implied
      decimals, d date. Each field is [header, start, length, kind, decimals, dictKey]. */
 
-  var ALIGHT_LAYOUTS = {"12LN":{"name":"12-Month Loan Balances","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Employee ID",49,9,"t",0],["Plan ID",67,4,"i",0],["Effective Date",75,10,"d",0],["Balance Value",85,9,"n",2]]},"BELC":{"name":"DB Beneficiary Elections","fields":[["Employee Person ID",34,15,"t",0],["Non-Part Rkpg Person ID",67,15,"t",0],["Non-RK First Name",82,20,"t",0],["Non-RK Last Name",102,30,"t",0],["Non-RK Birth Date",132,10,"d",0],["Relation Sequence",142,4,"i",0],["Plan ID",146,9,"i",0],["DB Election ID",155,9,"i",0],["Service Period End Date",164,10,"d",0],["Bene Priority Sequence",174,4,"i",0],["Bene Numerator Amount",178,4,"i",0],["Bene Denominator Amount",182,4,"i",0]]},"CDF":{"name":"Client Defined Fields","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Cdd Fld Set Definition ID",67,9,"i",0],["Cdf Data Row",76,30,"t",0],["Cdd Fld Intn ID",106,18,"t",0],["Non-RK First Name",124,20,"t",0],["Non-RK Last Name",144,30,"t",0],["Non-RK Birth Date",174,10,"d",0],["Relation Sequence",184,4,"i",0],["Non-RK Person ID",188,15,"t",0]]},"CDH":{"name":"Client Defined History","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Person Cdh Begin Date",67,10,"d",0],["Cdd Fld Set Definition ID",77,9,"i",0],["Person Cdh End Date",86,10,"d",0],["Cdh Data Row",96,30,"t",0],["Cdd Fld Intn ID",126,18,"t",0],["Non-RK First Name",144,20,"t",0],["Non-RK Last Name",164,30,"t",0],["Non-RK Birth Date",194,10,"d",0],["Relation Sequence",204,4,"i",0],["Non-RK Person ID",208,15,"t",0]]},"CRED":{"name":"Credit Information","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Cr ID",67,9,"i",0],["Person Cr Begin Date",76,10,"d",0],["Person Cr End Date",86,10,"d",0],["Person Cr Amount",96,9,"n",2],["Cr Rspn Code",105,1,"t",0]]},"CTEL":{"name":"Contribution Rate Elections","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Source Code",67,9,"i",0,"CTRB"],["Contribution Amount",76,15,"n",2],["Contribution Rate",91,7,"n",4],["Begin Date",98,10,"d",0],["Esct Percent",108,7,"n",4],["Escl Amount",115,9,"n",2],["Trgt Percent",124,7,"n",4],["Trgt Amount",131,9,"n",2]]},"CTSR":{"name":"FSA Elections","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Person Fsa Begin Date",76,10,"d",0],["Person Fsa End Date",86,10,"d",0],["Fsa Plan Amount",96,15,"n",2],["Fsa Rmn Pay Period Amount",111,8,"n",5],["Fsa Prtc Code",119,1,"t",0],["Fsa SOURCE1 ID",120,9,"i",0],["Fsa SOURCE1 Amount",129,15,"n",2],["Fsa SOURCE2 ID",144,9,"i",0],["Fsa SOURCE2 Amount",153,15,"n",2],["Carr Prcs ID",168,9,"i",0]]},"CVBL":{"name":"Conversion Balances","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0]],"group":[["Plan ID",67,9,"i",0],["Fund",76,9,"i",0,"FUND"],["Sub-Fund",85,9,"i",0,"FUND.SF"],["Source",94,9,"i",0],["Money Source",103,9,"i",0,"ACCT"],["Soft Balance",112,9,"i",0,"SBAL"],["Balance Value",121,15,"n",2],["Units",136,15,"n",0],["Accounting Posting Type Code",151,2,"t",0],["Price",153,15,"n",6],["Derived Value Code",168,1,"t",0],["Payroll Date",169,10,"d",0],["Cash In-Kind Code",179,1,"t",0]],"starts":[[67,76,85,94,103,112,121,136,151,153,168,169,179],[180,189,198,207,216,225,234,249,264,266,281,282,292],[293,302,311,320,329,338,347,362,377,379,394,395,405],[406,415,424,433,442,451,460,475,490,492,507,508,518],[519,528,537,546,555,564,573,588,603,605,620,621,631],[632,641,650,659,668,677,686,701,716,718,733,734,744],[745,754,763,772,781,790,799,814,829,831,846,847,857],[858,867,876,885,894,903,912,927,942,944,959,960,970],[971,980,989,998,1007,1016,1025,1040,1055,1057,1072,1073,1083],[1084,1093,1102,1111,1120,1129,1138,1153,1168,1170,1185,1186,1196],[1197,1206,1215,1224,1233,1242,1251,1266,1281,1283,1298,1299,1309],[1310,1319,1328,1337,1346,1355,1364,1379,1394,1396,1411,1412,1422],[1423,1432,1441,1450,1459,1468,1477,1492,1507,1509,1524,1525,1535],[1536,1545,1554,1563,1572,1581,1590,1605,1620,1622,1637,1638,1648],[1649,1658,1667,1676,1685,1694,1703,1718,1733,1735,1750,1751,1761]]},"DEDS":{"name":"Payroll Deductions","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Payroll Schedule",67,9,"i",0,"PYSC"],["Deduction",76,9,"i",0,"DEDS"],["Person Deduction Begin Date",85,10,"d",0],["Person Deduction End Date",95,10,"d",0],["Deduction Status Code",105,1,"t",0],["Deduction Amount",106,9,"n",2],["Deduction Percent",115,7,"n",4],["Deduction Goal Amount",122,15,"n",2],["Deduction Action Code",137,1,"t",0],["Flow Control Mode Code",138,1,"t",0],["Pay Period Effective Date",139,10,"d",0]]},"EEOR":{"name":"Organization and Location","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Org Category",67,9,"i",0,"EEOR"],["Org Begin Date",76,10,"d",0],["Org End Date",86,10,"d",0],["Org Code",96,6,"t",0]]},"EEST":{"name":"Employment Status","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Status Category",67,9,"i",0,"EEST"],["Begin Date",76,10,"d",0],["End Date",86,10,"d",0],["Status Code",96,6,"t",0]]},"ELEC":{"name":"DB Elections","fields":[["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["DB Election ID",76,9,"i",0],["DB Election Group ID",85,9,"i",0],["Service Period End Date",94,10,"d",0],["DB Election Use Code",104,2,"t",0],["DB Election Status Code",106,2,"t",0],["Bcd Date",108,10,"d",0],["Rfnd Bcd Date",118,10,"d",0],["Rfnd Paid Code",128,1,"t",0],["Benefit ID",129,9,"i",0]]},"ESVC":{"name":"Employment Service","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Service Definition",67,9,"i",0,"EESV"],["Employment Service Begin Date",76,10,"d",0],["Service Earned Count",94,8,"n",5],["Adjusted Service Date",110,10,"d",0],["Employment Service End Date",120,10,"d",0]]},"FVBL":{"name":"Fully Vested Balances","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Vest Prvs ID",76,9,"i",0],["Full Vsbal Percent Effective Date",85,10,"d",0],["Full Vest Balance Percent",95,7,"n",4],["Vest Account ID",102,9,"i",0]]},"HHRT":{"name":"Hours Rate","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Hours Rate Category",67,9,"i",0,"HHRT"],["Hours Rate Frequency Code",96,2,"t",0],["Employee Hours Rate Begin Date",76,10,"d",0],["Employee Hours Rate End Date",86,10,"d",0],["Hours Rate Amount",98,6,"n",2]]},"HINC":{"name":"Hours Increments","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Hours Category",67,9,"i",0,"HHIN"],["Hours Count",86,6,"n",2],["Employee Hours Increment Begin Date",76,10,"d",0],["Employee Hours Increment End Date",92,10,"d",0]]},"IVEL":{"name":"Investment Elections","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Election Group",76,9,"i",0,"IVEL"],["Fund",85,9,"i",0,"FUND"],["Investment Election Begin Date",94,10,"d",0],["Election Percent",104,4,"i",0],["Auto Rebalance Indicator",109,1,"t",0],["Auto Rebalance Frequency Code",110,1,"t",0]]},"LOAN":{"name":"Loans","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Loan Sub-Fund",76,9,"i",0,"LOAN"],["Principal Outstanding",85,9,"n",2],["Repayment Amount",94,9,"n",2],["Interest Rate",103,7,"n",4],["Repayments Remaining",110,4,"i",0],["First Repayment Due Date",114,10,"d",0],["Payroll Cycle Begin Date",124,10,"d",0],["Amortization Frequency Code",134,2,"t",0],["Original Loan Amount",136,9,"n",2],["Original Loan Effective Date",145,10,"d",0],["Original Number of Repayments",155,4,"i",0],["Loan Principal Paid Amount",159,9,"n",2],["Loan Interest Paid Amount",168,9,"n",2],["Total Loan Paid Amount",177,9,"n",2],["Loan Type Code",186,1,"t",0],["Loan Status Code",187,1,"t",0],["Tax Date",188,10,"d",0],["Last Repayment Date",198,10,"d",0],["Next Repayment Date",208,10,"d",0],["Loan Payoff Date",218,10,"d",0]]},"OVER":{"name":"Deduction Overrides","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Payment ID",67,4,"t",0],["Effective Date",71,10,"d",0],["Balance Value",81,15,"n",2],["Balance Amount",96,15,"n",2],["Repayments Type Code",111,2,"t",0],["Cmnts",113,30,"t",0],["Plan ID",143,4,"i",0]]},"PDLV":{"name":"Delivery Instructions","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Payment ID",67,9,"i",0],["Dlvr Begin Date",76,10,"d",0],["Payment Dlvr Type ID",86,9,"i",0],["Dlvr Address ID",95,9,"i",0],["Dlvr Percent",104,7,"n",4],["Dlvr Amount",111,9,"n",2],["Dlvr End Date",120,10,"d",0]]},"PINC":{"name":"Pay Increments","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Pay Increment Category",67,9,"i",0,"PYIN"],["Employee Pay Increment Begin Date",76,10,"d",0],["Pay Amount",86,15,"n",2],["Employee Pay Increment End Date",101,10,"d",0]]},"PPAT":{"name":"DB Plan Attributes","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Atrb Intn ID",76,18,"t",0],["End Date",94,10,"d",0],["Plan Atrb Lrg Amount",104,18,"n",6],["Plan Atrb Date",122,10,"d",0],["Plan Atrb",132,15,"t",0],["Begin Date",147,10,"d",0],["DB Election ID",157,9,"i",0]]},"PPCT":{"name":"Beneficiary Designations","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Beneficiary Person ID",76,15,"t",0],["Designation Reason Code",91,1,"t",0],["Priority",92,4,"i",0],["Share Numerator",96,4,"i",0],["Share Denominator",100,4,"i",0],["Amount to Receive",104,15,"n",2],["Asset Transfer Code",119,1,"t",0],["Begin Date",120,10,"d",0],["End Date",130,10,"d",0],["Non-RK First Name",144,20,"t",0],["Non-RK Last Name",164,30,"t",0],["Non-RK Birth Date",194,10,"d",0],["Relation Sequence",140,4,"i",0]]},"PPST":{"name":"Plan Status","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan Status Category",67,9,"i",0,"PPST"],["Begin Date",76,10,"d",0],["End Date",86,10,"d",0],["Plan Status Code",96,6,"t",0]]},"PRAD":{"name":"Addresses","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Address Type",67,9,"i",0,"ADDR"],["Address Begin Date",76,10,"d",0],["City Name",86,30,"t",0],["State Code",116,2,"t",0],["Zip Code",118,9,"t",0],["Country Code",127,3,"t",0],["Address Line 1",130,30,"t",0],["Address Line 2",160,30,"t",0],["Address Line 3",190,30,"t",0],["Address Line 4",220,30,"t",0],["Address Line 5",250,30,"t",0],["Address End Date",280,10,"d",0],["Account Number ID",290,20,"t",0],["Institution Name",310,30,"t",0],["Direct Rollover Recipient Code",340,1,"t",0],["ACH Number ID",341,9,"i",0],["Account Type Code",350,1,"t",0],["Non-RK First Name",351,20,"t",0],["Non-RK Last Name",371,30,"t",0],["Non-RK Birth Date",401,10,"d",0],["Relation Sequence",411,4,"i",0],["Non-RK Person ID",415,15,"t",0],["Email Address",430,100,"t",0],["Phone Number",530,30,"t",0],["Phone Number Extension",560,10,"t",0],["Phone Number Format Code",570,2,"t",0],["County",572,30,"t",0],["Bad Data Indicator",602,1,"t",0]]},"PRDP":{"name":"Dependent Coverage","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Non-RK Person ID",76,15,"t",0],["Relation Sequence",91,4,"i",0],["Non-RK First Name",95,20,"t",0],["Non-RK Last Name",115,30,"t",0],["Non-RK Birth Date",145,10,"d",0],["Plan Dpnd Begin Date",155,10,"d",0],["Plan Dpnd End Date",165,10,"d",0],["Dpnd Cv Code",175,1,"t",0]]},"PRLT":{"name":"Relationships","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Second Person ID",67,15,"t",0],["Relation Code",82,2,"t",0,"PRLT"],["Person Relation Begin Date",84,10,"d",0],["Relation Sequence",94,4,"i",0],["Non-RK First Name",98,20,"t",0],["Non-RK Last Name",118,30,"t",0],["Non-RK Birth Date",148,10,"d",0]]},"PROP":{"name":"Health and Welfare Coverage","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Person Opt Begin Date",76,10,"d",0],["Person Opt End Date",86,10,"d",0],["Opt ID",96,9,"i",0],["Opt Tax Code",105,2,"t",0],["Side Fund Amount",107,9,"n",2],["Opt Plan Rspn Code",122,1,"t",0],["Low Cost Price Amount",123,9,"n",2],["Total Plan Price Amount",132,9,"n",2],["Cv Category ID(1)",147,9,"i",0],["Dpnd QY(1)",156,4,"i",0],["Ptax Price AT(1)",160,9,"n",2],["After-Tax Price AT(1)",169,9,"n",2],["Cv Category ID(2)",178,9,"i",0],["Dpnd QY(2)",187,4,"i",0],["Ptax Price AT(2)",191,9,"n",2],["After-Tax Price AT(2)",200,9,"n",2],["Cv Category ID(3)",209,9,"i",0],["Dpnd QY(3)",218,4,"i",0],["Ptax Price AT(3)",222,9,"n",2],["After-Tax Price AT(3)",231,9,"n",2],["Cv ID(1)",240,9,"i",0],["Cv Increment QY(1)",249,4,"i",0],["Ntwr ID(1)",253,9,"i",0],["Cv AT(1)",262,15,"n",2],["Carr Prcs ID(1)",277,9,"i",0],["Cv ID(2)",286,9,"i",0],["Cv Increment QY(2)",295,4,"i",0],["Ntwr ID(2)",299,9,"i",0],["Cv AT(2)",308,15,"n",2],["Carr Prcs ID(2)",323,9,"i",0],["Cv ID(3)",332,9,"i",0],["Cv Increment QY(3)",341,4,"i",0],["Ntwr ID(3)",345,9,"i",0],["Cv AT(3)",354,15,"n",2],["Carr Prcs ID(3)",369,9,"i",0],["Cv ID(4)",378,9,"i",0],["Cv Increment QY(4)",387,4,"i",0],["Ntwr ID(4)",391,9,"i",0],["Cv AT(4)",400,15,"n",2],["Carr Prcs ID(4)",415,9,"i",0],["Cv ID(5)",424,9,"i",0],["Cv Increment QY(5)",433,4,"i",0],["Ntwr ID(5)",437,9,"i",0],["Cv AT(5)",446,15,"n",2],["Carr Prcs ID(5)",461,9,"i",0]]},"PRQE":{"name":"COBRA Information","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Person Qe Begin Date",71,10,"d",0],["Election Qb Status Code",81,1,"t",0],["Plan ID",82,9,"i",0],["Qe Election Sequence",91,4,"i",0],["Election Qe Type Code",95,2,"t",0],["Election Qe Date",97,10,"d",0],["Election Qe Ntfy Date",107,10,"d",0],["Election Prir Cv Enddt",117,10,"d",0],["Election Notc Sent Date",127,10,"d",0],["Election Election Date",137,10,"d",0],["Election Election Prdbegdt",147,10,"d",0],["Election Election Prdenddt",157,10,"d",0],["Election Cobraprdbegdt",167,10,"d",0],["Election Cobraprdenddt",177,10,"d",0]]},"PRSN":{"name":"Person","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Taxpayer ID",67,9,"t",0],["Salutation Title",76,10,"t",0],["First Name",86,20,"t",0],["Middle Name",106,20,"t",0],["Last Name",126,30,"t",0],["Last Name Suffix",156,10,"t",0],["Birth Date",166,10,"d",0],["Sex Code",177,1,"t",0],["Taxpayer ID Type",178,3,"t",0],["Employee ID",181,15,"t",0],["Relation Sequence",196,4,"i",0],["Non-RK Person ID",200,15,"t",0],["Non-RK Flag",215,1,"t",0],["Primary Language Code",216,2,"t",0],["Preferred Mail Address ID",218,9,"i",0,"ADDR"],["Preferred Email Address ID",227,9,"i",0,"ADDR"],["Preferred Form Code",236,3,"t",0],["Non-Participant Death Date",239,10,"d",0]]},"PTNS":{"name":"Payment Instructions","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Payment ID",67,9,"i",0],["Payment Instruction Begin Date",76,10,"d",0],["Payment Adjusted Code",86,1,"t",0],["DB Pmtinst Status Code",87,1,"t",0],["Payment Instruction End Date",89,10,"d",0],["DB Election ID",99,9,"i",0],["Option Form Group ID",108,9,"i",0],["Option Form ID",117,9,"i",0],["Service Period End Date",126,10,"d",0],["Option Form Change Date",136,10,"d",0],["Bcd Date",146,10,"d",0],["Rtro Period Adjusted Date",156,10,"d",0],["Option Form End Date",166,10,"d",0],["After-Tax Change Date",176,10,"d",0],["After-Tax End Date",186,10,"d",0],["Rtro Period Count",196,4,"i",0],["Plan ID",200,9,"i",0]],"group":[["Element ID",209,9,"i",0],["Benefit Start Amount",218,9,"n",2],["Benefit Continuing Start Amount",227,9,"n",2],["Benefit Change Amount",236,9,"n",2],["Benefit Continuing Change Amount",245,9,"n",2],["Benefit Pop Up Amount",254,9,"n",2],["Popu Change Amount",263,9,"n",2],["Element Other Amount",272,9,"n",2],["Rollover Available Amount",281,15,"n",2],["After-Tax Amount",296,9,"n",2],["After-Tax Change Amount",305,9,"n",2],["Capital Gain Amount",314,9,"n",2]],"starts":[[209,218,227,236,245,254,263,272,281,296,305,314],[323,332,341,350,359,368,377,386,395,410,419,428],[437,446,455,464,473,482,491,500,509,524,533,542],[551,560,569,578,587,596,605,614,623,638,647,656],[665,674,683,692,701,710,719,728,737,752,761,770],[779,788,797,806,815,824,833,842,851,866,875,884],[893,902,911,920,929,938,947,956,965,980,989,998],[1007,1016,1025,1034,1043,1052,1061,1070,1079,1094,1103,1112],[1121,1130,1139,1148,1157,1166,1175,1184,1193,1208,1217,1226],[1235,1244,1253,1262,1271,1280,1289,1298,1307,1322,1331,1340],[1349,1358,1367,1376,1385,1394,1403,1412,1421,1436,1445,1454],[1463,1472,1481,1490,1499,1508,1517,1526,1535,1550,1559,1568],[1577,1586,1595,1604,1613,1622,1631,1640,1649,1664,1673,1682],[1691,1700,1709,1718,1727,1736,1745,1754,1763,1778,1787,1796],[1805,1814,1823,1832,1841,1850,1859,1868,1877,1892,1901,1910]]},"PYRT":{"name":"Pay Rates","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Pay Rate Category",67,9,"i",0,"PYRT"],["Pay Rate Frequency Code",96,2,"t",0],["Employee Pay Rate Begin Date",76,10,"d",0],["Employee Pay Rate End Date",86,10,"d",0],["Pay Rate Amount",98,15,"n",2]]},"PYSC":{"name":"Payroll Schedules","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Payroll Type Code",67,2,"t",0],["Payroll Schedule",69,9,"i",0,"PYSC"],["Person Payroll Begin Date",78,10,"d",0],["Person Payroll End Date",88,10,"d",0],["Payroll Person ID",98,15,"t",0],["Payroll Order Code",113,1,"t",0]]},"RCON":{"name":"Excess Credit Elections","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Rcon Pool ID",67,9,"i",0],["Plan ID",76,9,"i",0],["Source",85,9,"i",0],["Person Excs Begin Date",94,10,"d",0],["Person Excs End Date",104,10,"d",0],["Person Rcon Numerator Amount",114,4,"i",0],["Person Rcon Denominator Amount",118,4,"i",0],["Person Rcon Excs Amount",122,9,"n",2],["Person Rcon Excs Code",131,1,"t",0],["Person Rmn Payprd Amount",132,9,"n",2]]},"SBHS":{"name":"Soft Balance History","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Soft Balance",76,9,"i",0,"SBAL"]],"group":[["Effective Date",85,10,"d",0],["Balance Value",95,15,"n",2],["Units",110,15,"n",0],["Price",125,13,"n",6]],"starts":[[85,95,110,125],[138,148,163,178],[191,201,216,231],[244,254,269,284],[297,307,322,337],[350,360,375,390],[403,413,428,443],[456,466,481,496],[509,519,534,549],[562,572,587,602],[615,625,640,655],[668,678,693,708],[721,731,746,761],[774,784,799,814],[827,837,852,867],[880,890,905,920],[933,943,958,973],[986,996,1011,1026],[1039,1049,1064,1079],[1092,1102,1117,1132],[1145,1155,1170,1185],[1198,1208,1223,1238],[1251,1261,1276,1291],[1304,1314,1329,1344],[1357,1367,1382,1397],[1410,1420,1435,1450],[1463,1473,1488,1503],[1516,1526,1541,1556],[1569,1579,1594,1609],[1622,1632,1647,1662],[1675,1685,1700,1715],[1728,1738,1753,1768],[1781,1791,1806,1821],[1834,1844,1859,1874],[1887,1897,1912,1927],[1940,1950,1965,1980]]},"WTHL":{"name":"Withholding Elections","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Payment ID",67,9,"i",0],["Election Fed Wthl Amount",76,9,"n",2],["Fed Wthl Addrplccd",85,1,"t",0],["Fed Wthl Code",86,1,"t",0],["Fed Taxflng Statcd",87,2,"t",0],["Fed Number Exmp Count",89,4,"i",0],["Election Fed Wthl Percent",93,7,"n",4],["Tax State Code",100,2,"t",0],["Election State Wthl Amount",102,9,"n",2],["State Wthl Add Rplccd",111,1,"t",0],["State Wthl Code",112,1,"t",0],["State Tax Flng Statcd",113,2,"t",0],["State Number Exmp Count",115,4,"i",0],["Election State Wthl Percent",119,7,"n",4],["State Nmbrprsl Exmpqy",126,4,"i",0],["Az Wthl Rate Code",130,1,"t",0],["Ma Blnd Exmp Code",131,1,"t",0],["Ov Nra Code",132,2,"t",0],["Override Dstr Code",134,2,"t",0],["Fed Mly TD1 Amount",136,9,"n",2],["Prov Mly TD1 Amount",145,9,"n",2],["Tax State Override Code",154,1,"t",0],["Instruction Begin Date",155,10,"d",0]]},"YTDC":{"name":"Year-to-Date Contributions","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Employee ID",49,9,"t",0],["Plan ID",67,4,"i",0],["Money Source",71,6,"t",0,"ACCT"],["Contribution Amt",77,15,"n",2]]}};
+  var ALIGHT_LAYOUTS = {"12LN":{"name":"12-Month Loan Balances","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Employee ID",49,9,"t",0],["Plan ID",67,4,"i",0],["Effective Date",75,10,"d",0],["Balance Value",85,9,"n",2]]},"BELC":{"name":"DB Beneficiary Elections","fields":[["Employee Person ID",34,15,"t",0],["Non-Part Rkpg Person ID",67,15,"t",0],["Non-RK First Name",82,20,"t",0],["Non-RK Last Name",102,30,"t",0],["Non-RK Birth Date",132,10,"d",0],["Relation Sequence",142,4,"i",0],["Plan ID",146,9,"i",0],["DB Election ID",155,9,"i",0],["Service Period End Date",164,10,"d",0],["Bene Priority Sequence",174,4,"i",0],["Bene Numerator Amount",178,4,"i",0],["Bene Denominator Amount",182,4,"i",0]]},"CDF":{"name":"Client Defined Fields","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Cdd Fld Set Definition ID",67,9,"i",0],["Cdf Data Row",76,30,"t",0],["Cdd Fld Intn ID",106,18,"t",0],["Non-RK First Name",124,20,"t",0],["Non-RK Last Name",144,30,"t",0],["Non-RK Birth Date",174,10,"d",0],["Relation Sequence",184,4,"i",0],["Non-RK Person ID",188,15,"t",0]]},"CDH":{"name":"Client Defined History","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Person Cdh Begin Date",67,10,"d",0],["Cdd Fld Set Definition ID",77,9,"i",0],["Person Cdh End Date",86,10,"d",0],["Cdh Data Row",96,30,"t",0],["Cdd Fld Intn ID",126,18,"t",0],["Non-RK First Name",144,20,"t",0],["Non-RK Last Name",164,30,"t",0],["Non-RK Birth Date",194,10,"d",0],["Relation Sequence",204,4,"i",0],["Non-RK Person ID",208,15,"t",0]]},"CRED":{"name":"Credit Information","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Cr ID",67,9,"i",0],["Person Cr Begin Date",76,10,"d",0],["Person Cr End Date",86,10,"d",0],["Person Cr Amount",96,9,"n",2],["Cr Rspn Code",105,1,"t",0]]},"CTEL":{"name":"Contribution Rate Elections","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Source Code",67,9,"i",0,"CTRB"],["Contribution Amount",76,15,"n",2],["Contribution Rate",91,7,"n",4],["Begin Date",98,10,"d",0],["Esct Percent",108,7,"n",4],["Escl Amount",115,9,"n",2],["Trgt Percent",124,7,"n",4],["Trgt Amount",131,9,"n",2]]},"CTSR":{"name":"FSA Elections","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Person Fsa Begin Date",76,10,"d",0],["Person Fsa End Date",86,10,"d",0],["Fsa Plan Amount",96,15,"n",2],["Fsa Rmn Pay Period Amount",111,8,"n",5],["Fsa Prtc Code",119,1,"t",0],["Fsa SOURCE1 ID",120,9,"i",0],["Fsa SOURCE1 Amount",129,15,"n",2],["Fsa SOURCE2 ID",144,9,"i",0],["Fsa SOURCE2 Amount",153,15,"n",2],["Carr Prcs ID",168,9,"i",0]]},"CVBL":{"name":"Conversion Balances","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0]],"group":[["Plan ID",67,9,"i",0],["Fund",76,9,"i",0,"FUND"],["Sub-Fund",85,9,"i",0,"FUND.SF"],["Source",94,9,"i",0],["Money Source",103,9,"i",0,"ACCT"],["Soft Balance",112,9,"i",0,"SBAL"],["Balance Value",121,15,"n",2],["Units",136,15,"n",0],["Accounting Posting Type Code",151,2,"t",0],["Price",153,15,"n",6],["Derived Value Code",168,1,"t",0],["Payroll Date",169,10,"d",0],["Cash In-Kind Code",179,1,"t",0]],"starts":[[67,76,85,94,103,112,121,136,151,153,168,169,179],[180,189,198,207,216,225,234,249,264,266,281,282,292],[293,302,311,320,329,338,347,362,377,379,394,395,405],[406,415,424,433,442,451,460,475,490,492,507,508,518],[519,528,537,546,555,564,573,588,603,605,620,621,631],[632,641,650,659,668,677,686,701,716,718,733,734,744],[745,754,763,772,781,790,799,814,829,831,846,847,857],[858,867,876,885,894,903,912,927,942,944,959,960,970],[971,980,989,998,1007,1016,1025,1040,1055,1057,1072,1073,1083],[1084,1093,1102,1111,1120,1129,1138,1153,1168,1170,1185,1186,1196],[1197,1206,1215,1224,1233,1242,1251,1266,1281,1283,1298,1299,1309],[1310,1319,1328,1337,1346,1355,1364,1379,1394,1396,1411,1412,1422],[1423,1432,1441,1450,1459,1468,1477,1492,1507,1509,1524,1525,1535],[1536,1545,1554,1563,1572,1581,1590,1605,1620,1622,1637,1638,1648],[1649,1658,1667,1676,1685,1694,1703,1718,1733,1735,1750,1751,1761]]},"DEDS":{"name":"Payroll Deductions","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Payroll Schedule",67,9,"i",0,"PYSC"],["Deduction",76,9,"i",0,"DEDS"],["Person Deduction Begin Date",85,10,"d",0],["Person Deduction End Date",95,10,"d",0],["Deduction Status Code",105,1,"t",0],["Deduction Amount",106,9,"n",2],["Deduction Percent",115,7,"n",4],["Deduction Goal Amount",122,15,"n",2],["Deduction Action Code",137,1,"t",0],["Flow Control Mode Code",138,1,"t",0],["Pay Period Effective Date",139,10,"d",0]]},"EEOR":{"name":"Organization and Location","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Org Category",67,9,"i",0,"EEOR"],["Org Begin Date",76,10,"d",0],["Org End Date",86,10,"d",0],["Org Code",96,6,"t",0]]},"EEST":{"name":"Employment Status","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Status Category",67,9,"i",0,"EEST"],["Begin Date",76,10,"d",0],["End Date",86,10,"d",0],["Status Code",96,6,"t",0]]},"ELEC":{"name":"DB Elections","fields":[["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["DB Election ID",76,9,"i",0],["DB Election Group ID",85,9,"i",0],["Service Period End Date",94,10,"d",0],["DB Election Use Code",104,2,"t",0],["DB Election Status Code",106,2,"t",0],["Bcd Date",108,10,"d",0],["Rfnd Bcd Date",118,10,"d",0],["Rfnd Paid Code",128,1,"t",0],["Benefit ID",129,9,"i",0]]},"ESVC":{"name":"Employment Service","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Service Definition",67,9,"i",0,"EESV"],["Employment Service Begin Date",76,10,"d",0],["Service Earned Count",94,8,"n",5],["Adjusted Service Date",110,10,"d",0],["Employment Service End Date",120,10,"d",0]]},"FVBL":{"name":"Fully Vested Balances","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Vest Prvs ID",76,9,"i",0],["Full Vsbal Percent Effective Date",85,10,"d",0],["Full Vest Balance Percent",95,7,"n",4],["Vest Account ID",102,9,"i",0]]},"HHRT":{"name":"Hours Rate","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Hours Rate Category",67,9,"i",0,"HHRT"],["Hours Rate Frequency Code",96,2,"t",0],["Employee Hours Rate Begin Date",76,10,"d",0],["Employee Hours Rate End Date",86,10,"d",0],["Hours Rate Amount",98,6,"n",2]]},"HINC":{"name":"Hours Increments","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Hours Category",67,9,"i",0,"HHIN"],["Hours Count",86,6,"n",2],["Employee Hours Increment Begin Date",76,10,"d",0],["Employee Hours Increment End Date",92,10,"d",0]]},"IVEL":{"name":"Investment Elections","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Election Group",76,9,"i",0,"IVEL"],["Fund",85,9,"i",0,"FUND"],["Investment Election Begin Date",94,10,"d",0],["Election Percent",104,4,"i",0],["Auto Rebalance Indicator",109,1,"t",0],["Auto Rebalance Frequency Code",110,1,"t",0]]},"LOAN":{"name":"Loans","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Loan Sub-Fund",76,9,"i",0,"LOAN"],["Principal Outstanding",85,9,"n",2],["Repayment Amount",94,9,"n",2],["Interest Rate",103,7,"n",4],["Repayments Remaining",110,4,"i",0],["First Repayment Due Date",114,10,"d",0],["Payroll Cycle Begin Date",124,10,"d",0],["Amortization Frequency Code",134,2,"t",0],["Original Loan Amount",136,9,"n",2],["Original Loan Effective Date",145,10,"d",0],["Original Number of Repayments",155,4,"i",0],["Loan Principal Paid Amount",159,9,"n",2],["Loan Interest Paid Amount",168,9,"n",2],["Total Loan Paid Amount",177,9,"n",2],["Loan Type Code",186,1,"t",0],["Loan Status Code",187,1,"t",0],["Tax Date",188,10,"d",0],["Last Repayment Date",198,10,"d",0],["Next Repayment Date",208,10,"d",0],["Loan Payoff Date",218,10,"d",0]]},"OVER":{"name":"Deduction Overrides","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Payment ID",67,4,"t",0],["Effective Date",71,10,"d",0],["Balance Value",81,15,"n",2],["Balance Amount",96,15,"n",2],["Repayments Type Code",111,2,"t",0],["Cmnts",113,30,"t",0],["Plan ID",143,4,"i",0]]},"PDLV":{"name":"Delivery Instructions","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Payment ID",67,9,"i",0],["Dlvr Begin Date",76,10,"d",0],["Payment Dlvr Type ID",86,9,"i",0],["Dlvr Address ID",95,9,"i",0],["Dlvr Percent",104,7,"n",4],["Dlvr Amount",111,9,"n",2],["Dlvr End Date",120,10,"d",0]]},"PINC":{"name":"Pay Increments","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Pay Increment Category",67,9,"i",0,"PYIN"],["Employee Pay Increment Begin Date",76,10,"d",0],["Pay Amount",86,15,"n",2],["Employee Pay Increment End Date",101,10,"d",0]]},"PPAT":{"name":"DB Plan Attributes","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Atrb Intn ID",76,18,"t",0],["End Date",94,10,"d",0],["Plan Atrb Lrg Amount",104,18,"n",6],["Plan Atrb Date",122,10,"d",0],["Plan Atrb",132,15,"t",0],["Begin Date",147,10,"d",0],["DB Election ID",157,9,"i",0]]},"PPCT":{"name":"Beneficiary Designations","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Beneficiary Person ID",76,15,"t",0],["Designation Reason Code",91,1,"t",0],["Priority",92,4,"i",0],["Share Numerator",96,4,"i",0],["Share Denominator",100,4,"i",0],["Amount to Receive",104,15,"n",2],["Asset Transfer Code",119,1,"t",0],["Begin Date",120,10,"d",0],["End Date",130,10,"d",0],["Non-RK First Name",144,20,"t",0],["Non-RK Last Name",164,30,"t",0],["Non-RK Birth Date",194,10,"d",0],["Relation Sequence",140,4,"i",0]]},"PPST":{"name":"Plan Status","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan Status Category",67,9,"i",0,"PPST"],["Begin Date",76,10,"d",0],["End Date",86,10,"d",0],["Plan Status Code",96,6,"t",0]]},"PRAD":{"name":"Addresses","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Address Type",67,9,"i",0,"ADDR"],["Address Begin Date",76,10,"d",0],["City Name",86,30,"t",0],["State Code",116,2,"t",0],["Zip Code",118,9,"t",0],["Country Code",127,3,"t",0],["Address Line 1",130,30,"t",0],["Address Line 2",160,30,"t",0],["Address Line 3",190,30,"t",0],["Address Line 4",220,30,"t",0],["Address Line 5",250,30,"t",0],["Address End Date",280,10,"d",0],["Account Number ID",290,20,"t",0],["Institution Name",310,30,"t",0],["Direct Rollover Recipient Code",340,1,"t",0],["ACH Number ID",341,9,"i",0],["Account Type Code",350,1,"t",0],["Non-RK First Name",351,20,"t",0],["Non-RK Last Name",371,30,"t",0],["Non-RK Birth Date",401,10,"d",0],["Relation Sequence",411,4,"i",0],["Non-RK Person ID",415,15,"t",0],["Email Address",430,100,"t",0],["Phone Number",530,30,"t",0],["Phone Number Extension",560,10,"t",0],["Phone Number Format Code",570,2,"t",0],["County",572,30,"t",0],["Bad Data Indicator",602,1,"t",0]]},"PRDP":{"name":"Dependent Coverage","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Non-RK Person ID",76,15,"t",0],["Relation Sequence",91,4,"i",0],["Non-RK First Name",95,20,"t",0],["Non-RK Last Name",115,30,"t",0],["Non-RK Birth Date",145,10,"d",0],["Plan Dpnd Begin Date",155,10,"d",0],["Plan Dpnd End Date",165,10,"d",0],["Dpnd Cv Code",175,1,"t",0]]},"PRLT":{"name":"Relationships","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Second Person ID",67,15,"t",0],["Relation Code",82,2,"t",0,"PRLT"],["Person Relation Begin Date",84,10,"d",0],["Relation Sequence",94,4,"i",0],["Non-RK First Name",98,20,"t",0],["Non-RK Last Name",118,30,"t",0],["Non-RK Birth Date",148,10,"d",0]]},"PROP":{"name":"Health and Welfare Coverage","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Person Opt Begin Date",76,10,"d",0],["Person Opt End Date",86,10,"d",0],["Opt ID",96,9,"i",0],["Opt Tax Code",105,2,"t",0],["Side Fund Amount",107,9,"n",2],["Opt Plan Rspn Code",122,1,"t",0],["Low Cost Price Amount",123,9,"n",2],["Total Plan Price Amount",132,9,"n",2],["Cv Category ID(1)",147,9,"i",0],["Dpnd QY(1)",156,4,"i",0],["Ptax Price AT(1)",160,9,"n",2],["After-Tax Price AT(1)",169,9,"n",2],["Cv Category ID(2)",178,9,"i",0],["Dpnd QY(2)",187,4,"i",0],["Ptax Price AT(2)",191,9,"n",2],["After-Tax Price AT(2)",200,9,"n",2],["Cv Category ID(3)",209,9,"i",0],["Dpnd QY(3)",218,4,"i",0],["Ptax Price AT(3)",222,9,"n",2],["After-Tax Price AT(3)",231,9,"n",2],["Cv ID(1)",240,9,"i",0],["Cv Increment QY(1)",249,4,"i",0],["Ntwr ID(1)",253,9,"i",0],["Cv AT(1)",262,15,"n",2],["Carr Prcs ID(1)",277,9,"i",0],["Cv ID(2)",286,9,"i",0],["Cv Increment QY(2)",295,4,"i",0],["Ntwr ID(2)",299,9,"i",0],["Cv AT(2)",308,15,"n",2],["Carr Prcs ID(2)",323,9,"i",0],["Cv ID(3)",332,9,"i",0],["Cv Increment QY(3)",341,4,"i",0],["Ntwr ID(3)",345,9,"i",0],["Cv AT(3)",354,15,"n",2],["Carr Prcs ID(3)",369,9,"i",0],["Cv ID(4)",378,9,"i",0],["Cv Increment QY(4)",387,4,"i",0],["Ntwr ID(4)",391,9,"i",0],["Cv AT(4)",400,15,"n",2],["Carr Prcs ID(4)",415,9,"i",0],["Cv ID(5)",424,9,"i",0],["Cv Increment QY(5)",433,4,"i",0],["Ntwr ID(5)",437,9,"i",0],["Cv AT(5)",446,15,"n",2],["Carr Prcs ID(5)",461,9,"i",0]]},"PRQE":{"name":"COBRA Information","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Person Qe Begin Date",71,10,"d",0],["Election Qb Status Code",81,1,"t",0],["Plan ID",82,9,"i",0],["Qe Election Sequence",91,4,"i",0],["Election Qe Type Code",95,2,"t",0],["Election Qe Date",97,10,"d",0],["Election Qe Ntfy Date",107,10,"d",0],["Election Prir Cv Enddt",117,10,"d",0],["Election Notc Sent Date",127,10,"d",0],["Election Election Date",137,10,"d",0],["Election Election Prdbegdt",147,10,"d",0],["Election Election Prdenddt",157,10,"d",0],["Election Cobraprdbegdt",167,10,"d",0],["Election Cobraprdenddt",177,10,"d",0]]},"PRSN":{"name":"Person","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Taxpayer ID",67,9,"t",0],["Salutation Title",76,10,"t",0],["First Name",86,20,"t",0],["Middle Name",106,20,"t",0],["Last Name",126,30,"t",0],["Last Name Suffix",156,10,"t",0],["Birth Date",166,10,"d",0],["Sex Code",177,1,"t",0],["Taxpayer ID Type",178,3,"t",0],["Employee ID",181,15,"t",0],["Relation Sequence",196,4,"i",0],["Non-RK Person ID",200,15,"t",0],["Non-RK Flag",215,1,"t",0],["Primary Language Code",216,2,"t",0],["Preferred Mail Address ID",218,9,"i",0,"ADDR"],["Preferred Email Address ID",227,9,"i",0,"ADDR"],["Preferred Form Code",236,3,"t",0],["Non-Participant Death Date",239,10,"d",0]]},"PTNS":{"name":"Payment Instructions","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Payment ID",67,9,"i",0],["Payment Instruction Begin Date",76,10,"d",0],["Payment Adjusted Code",86,1,"t",0],["DB Pmtinst Status Code",87,1,"t",0],["Payment Instruction End Date",89,10,"d",0],["DB Election ID",99,9,"i",0],["Option Form Group ID",108,9,"i",0],["Option Form ID",117,9,"i",0],["Service Period End Date",126,10,"d",0],["Option Form Change Date",136,10,"d",0],["Bcd Date",146,10,"d",0],["Rtro Period Adjusted Date",156,10,"d",0],["Option Form End Date",166,10,"d",0],["After-Tax Change Date",176,10,"d",0],["After-Tax End Date",186,10,"d",0],["Rtro Period Count",196,4,"i",0],["Plan ID",200,9,"i",0]],"group":[["Element ID",209,9,"i",0],["Benefit Start Amount",218,9,"n",2],["Benefit Continuing Start Amount",227,9,"n",2],["Benefit Change Amount",236,9,"n",2],["Benefit Continuing Change Amount",245,9,"n",2],["Benefit Pop Up Amount",254,9,"n",2],["Popu Change Amount",263,9,"n",2],["Element Other Amount",272,9,"n",2],["Rollover Available Amount",281,15,"n",2],["After-Tax Amount",296,9,"n",2],["After-Tax Change Amount",305,9,"n",2],["Capital Gain Amount",314,9,"n",2]],"starts":[[209,218,227,236,245,254,263,272,281,296,305,314],[323,332,341,350,359,368,377,386,395,410,419,428],[437,446,455,464,473,482,491,500,509,524,533,542],[551,560,569,578,587,596,605,614,623,638,647,656],[665,674,683,692,701,710,719,728,737,752,761,770],[779,788,797,806,815,824,833,842,851,866,875,884],[893,902,911,920,929,938,947,956,965,980,989,998],[1007,1016,1025,1034,1043,1052,1061,1070,1079,1094,1103,1112],[1121,1130,1139,1148,1157,1166,1175,1184,1193,1208,1217,1226],[1235,1244,1253,1262,1271,1280,1289,1298,1307,1322,1331,1340],[1349,1358,1367,1376,1385,1394,1403,1412,1421,1436,1445,1454],[1463,1472,1481,1490,1499,1508,1517,1526,1535,1550,1559,1568],[1577,1586,1595,1604,1613,1622,1631,1640,1649,1664,1673,1682],[1691,1700,1709,1718,1727,1736,1745,1754,1763,1778,1787,1796],[1805,1814,1823,1832,1841,1850,1859,1868,1877,1892,1901,1910]]},"PYRT":{"name":"Pay Rates","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Pay Rate Category",67,9,"i",0,"PYRT"],["Pay Rate Frequency Code",96,2,"t",0],["Employee Pay Rate Begin Date",76,10,"d",0],["Employee Pay Rate End Date",86,10,"d",0],["Pay Rate Amount",98,15,"n",2]]},"PYSC":{"name":"Payroll Schedules","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Payroll Type Code",67,2,"t",0],["Payroll Schedule",69,9,"i",0,"PYSC"],["Person Payroll Begin Date",78,10,"d",0],["Person Payroll End Date",88,10,"d",0],["Payroll Person ID",98,15,"t",0],["Payroll Order Code",113,1,"t",0]]},"RCON":{"name":"Excess Credit Elections","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Rcon Pool ID",67,9,"i",0],["Plan ID",76,9,"i",0],["Source",85,9,"i",0],["Person Excs Begin Date",94,10,"d",0],["Person Excs End Date",104,10,"d",0],["Person Rcon Numerator Amount",114,4,"i",0],["Person Rcon Denominator Amount",118,4,"i",0],["Person Rcon Excs Amount",122,9,"n",2],["Person Rcon Excs Code",131,1,"t",0],["Person Rmn Payprd Amount",132,9,"n",2]]},"SBHS":{"name":"Soft Balance History","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Plan ID",67,9,"i",0],["Soft Balance",76,9,"i",0,"SBAL"]],"group":[["Effective Date",85,10,"d",0],["Balance Value",95,15,"n",2],["Units",110,15,"n",0],["Price",125,13,"n",6]],"starts":[[85,95,110,125],[138,148,163,178],[191,201,216,231],[244,254,269,284],[297,307,322,337],[350,360,375,390],[403,413,428,443],[456,466,481,496],[509,519,534,549],[562,572,587,602],[615,625,640,655],[668,678,693,708],[721,731,746,761],[774,784,799,814],[827,837,852,867],[880,890,905,920],[933,943,958,973],[986,996,1011,1026],[1039,1049,1064,1079],[1092,1102,1117,1132],[1145,1155,1170,1185],[1198,1208,1223,1238],[1251,1261,1276,1291],[1304,1314,1329,1344],[1357,1367,1382,1397],[1410,1420,1435,1450],[1463,1473,1488,1503],[1516,1526,1541,1556],[1569,1579,1594,1609],[1622,1632,1647,1662],[1675,1685,1700,1715],[1728,1738,1753,1768],[1781,1791,1806,1821],[1834,1844,1859,1874],[1887,1897,1912,1927],[1940,1950,1965,1980]]},"WTHL":{"name":"Withholding Elections","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Payment ID",67,9,"i",0],["Election Fed Wthl Amount",76,9,"n",2],["Fed Wthl Addrplccd",85,1,"t",0],["Fed Wthl Code",86,1,"t",0],["Fed Taxflng Statcd",87,2,"t",0],["Fed Number Exmp Count",89,4,"i",0],["Election Fed Wthl Percent",93,7,"n",4],["Tax State Code",100,2,"t",0],["Election State Wthl Amount",102,9,"n",2],["State Wthl Add Rplccd",111,1,"t",0],["State Wthl Code",112,1,"t",0],["State Tax Flng Statcd",113,2,"t",0],["State Number Exmp Count",115,4,"i",0],["Election State Wthl Percent",119,7,"n",4],["State Nmbrprsl Exmpqy",126,4,"i",0],["Az Wthl Rate Code",130,1,"t",0],["Ma Blnd Exmp Code",131,1,"t",0],["Ov Nra Code",132,2,"t",0],["Override Dstr Code",134,2,"t",0],["Fed Mly TD1 Amount",136,9,"n",2],["Prov Mly TD1 Amount",145,9,"n",2],["Tax State Override Code",154,1,"t",0],["Instruction Begin Date",155,10,"d",0]]},"YTDC":{"name":"Year-to-Date Contributions","fields":[["Person ID",18,15,"t",0],["Person Type",33,1,"t",0],["Employee Person ID",34,15,"t",0],["Employee ID",49,9,"t",0],["Plan ID",67,4,"i",0],["Money Source",71,6,"i",0,"ACCT"],["Contribution Amt",77,15,"n",2]]}};
 
   var ALIGHT_CHECK_CODE = "DICTCHECK";
   var ALIGHT_PLACEHOLDER_DATES = { "2299-12-31": true, "1800-01-01": true, "1930-01-01": true, "0001-01-01": true };
@@ -18087,22 +18130,25 @@ body.case-studio {
   }
 
   /* CTEL pivoted to one row per person: an Amount, Percent and Begin Date column
-     for each source code. When a person has more than one election for a source,
+     for each source, under its Data Dictionary name (the code when there is no
+     name), in source code order. When a person has more than one election for a source,
      the one with the latest begin date is kept. People with no Person record
      show their Alight Person ID in place of an SSN. */
   function buildAlightDeferrals(grouped, layoutsByReport, people) {
-    var rows = alightPick(grouped, layoutsByReport, "CTEL", ["Person ID", "Source Code", "Contribution Amount", "Contribution Rate", "Begin Date"]);
+    var rows = alightPick(grouped, layoutsByReport, "CTEL", ["Person ID", "Source Code", "Contribution Amount", "Contribution Rate", "Begin Date", "Source Code Name"]);
     var sources = [];
+    var codes = {};
     var byPerson = {};
     var personOrder = [];
     rows.forEach(function (values) {
       var personId = values[0];
-      var source = values[1];
-      if (!personId || !source) {
+      var source = values[5] || values[1];
+      if (!personId || !values[1]) {
         return;
       }
       if (sources.indexOf(source) === -1) {
         sources.push(source);
+        codes[source] = values[1];
       }
       if (!byPerson[personId]) {
         byPerson[personId] = {};
@@ -18114,8 +18160,8 @@ body.case-studio {
       }
     });
     sources.sort(function (a, b) {
-      var left = parseInt(a, 10);
-      var right = parseInt(b, 10);
+      var left = parseInt(codes[a], 10);
+      var right = parseInt(codes[b], 10);
       if (!isNaN(left) && !isNaN(right) && left !== right) {
         return left - right;
       }
@@ -18136,6 +18182,341 @@ body.case-studio {
       return row;
     });
     return { layout: layout, rows: output };
+  }
+
+  /* The YTD sheet, one row per person: each money source's year-to-date
+     contributions (YTDC) added up under its Data Dictionary name, then all of the
+     person's hours (HINC) added up into one Hours Count. */
+  function buildAlightYtd(grouped, layoutsByReport, people) {
+    var labels = [];
+    var codes = {};
+    var byPerson = {};
+    var order = [];
+    var hasHours = false;
+    function held(personId) {
+      if (!byPerson[personId]) {
+        byPerson[personId] = { sums: {}, hours: null };
+        order.push(personId);
+      }
+      return byPerson[personId];
+    }
+    alightPick(grouped, layoutsByReport, "YTDC", ["Person ID", "Money Source", "Money Source Name", "Contribution Amt"]).forEach(function (values) {
+      if (!values[0] || !values[1]) {
+        return;
+      }
+      var label = (values[2] || values[1]) + " YTD Contributions";
+      if (labels.indexOf(label) === -1) {
+        labels.push(label);
+        codes[label] = parseInt(values[1], 10);
+      }
+      var sums = held(values[0]).sums;
+      sums[label] = (sums[label] || 0) + alightCents(values[3]);
+    });
+    labels.sort(function (a, b) { return codes[a] - codes[b]; });
+    alightPick(grouped, layoutsByReport, "HINC", ["Person ID", "Hours Count"]).forEach(function (values) {
+      if (!values[0]) {
+        return;
+      }
+      var person = held(values[0]);
+      person.hours = (person.hours || 0) + alightCents(values[1]);
+      hasHours = true;
+    });
+    if (!order.length) {
+      return null;
+    }
+    var fields = [{ header: "Social Security Number", type: "text" }];
+    labels.forEach(function (label) {
+      fields.push({ header: label, type: "decimal" });
+    });
+    if (hasHours) {
+      fields.push({ header: "Hours Count", type: "decimal" });
+    }
+    var rows = order.map(function (personId) {
+      var person = byPerson[personId];
+      var row = { "Social Security Number": (people[personId] && people[personId].ssn) || personId };
+      labels.forEach(function (label) {
+        row[label] = label in person.sums ? alightCentsText(person.sums[label]) : "";
+      });
+      if (hasHours) {
+        row["Hours Count"] = person.hours === null ? "" : alightCentsText(person.hours);
+      }
+      return row;
+    });
+    return { fields: fields, rows: rows };
+  }
+
+  /* The Employment Status sheet from EEST, one row per person. Only status
+     category 1 (Employment Status) and 8993 (Original Hire Date) are kept. Every
+     Employment Status line is listed in begin-date order with its Status Code,
+     so terminations and rehires read in sequence; then the Original Hire Date. */
+  function buildAlightEmploymentStatus(grouped, layoutsByReport, people) {
+    var names = { "1": "Employment Status", "8993": "Original Hire Date" };
+    var byPerson = {};
+    var order = [];
+    var most = 0;
+    alightPick(grouped, layoutsByReport, "EEST", ["Person ID", "Status Category", "Status Category Name", "Begin Date", "Status Code"]).forEach(function (values) {
+      var category = alightId(values[1]);
+      if (!values[0] || !names[category]) {
+        return;
+      }
+      if (values[2]) {
+        names[category] = values[2];
+      }
+      if (!byPerson[values[0]]) {
+        byPerson[values[0]] = { statuses: [], hired: "" };
+        order.push(values[0]);
+      }
+      var person = byPerson[values[0]];
+      if (category === "1") {
+        person.statuses.push(values);
+        most = Math.max(most, person.statuses.length);
+      } else if (values[3] && (!person.hired || values[3] < person.hired)) {
+        person.hired = values[3];
+      }
+    });
+    if (!order.length) {
+      return null;
+    }
+    var fields = [{ header: "Social Security Number", type: "text" }];
+    var i;
+    for (i = 1; i <= most; i += 1) {
+      var name = names["1"] + (most > 1 ? " " + i : "");
+      fields.push({ header: name + " Begin Date", type: "date" }, { header: name + " Status Code", type: "text" });
+    }
+    fields.push({ header: names["8993"], type: "date" });
+    var rows = order.map(function (personId) {
+      var person = byPerson[personId];
+      var row = { "Social Security Number": (people[personId] && people[personId].ssn) || personId };
+      person.statuses.sort(function (a, b) { return a[3] < b[3] ? -1 : (a[3] > b[3] ? 1 : 0); });
+      person.statuses.forEach(function (values, n) {
+        row[fields[1 + n * 2].header] = values[3];
+        row[fields[2 + n * 2].header] = values[4];
+      });
+      row[names["8993"]] = person.hired;
+      return row;
+    });
+    return { fields: fields, rows: rows };
+  }
+
+  /* The extra Alight Excel reports, told apart by their column headings. Any
+     other workbook is read as the Data Dictionary. */
+  var ALIGHT_EXTRA_REPORTS = [
+    { code: "EMPLOYMENT_HISTORY", name: "Employment History", needs: ["EMPLOYMENT STATUS", "EMPLOYMENT STATUS BEGIN DATE"] },
+    { code: "RMD_REPORT", name: "Required Minimum Distribution", needs: ["CALCULATED RMD AMOUNT"] },
+    { code: "PRIOR_YEAR_BALANCE", name: "Prior Year Closing Balance", needs: ["TOTAL"] }
+  ];
+
+  // 12/31/2299 is a six-digit Excel serial, past what alerusDate reads as one.
+  function alightSheetDate(value) {
+    if (/^\d{5,6}(?:\.\d+)?$/.test(value)) {
+      return new Date((Math.floor(Number(value)) - 25569) * 86400000).toISOString().slice(0, 10);
+    }
+    var date = alerusDate(value, false);
+    var match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(date);
+    return match ? match[3] + "-" + match[1] + "-" + match[2] : date;
+  }
+
+  function alightExtraReport(headerRow, dataRows) {
+    var names = [];
+    var keys = [];
+    var at = [];
+    var c;
+    for (c = 0; c < headerRow.length; c += 1) {
+      var name = trimValue(headerRow[c] == null ? "" : String(headerRow[c])).replace(/\s+/g, " ");
+      if (name) {
+        names.push(name);
+        keys.push(name.toUpperCase());
+        at.push(c);
+      }
+    }
+    var kind = keys.indexOf("SSN") === -1 ? null : ALIGHT_EXTRA_REPORTS.filter(function (item) {
+      return item.needs.every(function (need) { return keys.indexOf(need) !== -1; });
+    })[0];
+    if (!kind) {
+      return null;
+    }
+    var layout = keys.map(function (key, i) {
+      return { header: names[i], type: /DATE/.test(key) ? "date" : (/AMOUNT|BALANCE|TOTAL|ROTH|PAYMENT|DIVISOR/.test(key) ? "decimal" : "text") };
+    });
+    var ssnAt = keys.indexOf("SSN");
+    var rows = [];
+    dataRows.forEach(function (row) {
+      var values = at.map(function (col, i) {
+        var value = trimValue(row && row[col] != null ? String(row[col]) : "");
+        if (i === ssnAt) {
+          var digits = value.replace(/\D/g, "");
+          return digits && digits.length <= 9 ? digits.padStart(9, "0") : value;
+        }
+        if (value && layout[i].type === "date") {
+          return alightSheetDate(value);
+        }
+        if (value && layout[i].type === "decimal") {
+          var amount = Number(value.replace(/[$,\s]/g, ""));
+          return isNaN(amount) ? value : String(Math.round(amount * 100) / 100);
+        }
+        return value;
+      });
+      if (values[ssnAt]) {
+        rows.push(values);
+      }
+    });
+    return { code: kind.code, name: kind.name, keys: keys, layout: layout, rows: rows };
+  }
+
+  async function readAlightExtraReport(file) {
+    var entries = await readZipEntries(await readFileAsArrayBuffer(file));
+    var sharedStrings = parseSharedStrings(decodeZipText(entries["xl/sharedStrings.xml"]));
+    var sheets = parseWorkbookSheets(decodeZipText(entries["xl/workbook.xml"]), decodeZipText(entries["xl/_rels/workbook.xml.rels"]));
+    var s;
+    var r;
+    for (s = 0; s < sheets.length; s += 1) {
+      if (!sheets[s].path || !entries[sheets[s].path]) {
+        continue;
+      }
+      var rows = parseWorksheetRows(decodeZipText(entries[sheets[s].path]), sharedStrings);
+      for (r = 0; r < rows.length && r < 10; r += 1) {
+        var report = alightExtraReport(rows[r] || [], rows.slice(r + 1));
+        if (report) {
+          return report;
+        }
+      }
+    }
+    return null;
+  }
+
+  function alightRealDate(date) {
+    return date && !ALIGHT_PLACEHOLDER_DATES[date] ? date : "";
+  }
+
+  /* Employment History, one row per SSN. ACTIVE and beneficiary (BEN...) begin
+     dates give the Hire Date, the earliest one winning. Each TERM gives a Term
+     Date (its begin date) and a Rehire Date (its end date). DEATH gives the Death
+     Date, and its end date is the Death Date Change. 12/31/2299 means no date.
+     Every other status (LOA and the rest) is left out and counted. */
+  function buildAlightEmploymentHistory(report) {
+    if (!report) {
+      return null;
+    }
+    var ssnAt = report.keys.indexOf("SSN");
+    var statusAt = report.keys.indexOf("EMPLOYMENT STATUS");
+    var beginAt = report.keys.indexOf("EMPLOYMENT STATUS BEGIN DATE");
+    var endAt = report.keys.indexOf("EMPLOYMENT STATUS END DATE");
+    var byPerson = {};
+    var order = [];
+    var skipped = {};
+    var most = 1;
+    report.rows.forEach(function (values) {
+      var ssn = values[ssnAt];
+      if (!byPerson[ssn]) {
+        byPerson[ssn] = { hire: "", terms: [], death: "", deathChange: "" };
+        order.push(ssn);
+      }
+      var person = byPerson[ssn];
+      var status = trimValue(values[statusAt] || "").toUpperCase();
+      var begin = alightRealDate(values[beginAt]);
+      var end = endAt === -1 ? "" : alightRealDate(values[endAt]);
+      if (status === "ACTIVE" || /^BEN/.test(status)) {
+        if (begin && (!person.hire || begin < person.hire)) {
+          person.hire = begin;
+        }
+      } else if (status === "TERM") {
+        person.terms.push([begin, end]);
+        most = Math.max(most, person.terms.length);
+      } else if (status === "DEATH") {
+        person.death = begin;
+        person.deathChange = end;
+      } else {
+        skipped[status || "(blank)"] = (skipped[status || "(blank)"] || 0) + 1;
+      }
+    });
+    var fields = [{ header: "Social Security Number", type: "text" }, { header: "Hire Date", type: "date" }];
+    var i;
+    for (i = 1; i <= most; i += 1) {
+      var count = most > 1 ? " " + i : "";
+      fields.push({ header: "Term Date" + count, type: "date" }, { header: "Rehire Date" + count, type: "date" });
+    }
+    fields.push({ header: "Death Date", type: "date" }, { header: "Death Date Change", type: "date" });
+    var rows = order.map(function (ssn) {
+      var person = byPerson[ssn];
+      var row = { "Social Security Number": ssn, "Hire Date": person.hire, "Death Date": person.death, "Death Date Change": person.deathChange };
+      person.terms.sort(function (a, b) { return a[0] < b[0] ? -1 : (a[0] > b[0] ? 1 : 0); });
+      person.terms.forEach(function (term, n) {
+        row[fields[2 + n * 2].header] = term[0];
+        row[fields[3 + n * 2].header] = term[1];
+      });
+      return row;
+    });
+    return { sheet: { fields: fields, rows: rows }, skipped: skipped };
+  }
+
+  // Prior Year Closing Balance: only the SSN and the TOTAL, added up per SSN.
+  function buildAlightPriorYear(report) {
+    if (!report) {
+      return null;
+    }
+    var ssnAt = report.keys.indexOf("SSN");
+    var totalAt = report.keys.indexOf("TOTAL");
+    var sums = {};
+    var order = [];
+    report.rows.forEach(function (values) {
+      if (!(values[ssnAt] in sums)) {
+        sums[values[ssnAt]] = 0;
+        order.push(values[ssnAt]);
+      }
+      sums[values[ssnAt]] += Math.round(Number(values[totalAt] || 0) * 100);
+    });
+    return {
+      fields: [{ header: "Social Security Number", type: "text" }, { header: "Prior Year Closing Balance", type: "decimal" }],
+      rows: order.map(function (ssn) {
+        return { "Social Security Number": ssn, "Prior Year Closing Balance": (sums[ssn] / 100).toFixed(2) };
+      })
+    };
+  }
+
+  /* The RMD template, one row per SSN: the Calculated RMD Amount (added up when
+     a person has more than one line) is the Distribution Amount, the option is
+     RMD and the file is Live. The other template columns are left blank. */
+  var ALIGHT_RMD_TEMPLATE = [
+    "Test or Live File", "SOC SEC NO (One Row per PPT)", "NAME", "DISTRIBUTION OPTION",
+    "REMAINING PAYMENTS (installment payments)", "YEAR-TO-DATE DISTRIBUTIONS (only provided for RMD option)",
+    "DISTRIBUTION AMT (fixed payments)", "PAYMENT FREQ", "FEDERAL INCOME TAX $/%", "STATE INCOME TAX $/%",
+    "DATE OF LAST DISTRIBUTION", "DATE OF NEXT DISTRIBUTION", "J&S (yes/no)", "12/31/86 BAL",
+    "DIRECT DEPOSIT (yes/no)", "BANK NAME", "ABA #", "ACCOUNT #", "ACCOUNT TYPE (check/savings)"
+  ];
+
+  function buildAlightRmd(report) {
+    if (!report) {
+      return null;
+    }
+    var ssnAt = report.keys.indexOf("SSN");
+    var nameAt = report.keys.indexOf("NAME");
+    var amountAt = report.keys.indexOf("CALCULATED RMD AMOUNT");
+    var byPerson = {};
+    var order = [];
+    report.rows.forEach(function (values) {
+      var ssn = values[ssnAt];
+      if (!byPerson[ssn]) {
+        byPerson[ssn] = { name: "", cents: 0 };
+        order.push(ssn);
+      }
+      byPerson[ssn].name = byPerson[ssn].name || (nameAt === -1 ? "" : values[nameAt]);
+      byPerson[ssn].cents += Math.round(Number(values[amountAt] || 0) * 100);
+    });
+    return {
+      fields: ALIGHT_RMD_TEMPLATE.map(function (header) {
+        return { header: header, type: header === "DISTRIBUTION AMT (fixed payments)" ? "decimal" : "text" };
+      }),
+      rows: order.map(function (ssn) {
+        var row = {};
+        ALIGHT_RMD_TEMPLATE.forEach(function (header) { row[header] = ""; });
+        row["Test or Live File"] = "Live";
+        row["SOC SEC NO (One Row per PPT)"] = ssn;
+        row.NAME = byPerson[ssn].name;
+        row["DISTRIBUTION OPTION"] = "RMD";
+        row["DISTRIBUTION AMT (fixed payments)"] = (byPerson[ssn].cents / 100).toFixed(2);
+        return row;
+      })
+    };
   }
 
   var ALIGHT_LOAN_HEADER_LAYOUT = [
@@ -18380,16 +18761,30 @@ body.case-studio {
     var unknownCodes = {};
     var emptyGroupLines = {};
     var counts = {};
+    var extras = {};
     var fileIndex;
 
     for (fileIndex = 0; fileIndex < files.length; fileIndex += 1) {
       var file = files[fileIndex];
       if (/\.(?:xlsx|xlsm)$/i.test(file.name || "")) {
         try {
-          dictionary = await readAlightDictionary(file);
-          dictionaryName = file.name;
+          var extra = await readAlightExtraReport(file);
+          var held = extra && extras[extra.code];
+          if (held) {
+            extra.rows.forEach(function (values) {
+              held.rows.push(held.keys.map(function (key) {
+                var at = extra.keys.indexOf(key);
+                return at === -1 ? "" : values[at];
+              }));
+            });
+          } else if (extra) {
+            extras[extra.code] = extra;
+          } else {
+            dictionary = await readAlightDictionary(file);
+            dictionaryName = file.name;
+          }
         } catch (err) {
-          errors.push(file.name + ": the Data Dictionary could not be read.");
+          errors.push(file.name + ": the workbook could not be read.");
         }
         continue;
       }
@@ -18523,6 +18918,22 @@ body.case-studio {
       layoutsByReport.DEFERRALS = deferrals.layout;
       foundReports.push("DEFERRALS");
     }
+    var extraNames = [];
+    ALIGHT_EXTRA_REPORTS.forEach(function (kind) {
+      if (extras[kind.code]) {
+        grouped[kind.code] = extras[kind.code].rows;
+        layoutsByReport[kind.code] = extras[kind.code].layout;
+        foundReports.push(kind.code);
+        extraNames.push(kind.name);
+      }
+    });
+    var employmentHistory = buildAlightEmploymentHistory(extras.EMPLOYMENT_HISTORY);
+    var skippedStatuses = employmentHistory ? Object.keys(employmentHistory.skipped).map(function (key) {
+      return key + " (" + employmentHistory.skipped[key] + ")";
+    }) : [];
+    if (skippedStatuses.length) {
+      discardReasons.push({ type: "message", label: "Employment History leaves out statuses that are not a hire, termination or death: " + skippedStatuses.join(", ") + "." });
+    }
 
     SUMMARY_RULES.ALIGHT.excludeFunds = alightLoanFunds(grouped, layoutsByReport, dictionary);
     var noSsn = alightAddCvblSsn(grouped, layoutsByReport, people);
@@ -18567,6 +18978,9 @@ body.case-studio {
       note += " No Data Dictionary was dropped, so the Name columns are blank.";
       discardReasons.push({ type: "message", label: "No Data Dictionary was dropped, so codes are not turned into names and counts are not checked." });
     }
+    if (extraNames.length) {
+      note += " Also read " + extraNames.join(", ") + ".";
+    }
     if (ignored.length) {
       discardReasons.push({ type: "message", label: "Skipped because the combined file already holds these lines: " + ignored.join(", ") + "." });
     }
@@ -18591,6 +19005,13 @@ body.case-studio {
       caseNumber: validateAndFormatCaseNumber(true).formatted,
       planName: planNameInput ? trimValue(planNameInput.value) : "",
       summaryTotals: null,
+      keySourceNames: dictionary.lookups.ACCT || null,
+      fundNames: dictionary.lookups.FUND || null,
+      alightYtd: buildAlightYtd(grouped, layoutsByReport, people),
+      alightEmploymentStatus: buildAlightEmploymentStatus(grouped, layoutsByReport, people),
+      alightEmploymentHistory: employmentHistory ? employmentHistory.sheet : null,
+      alightPriorYear: buildAlightPriorYear(extras.PRIOR_YEAR_BALANCE),
+      alightRmd: buildAlightRmd(extras.RMD_REPORT),
       layoutsByReport: layoutsByReport,
       errors: errors,
       loadingNote: note
@@ -18604,7 +19025,7 @@ body.case-studio {
       supportsExport: true,
       summaryIncluded: true,
       participantLabel: "Total participants with balances",
-      folderModeHelpText: "Alight mode is active. Drop the record files (or the one combined Records.txt) and the Data Dictionary workbook. Lines are sorted by the four-letter tag inside each line, so file names do not matter.",
+      folderModeHelpText: "Alight mode is active. Drop the record files (or the one combined Records.txt), the Data Dictionary workbook and any Employment History, Prior Year Closing Balance or Required Minimum Distribution workbooks. Lines are sorted by the four-letter tag inside each line, so file names do not matter.",
       reports: [],
       reportNames: {},
       layouts: {},
@@ -18621,6 +19042,11 @@ body.case-studio {
     config.reportNames.EMPLOYEE_DETAILS = "Employee Details";
     config.reportNames.INVESTMENT_ELECTIONS = "Investment Elections";
     config.reportNames.DEFERRALS = "Deferrals";
+    ALIGHT_EXTRA_REPORTS.forEach(function (kind) {
+      config.reports.push(kind.code);
+      config.reportNames[kind.code] = kind.name;
+      config.layouts[kind.code] = [{ header: "SSN", type: "text" }];
+    });
     // The source columns depend on the file, so the parser sets the full layout.
     config.layouts.DEFERRALS = [{ header: "Social Security Number", type: "text" }];
     config.layouts.LOAN_HEADER = ALIGHT_LOAN_HEADER_LAYOUT.slice();
@@ -21105,7 +21531,9 @@ body.case-studio {
       }
       if (ADP_R957_FILE_RE.test(fileName)) {
         try {
-          var names957 = adpSourceNamesFrom957(/\.pdf$/i.test(fileName) ? await extract957PdfText(await file.arrayBuffer()) : await file.text());
+          var text957 = /\.pdf$/i.test(fileName) ? await extract957PdfText(await file.arrayBuffer()) : await file.text();
+          note957Names(text957);
+          var names957 = adpSourceNamesFrom957(text957);
           Object.keys(names957).forEach(function (code) { adpSourceNames[code] = names957[code]; });
           matchedFiles += 1;
         } catch (err) { errors.push(err.message); }
@@ -21685,6 +22113,7 @@ body.case-studio {
   function parseMillimanPriceFile(rows) {
     var prices = {};
     var names = {};
+    var tickers = {};
     var columns = null;
     rows.forEach(function (cells) {
       var headers;
@@ -21693,7 +22122,7 @@ body.case-studio {
       if (!columns) {
         headers = (cells || []).map(function (cell) { return normalizeHeader(cell); });
         if (headers.indexOf("omniinv") !== -1 && headers.indexOf("price") !== -1) {
-          columns = { code: headers.indexOf("omniinv"), price: headers.indexOf("price"), name: headers.indexOf("investmentname") };
+          columns = { code: headers.indexOf("omniinv"), price: headers.indexOf("price"), name: headers.indexOf("investmentname"), ticker: headers.indexOf("ticker") };
         }
         return;
       }
@@ -21702,8 +22131,9 @@ body.case-studio {
       if (!code || price === null) { return; }
       prices[code] = price;
       if (columns.name !== -1 && trimValue(cells[columns.name])) { names[code] = trimValue(cells[columns.name]); }
+      if (columns.ticker !== -1 && trimValue(cells[columns.ticker])) { tickers[code] = trimValue(cells[columns.ticker]).toUpperCase(); }
     });
-    return columns ? { prices: prices, names: names } : null;
+    return columns ? { prices: prices, names: names, tickers: tickers } : null;
   }
 
   /* Shares carry four decimals and a price up to six, so the product is worked
@@ -22017,6 +22447,7 @@ body.case-studio {
       errors: errors,
       supplementalSummary: supplementalSummary,
       fundNames: priceFile && exportFiles ? priceFile.names : null,
+      fundTickers: priceFile && exportFiles ? priceFile.tickers : null,
       loadingNote: "Accepted " + acceptedLines + " line(s) and discarded " + discardedLines + "." +
         (priceFile && exportFiles ? " Balances worked out from the price file." : "") +
         (endBalances && exportFiles ? " Balances taken from the T957 report." : "") +
@@ -23091,6 +23522,8 @@ body.case-studio {
       caseNumber: validateAndFormatCaseNumber(true).formatted,
       planName: planNameInput ? trimValue(planNameInput.value) : "",
       summaryTotals: null,
+      fundNames: fundListFromRows(grouped.FUNDS, function (row) { return row[4]; }, 0),
+      fundTickers: fundListFromRows(grouped.FUNDS, function (row) { return row[4]; }, 1),
       layoutsByReport: layoutsByReport,
       errors: errors,
       loadingNote: note
@@ -25249,8 +25682,17 @@ body.case-studio {
         }
         priorCodeRows[priorSourceCode].push(rowNumber);
       }
+      // Every possible source may be listed. With no SRC I and nothing from the TCs in E-J, it is an extra source.
       if (!srcIValue) {
-        issues.push("K (SRC I) is blank");
+        if (row.slice(4, 10).some(function (cell) { return cleanMappingValue(cell); })) {
+          issues.push("K (SRC I) is blank, but E through J are filled in");
+        } else {
+          result.warningRows.push({
+            rowNumber: rowNumber,
+            issues: ["Unmapped source: K (SRC I) and E through J are blank, so it is treated as extra. Best practice is to leave it off"],
+            preview: summarizeRowForTooltip(row, [0, 1, 10, 12])
+          });
+        }
       } else if (!/^\d+$/.test(srcIValue)) {
         issues.push("K (SRC I) must be numbers only, but has \"" + srcIValue + "\"");
       }
@@ -25387,6 +25829,15 @@ body.case-studio {
       if (fundAmountRaw && fundAmount === null) issues.push("F (fund amount) must be a number, but has \"" + fundAmountRaw + "\"");
       if (accountingRefRows && accountingRefRows[rowNumber]) {
         issues.push("G (TR Ref No) is in Accounting format. Change it to Text format");
+      }
+      // #N/A is almost always a lookup from the CLND file that came out wrong, so it is read as blank.
+      if (/^#N\/?A$/i.test(cleanMappingValue(row[6]))) {
+        row[6] = "";
+        result.warningRows.push({
+          rowNumber: rowNumber,
+          issues: ["G (TR Ref No) is #N/A, likely a lookup that came out wrong. It was read as blank. Best practice is to leave it blank"],
+          preview: summarizeRowForTooltip(row, [0, 1, 4, 5])
+        });
       }
       var refNo = cleanMappingValue(row[6]);
       if (refNo && !isTrRefNumber(refNo)) issues.push("G (TR Ref No) \"" + refNo + "\" must be the 8-digit date it was made plus 6 letters or numbers, like 20260928922GSK");
@@ -30483,6 +30934,7 @@ body.case-studio {
   }
 
   function parseAmeritasValuationText(text, state) {
+    note957Names(text);
     var lines = String(text || "").split(/\r\n|\n|\r/);
     var columns = null;
     var participant = "";
@@ -33611,6 +34063,9 @@ body.case-studio {
     return parseWorksheetRows(xml, []);
   }
 
+  /* The case number the sheet previews were built with, so a case number typed after loading can rebuild them. */
+  var previewCaseNumber = "";
+
   function renderReportBlocks(result) {
     var source = getSelectedSource();
     if (!source) {
@@ -33629,7 +34084,8 @@ body.case-studio {
     }
     /* The sheets the export builds on top of the parsed reports (CONV FILE, balances, basis, elections...). */
     if (blocks.length && source.supportsExport !== false) {
-      var files = buildWorkbookFiles(result, null, validateAndFormatCaseNumber(false).formatted, currentMappingValidation, true);
+      previewCaseNumber = validateAndFormatCaseNumber(false).formatted;
+      var files = buildWorkbookFiles(result, null, previewCaseNumber, currentMappingValidation, true);
       files.exportManifest.forEach(function (sheet, sheetIndex) {
         if (sheet.name === "Title Page" || !sheet.rowCount || source.reports.indexOf(sheet.name) !== -1) {
           return;
@@ -34509,7 +34965,34 @@ body.case-studio {
     };
   }
 
-  function buildBreakdownHtml(items) {
+  /* Insperity writes NONO1, NONO2 and so on for a fund with no ticker. */
+  function fundListFromRows(rows, codeOf, valueAt) {
+    var list = {};
+    (rows || []).forEach(function (row) {
+      var code = trimValue(codeOf(row)).toUpperCase();
+      var value = trimValue(row[valueAt]);
+      if (code && value && !/^NONO\d*$/i.test(value)) { list[code] = value; }
+    });
+    return Object.keys(list).length ? list : null;
+  }
+
+  /* The names shown next to each code. Sources: the vendor's own names, then the RPT-957's
+     descriptions. Funds: a ticker wherever any file gives one (TIAA's key file, a price or
+     summary file, or a 957 whose fund description is itself a ticker), otherwise a description. */
+  function summaryCodeNames(result, codeType) {
+    var supplemental = result.supplementalSummary || {};
+    var n957 = result.names957 || {};
+    if (codeType === "source") {
+      return Object.assign({}, n957.sourceNames, supplemental.sourceNames || result.keySourceNames);
+    }
+    var tickers957 = {};
+    Object.keys(n957.fundNames || {}).forEach(function (code) {
+      if (/^[A-Z]{4}X$/.test(n957.fundNames[code])) { tickers957[code] = n957.fundNames[code]; }
+    });
+    return Object.assign({}, n957.fundNames, supplemental.fundNames || result.fundNames, tickers957, result.fundTickers, result.keyFundTickers);
+  }
+
+  function buildBreakdownHtml(items, names, source, codeType) {
     if (!items.length) {
       return "<div class=\"breakdown-empty\">No data yet.</div>";
     }
@@ -34517,7 +35000,10 @@ body.case-studio {
     var total = 0;
     for (var i = 0; i < items.length; i += 1) {
       total += Number(items[i].value) || 0;
-      html += "<div class=\"breakdown-row\"><span class=\"breakdown-key\"><span class=\"breakdown-key-chip\">" + escapeHtml(items[i].key) + "</span></span><span class=\"breakdown-value\">" + escapeHtml(formatTotalAmount(items[i].value)) + "</span></div>";
+      var name = names ? names[items[i].key] || names[normalizeSummaryCodeForSource(source, codeType, items[i].key)] || "" : "";
+      html += "<div class=\"breakdown-row\"><span class=\"breakdown-key\"><span class=\"breakdown-key-chip\">" + escapeHtml(items[i].key) + "</span>" +
+        (name ? "<span class=\"breakdown-name\" title=\"" + escapeHtml(name) + "\">" + escapeHtml(name) + "</span>" : "") +
+        "</span><span class=\"breakdown-value\">" + escapeHtml(formatTotalAmount(items[i].value)) + "</span></div>";
     }
     html += "<div class=\"breakdown-row breakdown-row-total\"><span class=\"breakdown-key\"><span class=\"breakdown-key-chip\">Total (" + items.length + ")</span></span><span class=\"breakdown-value\">" + escapeHtml(formatTotalAmount(total)) + "</span></div>";
     return html;
@@ -35136,8 +35622,8 @@ body.case-studio {
     }
     participantCountText.innerHTML = String(summary.participantCount);
     grandTotalText.innerHTML = formatTotalAmount(summary.grandTotal);
-    sourceBreakdownText.innerHTML = buildBreakdownHtml(summary.sourceTotals);
-    fundBreakdownText.innerHTML = buildBreakdownHtml(summary.fundTotals);
+    sourceBreakdownText.innerHTML = buildBreakdownHtml(summary.sourceTotals, summaryCodeNames(result, "source"), source, "source");
+    fundBreakdownText.innerHTML = buildBreakdownHtml(summary.fundTotals, summaryCodeNames(result, "fund"), source, "fund");
     var srcCount = summary.sourceTotals.length;
     var fndCount = summary.fundTotals.length;
     if (sourceFlipWrap) sourceFlipWrap.classList.toggle("has-data", srcCount > 0);
@@ -35785,9 +36271,13 @@ body.case-studio {
       var timed = source.key === "EMPOWER" || source.key === "MILLIMAN" || source.key === "CUNA" || source.key === "VOYAADP" || source.key === "BPAS";
       var timing = timed ? { readMs: 0 } : null;
       var parseStart = performance.now();
+      run957Names = { sourceNames: {}, fundNames: {} };
       var customResult = await source.customFolderParser(source, files, thisRunId, timing);
       if (!customResult || thisRunId !== parseRunId) {
         return;
+      }
+      if (Object.keys(run957Names.sourceNames).length || Object.keys(run957Names.fundNames).length) {
+        customResult.names957 = run957Names;
       }
       if (!customResult.anomalies) {
         customResult.anomalies = ParseAnomalies.snapshot();
@@ -35944,8 +36434,14 @@ body.case-studio {
     return String(value == null ? "" : value).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "");
   }
 
+  var XML_NEEDS_ESCAPE = /[&<>"'\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/;
+
   function escapeXml(value) {
-    return sanitizeXmlText(value)
+    var text = String(value == null ? "" : value);
+    if (!XML_NEEDS_ESCAPE.test(text)) {
+      return text;
+    }
+    return sanitizeXmlText(text)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -36789,7 +37285,6 @@ body.case-studio {
       return named;
     }
 
-    var supplementalNames = result.supplementalSummary || {};
     var colDefs = [];
     var nextColumn = 1;
     var lastColumn = 0;
@@ -36799,10 +37294,10 @@ body.case-studio {
       return { key: account.id, value: account.value };
     });
     // TIAA's KEY file gives source names and fund tickers; a fund shows its ticker, not a name.
-    var fundNames = result.keyFundTickers || supplementalNames.fundNames || result.fundNames;
+    var fundNames = summaryCodeNames(result, "fund");
     var fundNameHeader = result.keyFundTickers ? "Ticker" : "Name";
     var tables = [
-      { label: "Source", list: sourceList, totalLabel: "Source Total", note: sourceNote, names: supplementalNames.sourceNames || result.keySourceNames, codeType: "source", codeWidth: 24 },
+      { label: "Source", list: sourceList, totalLabel: "Source Total", note: sourceNote, names: summaryCodeNames(result, "source"), codeType: "source", codeWidth: 24 },
       { label: "Fund", list: fundList, totalLabel: "Fund Total", names: fundNames, nameHeader: fundNameHeader, codeType: "fund", codeWidth: 24 },
       { label: "TIK", list: tikList, totalLabel: "TIK Total, not in wire", names: fundNames, nameHeader: fundNameHeader, codeType: "fund", codeWidth: 28 },
       { label: "Forfeiture", list: forfeitureList, totalLabel: "Forfeiture Total", names: forfeitureNames, codeType: "forfeiture", codeWidth: 20 }
@@ -37860,7 +38355,12 @@ body.case-studio {
               { output: "Loan Balance", candidates: ["Loan Balance"] }
             ]
           }
-        }
+        },
+        { name: "YTD", reports: ["YTDC", "HINC"], prebuilt: result.alightYtd || null },
+        { name: "Employment Status", reports: ["EEST"], prebuilt: result.alightEmploymentStatus || null },
+        { name: "Employment History", reports: ["EMPLOYMENT_HISTORY"], prebuilt: result.alightEmploymentHistory || null },
+        { name: "Prior Year", reports: ["PRIOR_YEAR_BALANCE"], prebuilt: result.alightPriorYear || null },
+        { name: "RMD", reports: ["RMD_REPORT"], prebuilt: result.alightRmd || null, caseHeader: "CASE #" }
       ],
       ASCENSUS: [
         {
@@ -38580,8 +39080,11 @@ body.case-studio {
         if (!spec.prebuilt || !spec.prebuilt.rows.length) {
           return null;
         }
-        return sheetFromRows(spec.name, [{ header: "Case Number", type: "text" }].concat(spec.prebuilt.fields), spec.prebuilt.rows.map(function (row) {
-          return Object.assign({ "Case Number": caseNumber || result.caseNumber || "" }, row);
+        var caseHeader = spec.caseHeader || "Case Number";
+        return sheetFromRows(spec.name, [{ header: caseHeader, type: "text" }].concat(spec.prebuilt.fields), spec.prebuilt.rows.map(function (row) {
+          var withCase = {};
+          withCase[caseHeader] = caseNumber || result.caseNumber || "";
+          return Object.assign(withCase, row);
         }));
       }
 
@@ -39240,13 +39743,22 @@ body.case-studio {
     ).concat([{ path: "xl/worksheets/sheet1.xml", content: content }]);
   }
 
+  var CRC32_TABLE = (function () {
+    var table = new Int32Array(256);
+    for (var n = 0; n < 256; n += 1) {
+      var c = n;
+      for (var k = 0; k < 8; k += 1) {
+        c = (c >>> 1) ^ (0xEDB88320 & -(c & 1));
+      }
+      table[n] = c;
+    }
+    return table;
+  })();
+
   function crc32(bytes) {
     var crc = -1;
     for (var i = 0; i < bytes.length; i += 1) {
-      crc ^= bytes[i];
-      for (var j = 0; j < 8; j += 1) {
-        crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
-      }
+      crc = (crc >>> 8) ^ CRC32_TABLE[(crc ^ bytes[i]) & 255];
     }
     return (crc ^ -1) >>> 0;
   }
@@ -39274,7 +39786,8 @@ body.case-studio {
     });
   }
 
-  async function createZip(files) {
+  // cache: optional Map shared across one export, so a sheet that also gets its own file is compressed once.
+  async function createZip(files, cache) {
     var encoder = new TextEncoder();
     var canDeflate = typeof CompressionStream === "function";
     var localParts = [];
@@ -39287,17 +39800,24 @@ body.case-studio {
     for (var i = 0; i < files.length; i += 1) {
       var file = files[i];
       var nameBytes = encoder.encode(file.path);
-      var rawBytes = encoder.encode(file.content);
-      var crc = crc32(rawBytes);
-      var method = 0;
-      var dataBytes = rawBytes;
-      if (canDeflate && rawBytes.length > 0) {
-        var deflated = await deflateRaw(rawBytes);
-        if (deflated.length < rawBytes.length) {
-          dataBytes = deflated;
-          method = 8;
+      var packed = cache && cache.get(file.content);
+      if (!packed) {
+        var rawBytes = encoder.encode(file.content);
+        packed = { crc: crc32(rawBytes), method: 0, data: rawBytes, size: rawBytes.length };
+        if (canDeflate && rawBytes.length > 0) {
+          var deflated = await deflateRaw(rawBytes);
+          if (deflated.length < rawBytes.length) {
+            packed.data = deflated;
+            packed.method = 8;
+          }
+        }
+        if (cache && file.content.length > 4096) {
+          cache.set(file.content, packed);
         }
       }
+      var crc = packed.crc;
+      var method = packed.method;
+      var dataBytes = packed.data;
       var localHeader = [];
       writeUInt32(localHeader, 0x04034b50);
       writeUInt16(localHeader, 20);
@@ -39307,7 +39827,7 @@ body.case-studio {
       writeUInt16(localHeader, date);
       writeUInt32(localHeader, crc);
       writeUInt32(localHeader, dataBytes.length);
-      writeUInt32(localHeader, rawBytes.length);
+      writeUInt32(localHeader, packed.size);
       writeUInt16(localHeader, nameBytes.length);
       writeUInt16(localHeader, 0);
       var localArray = new Uint8Array(localHeader.length + nameBytes.length + dataBytes.length);
@@ -39326,7 +39846,7 @@ body.case-studio {
       writeUInt16(centralHeader, date);
       writeUInt32(centralHeader, crc);
       writeUInt32(centralHeader, dataBytes.length);
-      writeUInt32(centralHeader, rawBytes.length);
+      writeUInt32(centralHeader, packed.size);
       writeUInt16(centralHeader, nameBytes.length);
       writeUInt16(centralHeader, 0);
       writeUInt16(centralHeader, 0);
@@ -39503,15 +40023,19 @@ body.case-studio {
         }
       });
     }
-    var items = [];
+    // Each file is saved as soon as it is built, so the full workbook lands first instead of everything arriving at the end.
+    var cache = new Map();
     for (var i = 0; i < outputs.length; i += 1) {
-      items.push({
+      if (onProgress) {
+        onProgress(i, outputs.length);
+      }
+      await new Promise(function (resolve) { setTimeout(resolve, 0); });
+      await saveBlobs([{
         name: outputs[i].name,
-        blob: outputs[i].files ? await createZip(outputs[i].files) : new Blob([outputs[i].text], { type: "text/plain" })
-      });
+        blob: outputs[i].files ? await createZip(outputs[i].files, cache) : new Blob([outputs[i].text], { type: "text/plain" })
+      }], folder);
     }
-    await saveBlobs(items, folder, onProgress);
-    return { count: items.length, folder: folder, refused: folder || !exportFolderHandle ? "" : exportFolderHandle.name };
+    return { count: outputs.length, folder: folder, refused: folder || !exportFolderHandle ? "" : exportFolderHandle.name };
   }
 
   function getCurrentExportPlanName() {
@@ -39746,9 +40270,7 @@ body.case-studio {
     dialog.querySelector("#dpcExportOverride").disabled = true;
     detail.textContent = "Saving...";
     saveExportFiles(request, function (done, total) {
-      if (done < total) {
-        detail.textContent = done + " of " + total + " files saved so far...";
-      }
+      detail.textContent = done === 0 ? "Building the workbook..." : done + " of " + total + " files saved so far...";
     }).then(function (saved) {
       var files = saved.count === 1 ? "Workbook" : saved.count + " files";
       detail.textContent = (saved.folder ? files + " saved to your folder named \"" + saved.folder.name + "\"." : (saved.refused ? "The browser did not allow saving to " + saved.refused + ", so the " + files.toLowerCase() + " went to Downloads." : files + " sent to Downloads.")) +
@@ -40086,7 +40608,8 @@ body.case-studio {
       ]],
       ALIGHT: ["Alight", [
         ["Record exports", "Records.txt or separate .txt, .text or .dat files"],
-        ["Data Dictionary workbook", "Data Dictionary*.xlsx"]
+        ["Data Dictionary workbook", "Data Dictionary*.xlsx"],
+        ["Extra reports", "Employment History.xlsx, Prior Year Closing Balance.xlsx, Required Minimum Distribution.xlsx"]
       ]],
       AMERICANTRUST: ["American Trust", [
         ["Transfer out", "TRANSFEROUT_[plan]_[date]_[time]_001.xlsx"],
@@ -40258,7 +40781,7 @@ body.case-studio {
     { key: "ASCENSUS", patterns: [/(?:^|[^A-Z])CONVERSION[ _-]*FILE.*\.(?:xlsx|xlsm)$/i] },
     { key: "JOHNHANCOCK", patterns: [/DISCONTINUANCE[ _-]*FILE.*\.(?:xlsx|xlsm)$/i, /EHCD.*\.(?:xlsx|xlsm)$/i,/^(?:[A-Za-z0-9_ -]*[0-9_ -])?(?:AC|AI|BD|DP|ID|IE|IW|LA|LH|LN|MV|RI|RM|VI|YT)\.(?:sdf|csv|txt|xls|xlsx)$/i, /ADMINISTRATIVE[ _-]*REPORT.*\.(?:csv|xls|xlsx)$/i] },
     { key: "TIAA", patterns: [/^DCNV\.(?:ACCUM|ALLOC|CYTD|HOLB|INDIC|KEY|LOAN|LOANFUND|ORIGSTAT|PYTD|SRCE1231)\.csv$/i, /^FUND_TOT_RPT.*\.(?:xlsx|xlsm|csv)$/i] },
-    { key: "ALIGHT", patterns: [/(?:^|[ _.-])(?:12LN|BELC|CDF|CDH|CRED|CTEL|CTSR|CVBL|DEDS|EEOR|EEST|ELEC|ESVC|FVBL|HHRT|HINC|IVEL|LOAN|OVER|PDLV|PINC|PPAT|PPCT|PPST|PRAD|PRDP|PRLT|PROP|PRQE|PRSN|PTNS|PYRT|PYSC|RCON|SBHS|WTHL|YTDC|SBAL|LN12)(?:[ _.-][^\/]*)?\.(?:txt|text|dat)$/, /(?:^|[ _-])Records\.(?:txt|text|dat)$/i, /Data[ _-]*Dictionary[^\/]*\.(?:xlsx|xlsm)$/i] },
+    { key: "ALIGHT", patterns: [/(?:^|[ _.-])(?:12LN|BELC|CDF|CDH|CRED|CTEL|CTSR|CVBL|DEDS|EEOR|EEST|ELEC|ESVC|FVBL|HHRT|HINC|IVEL|LOAN|OVER|PDLV|PINC|PPAT|PPCT|PPST|PRAD|PRDP|PRLT|PROP|PRQE|PRSN|PTNS|PYRT|PYSC|RCON|SBHS|WTHL|YTDC|SBAL|LN12)(?:[ _.-][^\/]*)?\.(?:txt|text|dat)$/, /(?:^|[ _-])Records\.(?:txt|text|dat)$/i, /Data[ _-]*Dictionary[^\/]*\.(?:xlsx|xlsm)$/i, /Employment[ _-]*History[^\/]*\.(?:xlsx|xlsm)$/i, /Prior[ _-]*Year[ _-]*Closing[ _-]*Balance[^\/]*\.(?:xlsx|xlsm)$/i, /Required[ _-]*Minimum[ _-]*Distribution[^\/]*\.(?:xlsx|xlsm)$/i] },
     { key: "ALERUS", patterns: [/^(?:SERVICETERM|SERVTERM|SERVTRM)(?:BALALLOC|CONTRIB|DISBSC|DISB|LOANPMT|LPMT|HILN|LOAN|LN|PT)\b.*\.(?:csv|xlsx|xlsm)$/i, /^Participant[ _-]*Valuation[ _-]*Summary.*\.(?:pdf|txt)$/i] },
     { key: "AMERITAS", patterns: [/^(?!\d{6}_Valuation_\d{8}\.txt$|\d+\s+PARTICIPANT VALUATION SUMMARY\.txt$).*(?:^|[ _-])Valuation[^\/]*\.txt$/i, /^Roth[^\/]*\.txt$/i, /(?:^|[ _-])Disburse\w*[^\/]*\.txt$/i, /Check[ _-]*Register[^\/]*\.txt$/i, /^Loan[ _-]*Distribution[^\/]*\.txt$/i, /^Loan[ _-]*Report[^\/]*\.(?:xlsx|xlsm|xls|csv)$/i, /^Investments?[^\/]*\.(?:xlsx|xlsm|xls|csv|txt)$/i, /^Sources?[^\/]*\.(?:xlsx|xlsm|xls|csv|txt)$/i, /Allocation[ _-]*Base[^\/]*\.txt$/i] },
     { key: "PLANDOCS", patterns: [/Onboarding[ _-]*Package.*\.(?:xlsx|xlsm)$/i, /\.docx$/i, /Merger[ _-]*Compar\w*.*\.pdf$/i, /merger[^\/]*\.pdf$/i] },
@@ -40992,6 +41515,42 @@ body.case-studio {
     }
   });
 
+  /* Copies a totals list as a table. The HTML copy marks codes as text so Excel
+     keeps leading zeros; the plain copy is tab-separated for anything else. */
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest(".breakdown-copy");
+    if (!button) {
+      return;
+    }
+    var rows = document.querySelectorAll("#" + button.getAttribute("data-copy-from") + " .breakdown-row");
+    if (!rows.length) {
+      return;
+    }
+    var table = [["Code", "Description", "Total"]];
+    Array.prototype.forEach.call(rows, function (row) {
+      var name = row.querySelector(".breakdown-name");
+      table.push([
+        row.classList.contains("breakdown-row-total") ? "Total" : row.querySelector(".breakdown-key-chip").textContent,
+        name ? name.textContent : "",
+        row.querySelector(".breakdown-value").textContent.replace(/,/g, "")
+      ]);
+    });
+    var text = table.map(function (cells) { return cells.join("\t"); }).join("\r\n");
+    var html = "<table>" + table.map(function (cells) {
+      return "<tr><td style='mso-number-format:\"\\@\"'>" + escapeHtml(cells[0]) + "</td><td>" + escapeHtml(cells[1]) + "</td><td>" + escapeHtml(cells[2]) + "</td></tr>";
+    }).join("") + "</table>";
+    function fill(copyEvent) {
+      copyEvent.clipboardData.setData("text/html", html);
+      copyEvent.clipboardData.setData("text/plain", text);
+      copyEvent.preventDefault();
+    }
+    document.addEventListener("copy", fill);
+    var copied = document.execCommand("copy");
+    document.removeEventListener("copy", fill);
+    button.textContent = copied ? "Copied" : "Copy failed";
+    setTimeout(function () { button.textContent = "Copy"; }, 1500);
+  });
+
   if (sourceBreakdownClip && sourceFlipWrap) {
     installDelayedFlipCard(sourceBreakdownClip, sourceFlipWrap, ".breakdown-flip-front", ".breakdown-flip-back", 520);
   }
@@ -41120,7 +41679,9 @@ body.case-studio {
       validateAndFormatCaseNumber(false);
     };
     caseNumberInput.onblur = function () {
-      validateAndFormatCaseNumber(true);
+      if (validateAndFormatCaseNumber(true).formatted !== previewCaseNumber && lastParseResult) {
+        renderReportBlocks(lastParseResult);
+      }
     };
   }
 
@@ -42553,6 +43114,15 @@ A plain-language history of the app, newest first. Each update has a version num
 These are in the app now and haven't been given a version number yet.
 
 ### New
+- **Clear sign your files loaded.** When your files finish loading, a green check shows how many files were read and how many sheets are ready, with a link straight to the reports.
+- **Alight extra reports.** Drop the Employment History, Prior Year Closing Balance and Required Minimum Distribution workbooks with the Alight files. You get an Employment History sheet (hire, term, rehire and death dates), a Prior Year sheet (SSN and total), and a filled-in RMD template.
+- **More Alight sheets.** CIT Balances, CIT Elections and a new Employment Status sheet that shows each person's status history (so rehires are clear) and original hire date.
+- **Copy the totals into Excel.** Source totals and Fund totals each have a Copy button. It copies the code, description and total as a table that pastes straight into Excel, with codes kept exactly as shown.
+- **Alight source and fund names.** When the Data Dictionary is dropped in, Alight's Source totals and Fund totals show each code's name, taken from the ACCT and FUND tabs.
+- **Export progress window.** While exporting, a small window says what's happening: getting the sheets ready, then how many files are saved so far. No more blurry screen with no message.
+- **Milliman and CUNA CIT Balances.** Milliman and CUNA now get a CIT Balances sheet and file: each person's balance by source and fund. For CUNA the balances come from the T957, the same as everywhere else in the app. The loan fund is left out.
+- **Case number and plan name at the top.** Both now sit in the top bar on every step, so you can fill them in or fix them from Review or Export. They stay in step with the boxes on the Files step.
+- **Descriptions next to codes.** When your files include the Participant Valuation Summary (the 957 report), Source totals and Fund totals on Review show each code with its description and amount. Funds show their ticker whenever any of your files gives one, and the fund name only when none does. The Fund and Source Breakdown sheet gets a Name column too. This works for Milliman, CUNA, Insperity, One America, Ameritas, ADP, Paychex, Voya and Alerus.
 - **Three simple steps.** The app is now laid out as Files, Review and Export. Files is where you load everything and fix anything the app needs from you. Review shows the totals and lets you flip through each sheet. Export gives you a short checklist, then saves the workbook. Settings, What's new and the vendor guide slide in from the side.
 - **TIAA CIT Elections.** Load TIAA's allocation file (ALLOC) and you get a CIT Elections sheet: each person's fund and source, with the allocation as a percent (0.6 shows as 60).
 - **TIAA key file.** The key file now comes through in full: type, code, description and ticker. Source names and fund tickers from it show next to their codes on the Fund and Source Breakdown and on the TIAA tabs.
@@ -42607,6 +43177,13 @@ These are in the app now and haven't been given a version number yet.
 - **Ascensus Deferrals, one row per person.** Each person gets one row, with a column for each money type showing their contribution rate. With a mapping file, the columns use the source names.
 
 ### Better
+- **Extra sources on the mapping are now a warning.** A Source Mapping row with no SRC I and nothing filled in from E to J is flagged as an unmapped extra source instead of failing the check. If E to J have entries but SRC I is blank, it still fails.
+- **#N/A ref numbers are now a warning.** A TR Ref No of #N/A on Fund Mapping is treated as blank, with a warning that the lookup likely came out wrong.
+- **Alight YTD and Deferrals read by name.** YTD now shows each person's year-to-date contributions by source name and one total for hours. Deferral columns use the source name instead of its number.
+- **Cleaner totals on Review.** The Not in grand total box is gone, so Participants, Grand total and Lines read line up evenly.
+- **Faster export.** Saving is about twice as fast on big files. The full workbook now arrives first, and the other files follow right after.
+- **Clear mapping check.** Once the mapping workbook is checked, Files shows a big green check with the file name. Clicking it no longer opens the file picker. Use Replace mapping to load a different one.
+- **Scroll through the sheets on Review.** Arrows on each side of the sheet tabs move through them, and the mouse wheel scrolls them too. The tabs now line up with Checks and Breakdown.
 - **One balance sheet, not two.** The Balance Export sheet is gone for every vendor. CIT Balances has the same numbers, so it was a repeat.
 - **Loan fund left off CIT Balances.** For every vendor, the loan fund no longer shows up on CIT Balances. Loan money stays on Loan Source.
 - **TIAA loan interest rates as percents.** The Loan Header now shows 8.5 instead of 0.085.
@@ -42669,6 +43246,7 @@ These are in the app now and haven't been given a version number yet.
 - **A shorter DC Summary from the Plan Review Document.** About thirty fields the team doesn't need are left off, such as Plan Number, Plan Year, the compensation details, catch-up contributions and Minimum Loan Amount. What's left is the part you use.
 
 ### Fixed
+- **Case number added after loading.** If you typed the case number after loading the files, the sheets on Review showed a blank Case Number. They now fill in as soon as you finish typing it.
 - **TIAA CIT Balances.** This sheet came out empty. It now fills from the ACCUM file's transfer amount, by fund code and source.
 - **TIAA SSNs on Prior Year.** Prior Year (and the other automatic TIAA sheets) now fill in the Social Security Number.
 - **Principal SSNs on every sheet.** Some Principal files name the SSN column differently on each tab, leave its header blank, or leave it off and only give an ID number. The app now finds the SSN anyway, and fills it in through the ID number or name when a tab doesn't have one. Loan Source, Prior Year, CIT Balances, CIT Elections and Roth Basis all get SSNs again. The load notes say how each tab's SSNs were found, or list the tab's column names if they couldn't be.
@@ -42846,6 +43424,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- Files-read status block (`.ts-read-ok`, `role="status"`): once vendor files are read and the run is complete, the Files step shows a large green check, "N files read \u00B7 N sheets ready", the detected vendor and load note, and a Go to the reports link (`data-ts-go="review"`). It replaces the plain `.ts-read-line` while shown and reuses the mapping status block styles.
+- Alight reads three extra Excel reports, told apart by their column headings (`ALIGHT_EXTRA_REPORTS`, `readAlightExtraReport`); any other workbook is still read as the Data Dictionary. Each becomes its own tab (`EMPLOYMENT_HISTORY`, `PRIOR_YEAR_BALANCE`, `RMD_REPORT`). SSNs are padded to nine digits, and Excel date serials (including the six-digit 12/31/2299) and M/D/YYYY text are read as dates (`alightSheetDate`). The file names are added to the ALIGHT signature so the workbooks are recognized on their own.
+  - Employment History sheet (`buildAlightEmploymentHistory`), one row per SSN: Hire Date is the earliest ACTIVE or BEN* begin date; each TERM gives Term Date (begin) and Rehire Date (end), numbered when someone has more than one; DEATH gives Death Date (begin) and Death Date Change (end). Placeholder dates are blank. Other statuses (LOA, SNSLAY, STDISB, TERMLY, TERMSL and so on) are left out and listed with counts in a load note.
+  - Prior Year sheet (`buildAlightPriorYear`): SSN and Prior Year Closing Balance, the TOTAL column added up per SSN.
+  - RMD sheet (`buildAlightRmd`) in the distribution template layout, one row per SSN: CASE #, Test or Live File (`Live`), SSN, Name, Distribution Option (`RMD`) and Distribution Amt (Calculated RMD Amount, added up per SSN). The other template columns are blank. Prebuilt specs can now name their case column (`caseHeader`).
+- Alight CIT Balances (`CIT_BALANCE_RULES.ALIGHT`, from CVBL: Fund, Money Source, Balance Value; loan funds left out) and CIT Elections (`CIT_ELECTION_RULES.ALIGHT`, from the built INVESTMENT_ELECTIONS tab: SSN, Fund, Election Percent, no source).
+- Alight Employment Status sheet (`buildAlightEmploymentStatus`, from EEST): one row per person, only status category 1 and 8993. Each Employment Status line is listed in begin-date order with its Status Code (numbered when anyone has more than one), then the Original Hire Date.
+- Copy buttons (`.breakdown-copy`) on Source totals and Fund totals, for every vendor. Each copies the list as a Code / Description / Total table: `text/html` with the code cells marked as text (`mso-number-format:"\@"`) so Excel keeps leading zeros, plus tab-separated `text/plain`. Amounts are copied without thousands separators, and the total row is labeled Total.
+- Alight Source totals and Fund totals now show names from the Data Dictionary: `parseAlightFileSet` returns the ACCT tab (`A.ACCT_ID` to `A.ACCT_LDSC_TX`) as `keySourceNames` and the FUND tab (`FUND_ID` to `FUND_LDSC_TX`) as `fundNames`, which also fills the Name column on the Fund and Source Breakdown sheet.
+- Export progress window (`dialog.ts-busy`): opens with `showModal` whenever `body.ts-exporting` is set and closes when it is cleared, so the blurred backdrop is never shown without a message. Reads "Getting the sheets ready", then "Building the workbook..." and "N of M files saved so far...". Escape does not close it. `startExport` now waits one frame before clicking the export button so the window paints before the sheets are built.
+- Mapping status block (`.ts-mapping-ok`): once `#mappingImportBtn` has `is-loaded`, the Files step hides the old button and shows a large green check, "Mapping workbook checked" (or "..., with warnings"), the file name and a separate Replace mapping link. Clicking the status no longer opens the file picker.
+- Sheet tab arrows (`.ts-tabs-arrow`) on either side of the Review sheet tabs, shown only when the tabs overflow and disabled at each end. A vertical mouse wheel over the tabs now scrolls them sideways.
+- Milliman and CUNA CIT Balances (`CIT_BALANCE_RULES.MILLIMAN = SUMMARY_RULES.MILLIMAN`, `CIT_BALANCE_RULES.CUNA = SUMMARY_RULES.CUNA`): Part-Num as the SSN, Fund-Src, Fund-Iv and Balance from the PF records, loan funds left out as for every vendor. For CUNA, Balance is the T957 end balance that `parseMillimanFileSet` puts on each PF line. Saved on export as `CIT_BALANCE_<case>_Standard.txt`.
+- Case number and plan name boxes in the top bar (`.ts-case-plan`, `.ts-case-num`), shown on every step. They mirror `#planNameInput` and `#caseNumberInput`: typing in either updates the other, Enter or leaving the box formats the case number, and a bad case number gets a red outline with the message as a tooltip.
+- RPT-957 descriptions next to source and fund codes. `note957Names` collects fund descriptions (lines like `RLBGX   5G*` under `***** INVESTMENTS`, skipping the UNIT/SHARE and COST/UNIV side tables) and source descriptions (`Employee Deferral **A`) into a per-run `run957Names`, which `parseSelectedFilesPayload` attaches as `result.names957`. Every 957 reader feeds it: `parseVoya957Text` (Voya, One America, Milliman/CUNA, Insperity, Alerus), the ADP R957 read, `parsePaychexBalanceText` and `parseAmeritasValuationText`. The longest description seen for a code wins, since some are cut short in the report. `summaryCodeNames` lays source descriptions under the vendor's own source names, which still win. For funds a ticker wins over any description: TIAA's key file (`keyFundTickers`), the new `fundTickers` result field (Milliman price-file TICKER column via `parseMillimanPriceFile`; Voya Omni Deconversion Summary column 2; Insperity DECON fund table column 1, skipping the `NONO1`-style no-ticker placeholders) or a 957 fund description shaped like a ticker (`/^[A-Z]{4}X$/`). Otherwise the vendor's fund name (price file, summary, and now `fundNames` for Voya Omni and Insperity, via the new `fundListFromRows` helper), then the 957 description. The Review Breakdown lists now show code, description and amount (`buildBreakdownHtml`), and the Fund and Source Breakdown sheet gets a Name column on the Source and Fund tables when names are known. Known-good copies updated for adp, oneamerica, oneamerica-summary, ameritas, insperity, milliman-full-set-with-957, cuna, voya-omni, voya-omni-renamed, milliman-with-prices, milliman-loan-report, milliman-loan-sources, milliman-price-missing-fund, milliman-price-from-balance-report and milliman-price-file-any-name.
 - TIAA CIT Elections from ALLOC (`CIT_ELECTION_RULES.TIAA`): PARTICIPANT is the SSN, then SOURCE, FUND and ALLOCATION. TIAA sends allocations as fractions that add up to 1, so a new rule option `percentMultiplier` (here 100) is applied in `buildCITElectionsSheet`. Made-up `tiaa/DCNV.ALLOC.CSV` (three fictional people, allocations adding to 1 per person and source) and vendor check `tiaa-alloc`.
 - TIAA KEY file (`DCNV.KEY.CSV`) reader, `readTiaaKey`. The file has no header row, so its first line was taken as headers and the code and ticker columns were dropped. It is now read by position: A Type, B Code, C Description, D Ticker (column E, the plan number on fund rows, is left out). A first line of plain column labels (TYPE, CODE, DESCRIPTION, TICKER) is skipped if one is ever sent. The KEY tab shows all four. SOURCE rows give source names and FUND rows give tickers, matched on the code with any trailing `*` dropped (`result.keySourceNames`, `result.keyFundTickers`). `addTiaaKeyColumns` adds a `SOURCE NAME` column after every SOURCE column and a `TICKER` column after every FUND column on the raw tabs (ACCUM, SRCE1231, LOANFUND). Fund and Source Breakdown: the Source table gets a Name column, and the Fund and TIK tables get a Ticker column in place of Name (`addTable` takes the column heading). Made-up `tiaa/DCNV.KEY.CSV` sample and a `tiaa-key` check. The KEY and ACCUM samples now store codes the way the real files do, as `="1  "` text formulas padded with spaces; every tab comes out with the plain code (no `="..."` wrapper, no padding, leading zeros like `00` kept).
 - American Funds Loan Header from the ZTR051 `LN` records, keyed by SSN + Loan ID with an Index. Loan Amount and Outstanding Loan Balance from Loan Outstanding Amount, Loan Start Date, Loan Frequency from Loan Payment Frequency Code, Payment from Scheduled Loan Repayment Amount, Interest Rate from Loan Annual Interest Rate, Final Payment Due Date from Loan Maturity Date. Default Date is the Last Loan Payment Date when Loan Deemed Status Code is `Y`, blank otherwise; Deemed Amount is the balance when a Default Date is set.
@@ -42958,6 +43551,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Three-step layout (Files, Review, Export), from the "Workbook Studio three-step layout" design handoff. Added as `<style id="three-step-style">` and `<script id="three-step-runtime">` at the end of the page; it runs only in the workbook concept and adds `body.ts-on`, which hides the old masthead and console. The existing engine elements (case fields, `#dataSourceSelect`, `#vpUnresolved`, `#dpcActiveFiles`, `#errorText`, `#pendingFilesPanel`, `#dpcTabs`, `#dpcTableCard`, `#summaryValidationPanel`, `#dpcMapping`, the vendor guide, Settings) are moved into the new layout, not copied, so every handler keeps working. Files: a Read group per vendor, the mapping row, a Needs-you card for unresolved codes with a count badge on the step. Review: totals, sheet pills with an All-sheets popover (row counts), and Sheet / Checks / Breakdown modes. Export: a checklist (Files, Mapping, Totals), save options, and a finished screen. Export still goes through the hidden `#exportWorkbookBtn` / `#vpOverrideBtn`; the runtime answers the conversion dialog and the export confirm itself while `body.ts-exporting` hides them. When the engine holds the export, the button reads "Export Workbook \u00B7 N to fix first" and takes you to Files with the codes open. Settings, What's new and the vendor guide open as slide-overs. Below 600px wide the case fields stack, the totals go to one column, the sheet pills get their own row, and the case name and What's new button leave the top bar (What's new stays in Settings).
 - `window.workbookStudio` gains `getExportMappingDecision`, `getVendorReportCatalog`, `getSelectedSourceKey`, `chooseExportFolder`, `clearExportFolder`, `getExportFolderName` and `setSaveSeparate` for the new layout.
 ### Changed
+- Source Mapping: a CIT row with a blank K (SRC I) is no longer an error when E through J are also blank. It is listed as a row warning (an unmapped, extra source) and still left out of the mapping. A blank K with anything in E through J is still an error.
+- Fund Mapping: a G (TR Ref No) of `#N/A` is read as blank and listed as a row warning instead of failing the TR Ref No format check. The row's G value is cleared, so the ref-and-amount checks, the ref totals and the CONV Ref Number all see it as blank.
+- Mapping row warnings (`.mp-error-row.is-warn`) now use the amber warning colors instead of the error red.
+- Alight DEFERRALS tab: columns are named by the CTEL Source Code Name from the Data Dictionary (the code when there is no name), still in source code order.
+- Alight YTD sheet is now built by `buildAlightYtd`: YTDC contributions summed per person under each Money Source Name, plus one summed Hours Count from HINC. It replaces the automatic YTD sheet that joined each HINC row with semicolons.
+- Alight YTDC Money Source is read as a number (leading zeros stripped) instead of text.
+- Faster export. `crc32` uses a 256-entry lookup table (was bit by bit; about 8x faster on a 24 MB input). `createZip(files, cache)` takes a per-export `Map` so a sheet saved both in the full workbook and as its own file is encoded, checksummed and deflated once. `saveExportFiles` now saves each file as soon as it is built, so the full workbook lands first instead of every file arriving at the end. `escapeXml` returns the text unchanged when it has nothing to escape. On a 24 MB Milliman EXPORT, saving went from 3.6 s to 1.8 s.
 - TIAA Loan Header Interest Rate is now a percent: INT RATE is multiplied by 100 (`tiaaPercent`), so 0.085 becomes 8.5.
 - The made-up `tiaa/DCNV.ACCUM.CSV` now has XFER amounts (equal to FULL), and `tests/large-preview.js` checks Roth Basis only.
 - Fidelity Loan Header now also reads record 3A (`loanIdCandidates` adds Part-Loan-ID-3a) and fills Final Payment Due Date from Part-Loan-Final-Py-Dt.
@@ -43031,6 +43631,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - RPT-957 reader: `parseVoya957Text` keeps the code letter of every amount by column (`row.codes`, with `contrib`, `earnings`, `payments`, `loans` and `other` lists, each letter once), in place of the Other-only `otherCodes`. `VOYA_957_STATUS_RE` captures the status code and participants carry `statusCode`. Plan-totals rows go to their own `planRows` list. Voya, Milliman, Alerus and Ameritas output is unchanged.
 
 ### Fixed
+- Review sheet tabs sat 5px lower than Checks and Breakdown (the old workbook layout gave `#dpcTabs` a 42px minimum height, bottom-aligned). The tab strip is now centered with no minimum height, and its right-edge fade is replaced by the arrows.
+- A case number entered after the files were loaded never reached the Review sheet previews, so Case Number stayed blank there. `renderReportBlocks` now records the case number it built with (`previewCaseNumber`), and `caseNumberInput.onblur` rebuilds the previews when the formatted case number differs. The saved workbook already read the case number fresh at export.
 - TIAA CIT Balances came out empty. `CIT_BALANCE_RULES.TIAA` now reads ACCUM (was SRCE1231): PARTICIPANT, SOURCE, FUND code (not the ticker) and the XFER amount.
 - TIAA automatic sheets (Prior Year, Deferrals, YTD) had a blank SSN, as TIAA calls the column PARTICIPANT. New source option `autoSummaryParticipantCandidates` (TIAA: PARTICIPANT, PART, SSN), passed through `getSelectedSource` and `appendAutoSummarySpecs` as the spec's `participantCandidates`.
 - Principal RIS: tabs whose SSN column the app didn't recognise lost their SSNs (Loan Source, Prior Year, CIT Balances, CIT Elections, Roth Basis). SSN columns are now found under any common spelling (`isPrincipalSsnHeader`: SSN, SSN#, SS #, EE SSN, Employee SSN, Social Security Number, Participant Tax ID), and `detectPrincipalHeaderRow` accepts a 3-cell header row when one cell is an SSN header. `parsePrincipalWorkbookFolder` now reads every tab first, then `resolvePrincipalSsnColumns` settles SSNs across all of them: a column (named or blank) whose values are at least 80% SSN-shaped and overlap the SSNs on other tabs becomes the SSN; a tab with no such column gets its SSNs looked up through its ID Number or Name column, matched against tabs that have both. A note says which column was used, or lists the tab's headers when none worked. SSNs written as 7 or 8 digit numbers are padded back to 9.
@@ -43089,6 +43691,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - One America's `<plan> PARTICIPANT VALUATION SUMMARY.txt` matched both the One America and the Ameritas file-name rules, so `detectVendorKey` gave up on names and read it as Voya. The first Ameritas rule now leaves that name out.
 
 ### Removed
+- The "Not in grand total" card on Review (`.ts-total-excluded`, its `.ts-excluded-slot` and the `has-rows` toggle). `#excludedFundSummary` is no longer moved into the three-step layout, and the totals row is now three columns: Participants, Grand total and Lines read. Exports are unchanged.
 - Balance Export sheet, and its per-type `Balance Export - <tab>` splits, for every vendor; CIT Balances covers the same data. `buildCustomBalanceSheet` is removed.
 - Principal RIS: the fixed Principal Pension Builder (`PPB`) and U.S. Property Sep Acct (`USPROP`) tabs. These plan-specific tabs are now found by their columns along with any others.
 - Mapping header-name warnings in `validateMappingSheet`. Only the rows themselves are checked now.
@@ -43724,9 +44327,13 @@ body.ts-on .page{display:block;padding:0;margin:0;max-width:none;min-height:100v
 .ts-brand strong{font:600 18px/1 var(--font-ui)}
 .ts-sep{width:1px;height:20px;background:rgba(255,255,255,.28)}
 .ts-product{font-size:15px;color:#c4d8d5}
-.ts-case{display:flex;align-items:baseline;gap:12px;min-width:0;max-width:46vw;color:#c4d8d5;font-size:14px;white-space:nowrap}
-.ts-case-plan{color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis}
-.ts-case-num{font-family:var(--font-mono);font-size:13px}
+.ts-case{display:flex;align-items:center;gap:4px;min-width:0;max-width:46vw}
+#ts-app .ts-case input{field-sizing:content;min-width:11ch;max-width:30vw;height:32px;margin:0;padding:0 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:#c4d8d5;font:400 13px/1 var(--font-mono);box-shadow:none;text-overflow:ellipsis}
+#ts-app .ts-case .ts-case-plan{color:#fff;font:600 14px/1 var(--font-ui)}
+#ts-app .ts-case input::placeholder{color:rgba(255,255,255,.45);font-weight:400}
+#ts-app .ts-case input:hover{border-color:rgba(255,255,255,.22)}
+#ts-app .ts-case input:focus{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08);outline:none}
+#ts-app .ts-case input.is-bad{border-color:#f0a08c}
 .ts-top-actions{justify-self:end;display:flex;align-items:center;gap:6px}
 #ts-app .ts-top-actions>button{height:36px;margin:0;padding:0 12px;border:1px solid rgba(255,255,255,.22);border-radius:8px;background:transparent;color:#fff;font:500 14px/1 var(--font-ui);display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:none}
 #ts-app .ts-top-actions>button:hover{background:rgba(255,255,255,.1)}
@@ -43786,13 +44393,24 @@ body.ts-on .page{display:block;padding:0;margin:0;max-width:none;min-height:100v
 #ts-app .ts-mapping-row #dpcMappingFileState{flex:1;margin:0;font-size:14px}
 #ts-app .ts-mapping-row #mappingImportBtn{width:auto;flex:none;margin:0;height:34px;padding:0 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:500 13px/1 var(--font-ui);display:inline-flex;align-items:center;cursor:pointer}
 #ts-app .ts-mapping-row #mappingImportBtn strong{font-weight:500}
+#ts-app .ts-mapping-row.is-ok>strong,#ts-app .ts-mapping-row.is-ok #dpcMappingFileState,#ts-app .ts-mapping-row.is-ok #mappingImportBtn{display:none}
+.ts-mapping-ok,.ts-read-ok{flex:1 1 100%;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:10px;background:var(--good-soft)}
+.ts-read-ok{margin-bottom:6px}
+.ts-mapping-ok[hidden],.ts-read-ok[hidden],.ts-read-line[hidden]{display:none}
+.ts-mapping-check{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--good);color:#fff}
+.ts-mapping-check svg{width:18px;height:18px}
+.ts-mapping-ok>div,.ts-read-ok>div{flex:1;min-width:0}
+.ts-mapping-ok strong,.ts-read-ok strong{display:block;font:600 16px/1.3 var(--font-ui);color:var(--ink)}
+.ts-mapping-name{display:block;margin-top:2px;font-size:13px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ts-read-sub{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--faint)}
+.ts-mapping-ok .ts-link,.ts-read-ok .ts-link{flex:none}
 #ts-app #pendingFilesPanel{margin:0;padding:16px 20px;border:1.5px dashed var(--line-strong);border-radius:12px;background:transparent}
 #ts-app #errorText:empty{display:none}
 .ts-strip{width:100%;padding:18px;border:1.5px dashed #9fb8ab;border-radius:10px;background:none;color:var(--faint);font:500 14px/1 var(--font-ui);cursor:pointer}
 .ts-next{display:flex;justify-content:flex-end}
 .ts-empty{max-width:880px;margin:40px auto;text-align:center;color:var(--faint);font-size:15px}
 .ts-empty p{margin:0 0 14px}
-.ts-totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ts-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ts-total{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .ts-total-label{font:500 13px/1.2 var(--font-ui);color:var(--faint)}
 .ts-total>b{font:600 30px/1.1 var(--font-ui);font-variant-numeric:tabular-nums;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -43803,8 +44421,6 @@ body.ts-on .page{display:block;padding:0;margin:0;max-width:none;min-height:100v
 .ts-total-grand>b{color:#fff}
 .ts-total-grand.is-off{background:var(--danger);border-color:var(--danger)}
 .ts-total-grand.is-off .ts-total-label,.ts-total-grand.is-off .ts-total-note{color:#fff}
-.ts-total-excluded.has-rows>b{display:none}
-#ts-app .ts-excluded-slot .summary-side{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;border:0;background:none;font-size:13px}
 .ts-sheet-card{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .ts-sheet-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .ts-pill,#ts-app #dpcTabs .tab{flex:none;height:32px;margin:0;padding:0 14px;border:1px solid var(--line)!important;box-shadow:none;border-radius:16px;background:var(--surface);color:var(--ink);font:500 13px/1 var(--font-ui);cursor:pointer;white-space:nowrap}
@@ -43812,7 +44428,12 @@ body.ts-on .page{display:block;padding:0;margin:0;max-width:none;min-height:100v
 #ts-app .ts-sheet-card[data-mode=sheet] #dpcTabs .tab.is-active{background:var(--brand);border-color:var(--brand)!important;box-shadow:none;color:#fff}
 .ts-pill-checks.is-fail,.ts-pill-checks.is-fail[aria-pressed=true]{background:var(--danger);border-color:var(--danger);color:#fff}
 .ts-tabs-slot{flex:1;min-width:0}
-#ts-app #dpcTabs{display:flex;gap:6px;margin:0;padding:0 48px 0 0;border:0;background:none;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
+#ts-app #dpcTabs{display:flex;align-items:center;gap:6px;min-height:0;margin:0;padding:0;border:0;background:none;overflow-x:auto;scrollbar-width:none}
+#ts-app #dpcTabs::-webkit-scrollbar{display:none}
+.ts-tabs-arrow{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer}
+.ts-tabs-arrow[hidden]{display:none}
+.ts-tabs-arrow:disabled{opacity:.35;cursor:default}
+.ts-tabs-arrow svg{width:16px;height:16px}
 .ts-all{position:relative;flex:none}
 .ts-all-btn{height:32px;padding:0 14px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface);color:var(--ink);font:600 13px/1 var(--font-ui);cursor:pointer;white-space:nowrap}
 .ts-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:420px;max-width:90vw;max-height:440px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(16,69,54,.16);overflow:hidden}
@@ -43882,7 +44503,15 @@ body.ts-on .page{display:block;padding:0;margin:0;max-width:none;min-height:100v
 .ts-settings-more p{margin:8px 0 0;font-size:13px;color:var(--faint)}
 body.ts-on dialog.mc-dialog{margin:0 0 0 auto;width:min(760px,100vw);max-width:100vw;height:100vh;max-height:100vh;border:0;border-left:1px solid var(--case-rule);border-radius:0;box-shadow:-12px 0 32px rgba(16,69,54,.12)}
 body.ts-exporting #dpcExportDialog,body.ts-exporting #dpcConvDialog{opacity:0;pointer-events:none}
-body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::backdrop{background:transparent}
+body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ts-busy{border:0;border-radius:12px;padding:24px 28px;width:min(380px,90vw);background:var(--surface);color:var(--ink);box-shadow:0 16px 48px rgba(16,24,40,.2);font-family:var(--font-ui)}
+.ts-busy::backdrop{background:rgba(16,24,40,.28)}
+.ts-busy h2{margin:0 0 6px;font:600 18px/1.3 var(--font-ui)}
+.ts-busy p{margin:0;color:var(--faint);font-size:14px;line-height:1.45}
+.ts-busy-bar{margin-top:18px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.ts-busy-bar span{display:block;width:35%;height:100%;border-radius:2px;background:var(--brand);animation:ts-busy 1.1s ease-in-out infinite}
+@keyframes ts-busy{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
+@media (prefers-reduced-motion:reduce){.ts-busy-bar span{animation:none;width:100%;opacity:.45}}
 @media (max-width:1000px){
   .ts-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ts-export-grid,.ts-checks-slot,#ts-app .ts-breakdown-slot .two-col{grid-template-columns:1fr}
@@ -43899,6 +44528,7 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
   .ts-totals{grid-template-columns:1fr}
   .ts-sheet-bar{flex-wrap:wrap}
   .ts-tabs-slot{flex:1 1 100%;order:3}
+  .ts-tabs-arrow{display:none}
   .ts-newcase{white-space:nowrap}
 }
 </style>
@@ -43912,12 +44542,12 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
     const fileInput=$('#fileInput'),mappingInput=$('#mappingFileInput'),exportBtn=$('#exportWorkbookBtn'),overrideBtn=$('#vpOverrideBtn');
     const caseInput=$('#caseNumberInput'),planInput=$('#planNameInput'),loading=$('#loadingBox'),totalsHome=$('#dpcTotals');
     const validation=$('#summaryValidationPanel'),tabs=$('#dpcTabs'),reportList=$('#dpcReportList'),fileList=$('#dpcActiveFiles');
-    const mappingSection=$('#dpcMapping'),excluded=$('#excludedFundSummary'),catalog=$('.vendor-catalog'),settingsPanel=$('#settingsPanel');
+    const mappingSection=$('#dpcMapping'),catalog=$('.vendor-catalog'),settingsPanel=$('#settingsPanel');
     const app=make('div');app.id='ts-app';
     app.innerHTML=`
 <header class="ts-top">
   <div class="ts-brand"><span class="ts-mark"></span><strong>Data Parser</strong><span class="ts-sep" aria-hidden="true"></span><span class="ts-product">Workbook Studio</span></div>
-  <div class="ts-case"><span class="ts-case-plan"></span><span class="ts-case-num"></span></div>
+  <div class="ts-case"><input class="ts-case-plan" type="text" placeholder="Plan name" aria-label="Plan name" autocomplete="off"><input class="ts-case-num" type="text" placeholder="Case number" aria-label="Case number" autocomplete="off" spellcheck="false"></div>
   <div class="ts-top-actions"><button type="button" class="ts-newcase">New case</button></div>
 </header>
 <nav class="ts-steps" aria-label="Steps">
@@ -43957,9 +44587,20 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
       <section class="ts-group ts-read" hidden>
         <h2>Read &middot; <span class="ts-n"></span></h2>
         <div class="ts-card">
+          <div class="ts-read-ok" role="status" hidden>
+            <span class="ts-mapping-check" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l3.2 3.2L16 5.9"></path></svg></span>
+            <div><strong class="ts-read-head"></strong><span class="ts-read-sub"></span></div>
+            <button type="button" class="ts-link" data-ts-go="review">Go to the reports</button>
+          </div>
           <p class="ts-read-line"></p>
           <div class="ts-files-slot"></div>
-          <div class="ts-mapping-row"><strong>Mapping workbook</strong></div>
+          <div class="ts-mapping-row"><strong>Mapping workbook</strong>
+            <div class="ts-mapping-ok" role="status" hidden>
+              <span class="ts-mapping-check" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l3.2 3.2L16 5.9"></path></svg></span>
+              <div><strong class="ts-mapping-head"></strong><span class="ts-mapping-name"></span></div>
+              <button type="button" class="ts-link ts-mapping-replace">Replace mapping</button>
+            </div>
+          </div>
           <div class="ts-row-actions"><button type="button" class="ts-btn ts-replace">Replace files</button></div>
         </div>
       </section>
@@ -43975,14 +44616,15 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
       <div class="ts-totals">
         <div class="ts-total"><span class="ts-total-label" data-k="plabel">Participants</span><b data-k="participants"></b></div>
         <div class="ts-total ts-total-grand"><span class="ts-total-label">Grand total</span><b data-k="grand"></b><span class="ts-total-note" data-k="grandnote"></span></div>
-        <div class="ts-total ts-total-excluded"><span class="ts-total-label">Not in grand total</span><b>None</b><div class="ts-excluded-slot"></div></div>
         <div class="ts-total ts-total-lines"><span class="ts-total-label">Lines read</span><b data-k="lines"></b><span class="ts-total-note" data-k="linesnote"></span></div>
       </div>
       <div class="ts-sheet-card" data-mode="sheet">
         <div class="ts-sheet-bar">
           <button type="button" class="ts-pill ts-pill-checks" data-mode-btn="checks" aria-pressed="false">Checks</button>
           <button type="button" class="ts-pill" data-mode-btn="breakdown" aria-pressed="false">Breakdown</button>
+          <button type="button" class="ts-tabs-arrow" data-dir="-1" aria-label="Scroll sheets left" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"></path></svg></button>
           <div class="ts-tabs-slot"></div>
+          <button type="button" class="ts-tabs-arrow" data-dir="1" aria-label="Scroll sheets right" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5l4.5 4.5L6 12.5"></path></svg></button>
           <div class="ts-all">
             <button type="button" class="ts-all-btn" aria-expanded="false" aria-haspopup="true"></button>
             <div class="ts-pop" hidden><input type="search" placeholder="Find a sheet" aria-label="Find a sheet" autocomplete="off"><div class="ts-pop-list"></div></div>
@@ -44038,6 +44680,11 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
       </div>
       <button type="button" class="ts-link ts-fin-again">Export again</button>
     </div>
+    <dialog class="ts-busy" aria-labelledby="tsBusyTitle">
+      <h2 id="tsBusyTitle">Exporting your files</h2>
+      <p class="ts-busy-msg" role="status"></p>
+      <div class="ts-busy-bar"><span></span></div>
+    </dialog>
   </section>
 </div>
 <aside class="ts-guide" aria-label="Vendor guide" hidden>
@@ -44062,15 +44709,38 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
     q('.ts-reading-slot').append(loading);
     q('.ts-files-slot').append(fileList);
     q('.ts-mapping-row').append($('#dpcMappingFileState'),$('#mappingImportBtn'));
+    q('.ts-mapping-replace').addEventListener('click',()=>mappingInput.click());
     q('.ts-errors').append($('#errorText'));
     q('.ts-pending').append($('#pendingFilesPanel'));
-    q('.ts-excluded-slot').append(excluded);
     q('.ts-tabs-slot').append(tabs);
+    const arrows=qa('.ts-tabs-arrow');
+    function syncArrows(){
+      const max=tabs.scrollWidth-tabs.clientWidth;
+      arrows.forEach(b=>{b.hidden=max<=1;});
+      arrows[0].disabled=tabs.scrollLeft<=1;arrows[1].disabled=tabs.scrollLeft>=max-1;
+    }
+    arrows.forEach(b=>b.addEventListener('click',()=>tabs.scrollBy({left:b.dataset.dir*tabs.clientWidth*0.8,behavior:'smooth'})));
+    tabs.addEventListener('scroll',syncArrows,{passive:true});
+    // A plain mouse wheel only scrolls up and down, so turn it sideways over the sheet tabs.
+    tabs.addEventListener('wheel',e=>{
+      if(!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY)||tabs.scrollWidth<=tabs.clientWidth)return;
+      tabs.scrollLeft+=e.deltaY;e.preventDefault();
+    },{passive:false});
+    new ResizeObserver(syncArrows).observe(tabs);
+    new MutationObserver(syncArrows).observe(tabs,{childList:true});
     q('.ts-sheet-slot').append($('#dpcTableCard'));
     q('.ts-checks-totals').append(validation,$('#rothMappingNotice'),$('#discardText').closest('.panel-block'));
     q('.ts-checks-mapping').append(mappingSection);
     q('.ts-breakdown-slot').append(totalsHome.querySelector('.two-col'));
     q('.ts-guide-body').append(catalog);
+
+    /* The top bar keeps its own copy of the case number and plan name, so they can be filled in from any step. */
+    const planCopy=q('.ts-case-plan'),caseCopy=q('.ts-case-num');
+    for(const [copy,real] of [[planCopy,planInput],[caseCopy,caseInput]]){
+      copy.addEventListener('input',()=>{const at=copy.selectionStart;real.value=copy.value;real.dispatchEvent(new Event('input'));copy.value=real.value;copy.setSelectionRange(at,at);});
+      copy.addEventListener('change',()=>{real.dispatchEvent(new Event('blur'));real.dispatchEvent(new Event('change'));copy.value=real.value;});
+      copy.addEventListener('keydown',e=>{if(e.key==='Enter')copy.blur();});
+    }
 
     let current='files',reviewed=false,exported=false,chosenType=null,auto=null;
     const hasData=()=>!totalsHome.hidden;
@@ -44173,16 +44843,27 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
     q('.ts-fin-again').addEventListener('click',()=>{q('.ts-finished').hidden=true;q('.ts-export-grid').hidden=false;});
 
     const status=q('.ts-export-status');
+    const busy=q('.ts-busy'),busyMsg=q('.ts-busy-msg');
+    busy.addEventListener('cancel',e=>e.preventDefault());
+    // The progress window follows the exporting flag, whichever step sets or clears it.
+    new MutationObserver(()=>{
+      const on=body.classList.contains('ts-exporting');
+      if(on&&!busy.open)busy.showModal();else if(!on&&busy.open)busy.close();
+    }).observe(body,{attributes:true,attributeFilter:['class']});
     function startExport(gaps){
       status.textContent='';status.classList.remove('is-error');
       if(!gaps&&isHeld()){show('files');needsTable.hidden=true;needsReview.click();return;}
       auto={type:chosenType,gaps:gaps};
+      busyMsg.textContent='Getting the sheets ready\u2026';
       body.classList.add('ts-exporting');
-      if(gaps)overrideBtn.click();else exportBtn.click();
-      if(!document.querySelector('#dpcConvDialog[open],#dpcExportDialog[open]')){
-        auto=null;body.classList.remove('ts-exporting');
-        if(!caseInput.value.trim()||!planInput.value.trim())show('files');
-      }
+      // Building the sheets holds the page still, so let the window paint first.
+      requestAnimationFrame(()=>setTimeout(()=>{
+        if(gaps)overrideBtn.click();else exportBtn.click();
+        if(!document.querySelector('#dpcConvDialog[open],#dpcExportDialog[open]')){
+          auto=null;body.classList.remove('ts-exporting');
+          if(!caseInput.value.trim()||!planInput.value.trim())show('files');
+        }
+      },0));
     }
     q('.ts-export-go').addEventListener('click',()=>startExport(false));
 
@@ -44208,7 +44889,7 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
       body.classList.add('ts-exporting');
       auto.confirmed=true;
       if(watched!==ex){watched=ex;new MutationObserver(onProgress).observe(ex,{childList:true,subtree:true,characterData:true});}
-      status.textContent='Saving\u2026';
+      status.textContent='Saving\u2026';busyMsg.textContent='Saving\u2026';
       go.click();
     }
     new MutationObserver(onDialogs).observe(body,{subtree:true,attributes:true,attributeFilter:['open']});
@@ -44216,7 +44897,7 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
       if(!auto||!auto.confirmed)return;
       const detail=text('#dpcExportMappingDetail');
       const ok=/saved to your folder|sent to Downloads|went to Downloads/.test(detail),failed=/^Save failed/.test(detail);
-      if(!ok&&!failed){if(/so far/.test(detail))status.textContent=detail;return;}
+      if(!ok&&!failed){if(/so far|^Building/.test(detail))status.textContent=busyMsg.textContent=detail;return;}
       auto=null;
       $('#dpcExportDialog').close();
       body.classList.remove('ts-exporting');
@@ -44249,9 +44930,19 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
       const fail=validation.querySelector('.is-fail'),pass=validation.querySelector('.is-pass');
       const decision=ws.getExportMappingDecision();
       const mappingFile=mappingInput.files[0];
+      const mappingBtn=$('#mappingImportBtn'),mappingOk=mappingBtn.classList.contains('is-loaded');
+      q('.ts-mapping-row').classList.toggle('is-ok',mappingOk);
+      q('.ts-mapping-ok').hidden=!mappingOk;
+      if(mappingOk){
+        q('.ts-mapping-head').textContent=/warning/i.test(mappingBtn.textContent)?'Mapping workbook checked, with warnings':'Mapping workbook checked';
+        q('.ts-mapping-name').textContent=mappingFile?mappingFile.name:'';
+      }
 
-      q('.ts-case-plan').textContent=plan||(caseNo?'':'New case');
-      q('.ts-case-num').textContent=caseNo;
+      if(document.activeElement!==planCopy)planCopy.value=planInput.value;
+      if(document.activeElement!==caseCopy)caseCopy.value=caseInput.value;
+      const caseNote=$('#caseNumberMessage');
+      caseCopy.classList.toggle('is-bad',caseNote.classList.contains('error'));
+      caseCopy.title=caseNote.textContent;
       q('.ts-newcase').hidden=!files&&!caseNo&&!plan;
 
       const badge=(key,n)=>{const b=q('[data-ts-step="'+key+'"] .ts-badge');b.hidden=!n;b.textContent=n||'';};
@@ -44276,6 +44967,14 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
       if(detected&&detected!=='\u2014')readLine.append(make('b','',detected),' \u00B7 ');
       if(sheets.length)readLine.append(sheets.length+(sheets.length===1?' sheet':' sheets')+' \u00B7 ');
       readLine.append(text('#loadingNote'));
+      const readOk=data&&!reading;
+      q('.ts-read-ok').hidden=!readOk;readLine.hidden=readOk;
+      if(readOk){
+        const head=(files===1?'1 file read':files+' files read')+' \u00B7 '+sheets.length+(sheets.length===1?' sheet ready':' sheets ready');
+        const sub=[detected!=='\u2014'&&detected,text('#loadingNote')].filter(Boolean).join(' \u00B7 ');
+        if(q('.ts-read-head').textContent!==head)q('.ts-read-head').textContent=head;
+        if(q('.ts-read-sub').textContent!==sub)q('.ts-read-sub').textContent=sub;
+      }
       q('.ts-next').hidden=!data||reading;
 
       q('.ts-empty').hidden=data;
@@ -44285,7 +44984,6 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
       set('grand',text('#grandTotalText'));
       q('.ts-total-grand').classList.toggle('is-off',!!fail);
       set('grandnote',fail?'Vendor totals differ'+(fail.dataset.off?' \u00B7 '+fail.dataset.off:''):'');
-      q('.ts-total-excluded').classList.toggle('has-rows',!excluded.hidden);
       const discarded=num('#discardedLinesText'),anomalies=num('#anomalyCountText');
       set('lines',text('#acceptedLinesText')+' of '+text('#totalLinesText'));
       const notes=[];if(discarded)notes.push(discarded+' discarded');if(anomalies)notes.push(anomalies+(anomalies===1?' anomaly':' anomalies'));
@@ -44317,7 +45015,7 @@ body.ts-exporting #dpcExportDialog::backdrop,body.ts-exporting #dpcConvDialog::b
     const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;sync();});};
     const watch=(node,options)=>{if(node)new MutationObserver(schedule).observe(node,options);};
     const deep={childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','class','data-loading-state','disabled']};
-    [loading,totalsHome,validation,fileList,tabs,reportList,excluded,$('.ws-totals'),$('#vpHold'),$('#dpcDetected'),$('#dpcMappingFileState'),mappingSection].forEach(n=>watch(n,deep));
+    [loading,totalsHome,validation,fileList,tabs,reportList,$('.ws-totals'),$('#vpHold'),$('#dpcDetected'),$('#dpcMappingFileState'),$('#mappingImportBtn'),mappingSection].forEach(n=>watch(n,deep));
     watch(exportBtn,{attributes:true,attributeFilter:['class','disabled']});
     caseInput.addEventListener('input',schedule);planInput.addEventListener('input',schedule);caseInput.addEventListener('blur',schedule);
     show('files');

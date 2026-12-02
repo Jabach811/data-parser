@@ -7,6 +7,15 @@ A plain-language history of the app, newest first. Each update has a version num
 These are in the app now and haven't been given a version number yet.
 
 ### New
+- **Clear sign your files loaded.** When your files finish loading, a green check shows how many files were read and how many sheets are ready, with a link straight to the reports.
+- **Alight extra reports.** Drop the Employment History, Prior Year Closing Balance and Required Minimum Distribution workbooks with the Alight files. You get an Employment History sheet (hire, term, rehire and death dates), a Prior Year sheet (SSN and total), and a filled-in RMD template.
+- **More Alight sheets.** CIT Balances, CIT Elections and a new Employment Status sheet that shows each person's status history (so rehires are clear) and original hire date.
+- **Copy the totals into Excel.** Source totals and Fund totals each have a Copy button. It copies the code, description and total as a table that pastes straight into Excel, with codes kept exactly as shown.
+- **Alight source and fund names.** When the Data Dictionary is dropped in, Alight's Source totals and Fund totals show each code's name, taken from the ACCT and FUND tabs.
+- **Export progress window.** While exporting, a small window says what's happening: getting the sheets ready, then how many files are saved so far. No more blurry screen with no message.
+- **Milliman and CUNA CIT Balances.** Milliman and CUNA now get a CIT Balances sheet and file: each person's balance by source and fund. For CUNA the balances come from the T957, the same as everywhere else in the app. The loan fund is left out.
+- **Case number and plan name at the top.** Both now sit in the top bar on every step, so you can fill them in or fix them from Review or Export. They stay in step with the boxes on the Files step.
+- **Descriptions next to codes.** When your files include the Participant Valuation Summary (the 957 report), Source totals and Fund totals on Review show each code with its description and amount. Funds show their ticker whenever any of your files gives one, and the fund name only when none does. The Fund and Source Breakdown sheet gets a Name column too. This works for Milliman, CUNA, Insperity, One America, Ameritas, ADP, Paychex, Voya and Alerus.
 - **Three simple steps.** The app is now laid out as Files, Review and Export. Files is where you load everything and fix anything the app needs from you. Review shows the totals and lets you flip through each sheet. Export gives you a short checklist, then saves the workbook. Settings, What's new and the vendor guide slide in from the side.
 - **TIAA CIT Elections.** Load TIAA's allocation file (ALLOC) and you get a CIT Elections sheet: each person's fund and source, with the allocation as a percent (0.6 shows as 60).
 - **TIAA key file.** The key file now comes through in full: type, code, description and ticker. Source names and fund tickers from it show next to their codes on the Fund and Source Breakdown and on the TIAA tabs.
@@ -61,6 +70,13 @@ These are in the app now and haven't been given a version number yet.
 - **Ascensus Deferrals, one row per person.** Each person gets one row, with a column for each money type showing their contribution rate. With a mapping file, the columns use the source names.
 
 ### Better
+- **Extra sources on the mapping are now a warning.** A Source Mapping row with no SRC I and nothing filled in from E to J is flagged as an unmapped extra source instead of failing the check. If E to J have entries but SRC I is blank, it still fails.
+- **#N/A ref numbers are now a warning.** A TR Ref No of #N/A on Fund Mapping is treated as blank, with a warning that the lookup likely came out wrong.
+- **Alight YTD and Deferrals read by name.** YTD now shows each person's year-to-date contributions by source name and one total for hours. Deferral columns use the source name instead of its number.
+- **Cleaner totals on Review.** The Not in grand total box is gone, so Participants, Grand total and Lines read line up evenly.
+- **Faster export.** Saving is about twice as fast on big files. The full workbook now arrives first, and the other files follow right after.
+- **Clear mapping check.** Once the mapping workbook is checked, Files shows a big green check with the file name. Clicking it no longer opens the file picker. Use Replace mapping to load a different one.
+- **Scroll through the sheets on Review.** Arrows on each side of the sheet tabs move through them, and the mouse wheel scrolls them too. The tabs now line up with Checks and Breakdown.
 - **One balance sheet, not two.** The Balance Export sheet is gone for every vendor. CIT Balances has the same numbers, so it was a repeat.
 - **Loan fund left off CIT Balances.** For every vendor, the loan fund no longer shows up on CIT Balances. Loan money stays on Loan Source.
 - **TIAA loan interest rates as percents.** The Loan Header now shows 8.5 instead of 0.085.
@@ -123,6 +139,7 @@ These are in the app now and haven't been given a version number yet.
 - **A shorter DC Summary from the Plan Review Document.** About thirty fields the team doesn't need are left off, such as Plan Number, Plan Year, the compensation details, catch-up contributions and Minimum Loan Amount. What's left is the part you use.
 
 ### Fixed
+- **Case number added after loading.** If you typed the case number after loading the files, the sheets on Review showed a blank Case Number. They now fill in as soon as you finish typing it.
 - **TIAA CIT Balances.** This sheet came out empty. It now fills from the ACCUM file's transfer amount, by fund code and source.
 - **TIAA SSNs on Prior Year.** Prior Year (and the other automatic TIAA sheets) now fill in the Social Security Number.
 - **Principal SSNs on every sheet.** Some Principal files name the SSN column differently on each tab, leave its header blank, or leave it off and only give an ID number. The app now finds the SSN anyway, and fills it in through the ID number or name when a tab doesn't have one. Loan Source, Prior Year, CIT Balances, CIT Elections and Roth Basis all get SSNs again. The load notes say how each tab's SSNs were found, or list the tab's column names if they couldn't be.
